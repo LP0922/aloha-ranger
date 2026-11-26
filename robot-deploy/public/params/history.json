@@ -1,0 +1,944 @@
+{
+  "flow_manager": {
+    "你好": {
+      "flow_name": "你好",
+      "status": "success",
+      "completed_nodes": [
+        "start-node",
+        "node-1758611462802",
+        "node-1758611506259",
+        "node-1758611695366",
+        "node-1758611715393",
+        "node-1763711594587",
+        "node-1763948512670",
+        "node-1763948938073",
+        "node-1763953827703"
+      ],
+      "failed_nodes": [],
+      "flow_context": {
+        "start-node": {
+          "inputs": [
+            {
+              "output_2": 3,
+              "param_1": 3
+            }
+          ],
+          "outputs": [
+            {
+              "output_2": 3,
+              "param_1": 3
+            }
+          ],
+          "result": {
+            "status": "success",
+            "message": "开始节点执行完成",
+            "data": {
+              "output_2": 3,
+              "param_1": 3
+            }
+          },
+          "trigger_sources": [],
+          "branch_attr": null,
+          "timestamp": "2025-12-11T17:41:43.811188"
+        },
+        "node-1758611462802": {
+          "inputs": [
+            {
+              "original_params": {
+                "operator": "gte",
+                "sourceValue": "{{$f:start-node:inputs:param_1}}",
+                "targetValue": "3"
+              }
+            },
+            {
+              "parsed_params": {
+                "operator": "gte",
+                "sourceValue": 3,
+                "targetValue": "3"
+              }
+            },
+            {
+              "operator": "gte",
+              "sourceValue": 3,
+              "targetValue": "3"
+            }
+          ],
+          "outputs": [
+            {
+              "result": true
+            }
+          ],
+          "result": {
+            "status": "success",
+            "result": true,
+            "branch": "true",
+            "data": {
+              "sourceValue": 3,
+              "operator": "gte",
+              "targetValue": "3",
+              "result": true
+            }
+          },
+          "trigger_sources": [
+            "start-node"
+          ],
+          "branch_attr": null,
+          "timestamp": "2025-12-11T17:41:43.822904"
+        },
+        "node-1758611506259": {
+          "inputs": [
+            {
+              "skill_name": "utils_time_sleep",
+              "params": {
+                "time": "{{$f:start-node:inputs:param_1}}"
+              }
+            },
+            {
+              "parsed_params": {
+                "time": 3,
+                "manage": "utils"
+              }
+            }
+          ],
+          "outputs": [
+            {
+              "time": 3
+            }
+          ],
+          "result": {
+            "status": "success",
+            "message": "执行成功"
+          },
+          "trigger_sources": [
+            "node-1758611462802"
+          ],
+          "branch_attr": "node-1758611462802:true",
+          "timestamp": "2025-12-11T17:41:46.893347"
+        },
+        "node-1758611695366": {
+          "inputs": [
+            {
+              "skill_name": "utils_time3",
+              "params": {}
+            }
+          ],
+          "outputs": [
+            true
+          ],
+          "result": {
+            "status": "success",
+            "message": "执行成功"
+          },
+          "trigger_sources": [
+            "node-1763948938073"
+          ],
+          "branch_attr": "node-1758611462802:true",
+          "timestamp": "2025-12-11T17:42:08.197129"
+        },
+        "node-1758611715393": {
+          "inputs": [],
+          "outputs": [],
+          "result": {
+            "status": "success",
+            "message": "结束节点执行完成"
+          },
+          "trigger_sources": [
+            "node-1758611695366"
+          ],
+          "branch_attr": "node-1758611462802:true",
+          "timestamp": "2025-12-11T17:42:08.199135"
+        },
+        "node-1763711594587": {
+          "inputs": [
+            {
+              "skill_name": "modbus_step",
+              "params": {
+                "config": "{{$p:/step/step1}}",
+                "params": {}
+              }
+            },
+            {
+              "parsed_params": {
+                "config": {
+                  "step_id": "step1",
+                  "description": "设备系统初始化操作",
+                  "writing": [
+                    {
+                      "device_name": "modbus1",
+                      "register_type": "coil",
+                      "address": 4000,
+                      "data_type": "bool",
+                      "write_mode": "coil",
+                      "write_value": "1",
+                      "description": "执行设备初始化"
+                    }
+                  ],
+                  "reading": [
+                    {
+                      "device_name": "modbus1",
+                      "register_type": "coil",
+                      "address": 3036,
+                      "count": 1,
+                      "data_type": "bool",
+                      "timeout": 10000,
+                      "expected_value": true,
+                      "upper_tolerance": 0,
+                      "lower_tolerance": 0,
+                      "description": ""
+                    }
+                  ],
+                  "input_params": []
+                },
+                "params": {},
+                "manage": "modbus_step"
+              }
+            }
+          ],
+          "outputs": [
+            true
+          ],
+          "result": {
+            "status": "success",
+            "message": "执行成功"
+          },
+          "trigger_sources": [
+            "node-1758611506259"
+          ],
+          "branch_attr": "node-1758611462802:true",
+          "timestamp": "2025-12-11T17:41:49.026911"
+        },
+        "node-1763948512670": {
+          "inputs": [
+            {
+              "skill_name": "utils_time_sleep",
+              "params": {
+                "time": 15
+              }
+            }
+          ],
+          "outputs": [
+            {
+              "time": 15
+            }
+          ],
+          "result": {
+            "status": "success",
+            "message": "执行成功"
+          },
+          "trigger_sources": [
+            "node-1758611506259"
+          ],
+          "branch_attr": "node-1758611462802:true",
+          "timestamp": "2025-12-11T17:42:02.097875"
+        },
+        "node-1763948938073": {
+          "inputs": [
+            {
+              "skill_name": "utils_time3",
+              "params": {}
+            }
+          ],
+          "outputs": [
+            true
+          ],
+          "result": {
+            "status": "success",
+            "message": "执行成功"
+          },
+          "trigger_sources": [
+            "node-1763953827703",
+            "node-1763948512670"
+          ],
+          "branch_attr": "node-1758611462802:true",
+          "timestamp": "2025-12-11T17:42:05.154832"
+        },
+        "node-1763953827703": {
+          "inputs": [
+            {
+              "skill_name": "modbus_step",
+              "params": {
+                "config": "{{$p:/step/step3}}",
+                "params": {}
+              }
+            },
+            {
+              "parsed_params": {
+                "config": {
+                  "step_id": "step3",
+                  "description": "设备复位",
+                  "writing": [
+                    {
+                      "device_name": "modbus1",
+                      "register_type": "coil",
+                      "address": 4002,
+                      "data_type": "bool",
+                      "write_mode": "coil",
+                      "write_value": "1",
+                      "description": "执行设备复位"
+                    }
+                  ],
+                  "reading": [],
+                  "input_params": []
+                },
+                "params": {},
+                "manage": "modbus_step"
+              }
+            }
+          ],
+          "outputs": [
+            true
+          ],
+          "result": {
+            "status": "success",
+            "message": "执行成功"
+          },
+          "trigger_sources": [
+            "node-1763711594587"
+          ],
+          "branch_attr": "node-1758611462802:true",
+          "timestamp": "2025-12-11T17:41:51.155130"
+        }
+      },
+      "node_branch_attr": {
+        "node-1758611506259": "node-1758611462802:true",
+        "node-1758611695366": "node-1758611462802:true",
+        "node-1758611715393": "node-1758611462802:true",
+        "node-1763711594587": "node-1758611462802:true",
+        "node-1763948512670": "node-1758611462802:true",
+        "node-1763948938073": "node-1758611462802:true",
+        "node-1763953827703": "node-1758611462802:true"
+      },
+      "node_trigger_sources": {
+        "node-1758611462802": [
+          "start-node"
+        ],
+        "node-1758611506259": [
+          "node-1758611462802"
+        ],
+        "node-1758611695366": [
+          "node-1763948938073"
+        ],
+        "node-1758611715393": [
+          "node-1758611695366"
+        ],
+        "node-1763711594587": [
+          "node-1758611506259"
+        ],
+        "node-1763948512670": [
+          "node-1758611506259"
+        ],
+        "node-1763948938073": [
+          "node-1763948512670",
+          "node-1763953827703"
+        ],
+        "node-1763953827703": [
+          "node-1763711594587"
+        ]
+      },
+      "initial_params": {
+        "output_2": 3,
+        "param_1": 3
+      },
+      "nodes_state": {
+        "start-node": {
+          "status": "success",
+          "execution_info": {
+            "start_time": "2025-12-11T17:41:43.811085",
+            "end_time": "2025-12-11T17:41:43.811173",
+            "duration": 8.8e-05,
+            "inputs": [
+              {
+                "data": {
+                  "output_2": 3,
+                  "param_1": 3
+                },
+                "timestamp": "2025-12-11T17:41:43.811162"
+              }
+            ],
+            "outputs": [
+              {
+                "data": {
+                  "output_2": 3,
+                  "param_1": 3
+                },
+                "timestamp": "2025-12-11T17:41:43.811168"
+              }
+            ],
+            "feedbacks": "2025-12-11 17:41:43 - INFO - 开始节点执行\n"
+          }
+        },
+        "node-1758611462802": {
+          "status": "success",
+          "execution_info": {
+            "start_time": "2025-12-11T17:41:43.822191",
+            "end_time": "2025-12-11T17:41:43.822884",
+            "duration": 0.000693,
+            "inputs": [
+              {
+                "data": {
+                  "original_params": {
+                    "operator": "gte",
+                    "sourceValue": "{{$f:start-node:inputs:param_1}}",
+                    "targetValue": "3"
+                  }
+                },
+                "timestamp": "2025-12-11T17:41:43.822440"
+              },
+              {
+                "data": {
+                  "parsed_params": {
+                    "operator": "gte",
+                    "sourceValue": 3,
+                    "targetValue": "3"
+                  }
+                },
+                "timestamp": "2025-12-11T17:41:43.822448"
+              },
+              {
+                "data": {
+                  "operator": "gte",
+                  "sourceValue": 3,
+                  "targetValue": "3"
+                },
+                "timestamp": "2025-12-11T17:41:43.822471"
+              }
+            ],
+            "outputs": [
+              {
+                "data": {
+                  "result": true
+                },
+                "timestamp": "2025-12-11T17:41:43.822845"
+              }
+            ],
+            "feedbacks": "2025-12-11 17:41:43 - INFO - 执行条件节点\n2025-12-11 17:41:43 - INFO - 流程参数解析完成，参数已更新\n2025-12-11 17:41:43 - INFO - 执行条件判断: 3 gte 3\n2025-12-11 17:41:43 - INFO - 条件判断结果: True (分支: true)\n"
+          }
+        },
+        "node-1758611506259": {
+          "status": "success",
+          "execution_info": {
+            "start_time": "2025-12-11T17:41:43.836442",
+            "end_time": "2025-12-11T17:41:46.893327",
+            "duration": 3.056885,
+            "inputs": [
+              {
+                "data": {
+                  "skill_name": "utils_time_sleep",
+                  "params": {
+                    "time": "{{$f:start-node:inputs:param_1}}"
+                  }
+                },
+                "timestamp": "2025-12-11T17:41:43.836483"
+              },
+              {
+                "data": {
+                  "parsed_params": {
+                    "time": 3,
+                    "manage": "utils"
+                  }
+                },
+                "timestamp": "2025-12-11T17:41:43.836546"
+              }
+            ],
+            "outputs": [
+              {
+                "data": {
+                  "time": 3
+                },
+                "timestamp": "2025-12-11T17:41:46.893120"
+              }
+            ],
+            "feedbacks": "2025-12-11 17:41:43 - INFO - 任务开始运行\n2025-12-11 17:41:43 - WARNING - 正在执行消息 1/3...\n2025-12-11 17:41:44 - WARNING - 正在执行消息 2/3...\n2025-12-11 17:41:45 - WARNING - 正在执行消息 3/3...\n2025-12-11 17:41:46 - INFO - 定时3秒任务已完成\n\n"
+          }
+        },
+        "node-1758611695366": {
+          "status": "success",
+          "execution_info": {
+            "start_time": "2025-12-11T17:42:05.162093",
+            "end_time": "2025-12-11T17:42:08.197119",
+            "duration": 3.035026,
+            "inputs": [
+              {
+                "data": {
+                  "skill_name": "utils_time3",
+                  "params": {}
+                },
+                "timestamp": "2025-12-11T17:42:05.162131"
+              }
+            ],
+            "outputs": [
+              {
+                "data": true,
+                "timestamp": "2025-12-11T17:42:08.197051"
+              }
+            ],
+            "feedbacks": "2025-12-11 17:42:05 - INFO - 任务开始运行\n2025-12-11 17:42:08 - INFO - 运行成功\n\n"
+          }
+        },
+        "node-1758611715393": {
+          "status": "success",
+          "execution_info": {
+            "start_time": "2025-12-11T17:42:08.199103",
+            "end_time": "2025-12-11T17:42:08.199130",
+            "duration": 2.7e-05,
+            "inputs": [],
+            "outputs": [],
+            "feedbacks": "2025-12-11 17:42:08 - INFO - 结束节点执行\n"
+          }
+        },
+        "node-1763705116474": {
+          "status": "default",
+          "execution_info": {
+            "start_time": null,
+            "end_time": null,
+            "duration": 0.0,
+            "inputs": [],
+            "outputs": [],
+            "feedbacks": ""
+          }
+        },
+        "node-1763710889909": {
+          "status": "default",
+          "execution_info": {
+            "start_time": null,
+            "end_time": null,
+            "duration": 0.0,
+            "inputs": [],
+            "outputs": [],
+            "feedbacks": ""
+          }
+        },
+        "node-1763711594587": {
+          "status": "success",
+          "execution_info": {
+            "start_time": "2025-12-11T17:41:46.899640",
+            "end_time": "2025-12-11T17:41:49.026897",
+            "duration": 2.127257,
+            "inputs": [
+              {
+                "data": {
+                  "skill_name": "modbus_step",
+                  "params": {
+                    "config": "{{$p:/step/step1}}",
+                    "params": {}
+                  }
+                },
+                "timestamp": "2025-12-11T17:41:46.899660"
+              },
+              {
+                "data": {
+                  "parsed_params": {
+                    "config": {
+                      "step_id": "step1",
+                      "description": "设备系统初始化操作",
+                      "writing": [
+                        {
+                          "device_name": "modbus1",
+                          "register_type": "coil",
+                          "address": 4000,
+                          "data_type": "bool",
+                          "write_mode": "coil",
+                          "write_value": "1",
+                          "description": "执行设备初始化"
+                        }
+                      ],
+                      "reading": [
+                        {
+                          "device_name": "modbus1",
+                          "register_type": "coil",
+                          "address": 3036,
+                          "count": 1,
+                          "data_type": "bool",
+                          "timeout": 10000,
+                          "expected_value": true,
+                          "upper_tolerance": 0,
+                          "lower_tolerance": 0,
+                          "description": ""
+                        }
+                      ],
+                      "input_params": []
+                    },
+                    "params": {},
+                    "manage": "modbus_step"
+                  }
+                },
+                "timestamp": "2025-12-11T17:41:46.899729"
+              }
+            ],
+            "outputs": [
+              {
+                "data": true,
+                "timestamp": "2025-12-11T17:41:49.026826"
+              }
+            ],
+            "feedbacks": "2025-12-11 17:41:46 - INFO - 任务开始运行\n2025-12-11 17:41:46 - INFO - modbus配置: {'step_id': 'step1', 'description': '设备系统初始化操作', 'writing': [{'device_name': 'modbus1', 'register_type': 'coil', 'address': 4000, 'data_type': 'bool', 'write_mode': 'coil', 'write_value': '1', 'description': '执行设备初始化'}], 'reading': [{'device_name': 'modbus1', 'register_type': 'coil', 'address': 3036, 'count': 1, 'data_type': 'bool', 'timeout': 10000, 'expected_value': True, 'upper_tolerance': 0, 'lower_tolerance': 0, 'description': ''}], 'input_params': []}\n2025-12-11 17:41:46 - INFO - 参数配置: {}\n2025-12-11 17:41:48 - INFO - 运行成功\n\n"
+          }
+        },
+        "node-1763948512670": {
+          "status": "success",
+          "execution_info": {
+            "start_time": "2025-12-11T17:41:46.899044",
+            "end_time": "2025-12-11T17:42:02.097867",
+            "duration": 15.198823,
+            "inputs": [
+              {
+                "data": {
+                  "skill_name": "utils_time_sleep",
+                  "params": {
+                    "time": 15
+                  }
+                },
+                "timestamp": "2025-12-11T17:41:46.899075"
+              }
+            ],
+            "outputs": [
+              {
+                "data": {
+                  "time": 15
+                },
+                "timestamp": "2025-12-11T17:42:02.097805"
+              }
+            ],
+            "feedbacks": "2025-12-11 17:41:46 - INFO - 任务开始运行\n2025-12-11 17:41:46 - WARNING - 正在执行消息 1/15...\n2025-12-11 17:41:47 - WARNING - 正在执行消息 2/15...\n2025-12-11 17:41:48 - WARNING - 正在执行消息 3/15...\n2025-12-11 17:41:49 - WARNING - 正在执行消息 4/15...\n2025-12-11 17:41:50 - WARNING - 正在执行消息 5/15...\n2025-12-11 17:41:51 - WARNING - 正在执行消息 6/15...\n2025-12-11 17:41:52 - WARNING - 正在执行消息 7/15...\n2025-12-11 17:41:53 - WARNING - 正在执行消息 8/15...\n2025-12-11 17:41:54 - WARNING - 正在执行消息 9/15...\n2025-12-11 17:41:55 - WARNING - 正在执行消息 10/15...\n2025-12-11 17:41:56 - WARNING - 正在执行消息 11/15...\n2025-12-11 17:41:57 - WARNING - 正在执行消息 12/15...\n2025-12-11 17:41:58 - WARNING - 正在执行消息 13/15...\n2025-12-11 17:41:59 - WARNING - 正在执行消息 14/15...\n2025-12-11 17:42:00 - WARNING - 正在执行消息 15/15...\n2025-12-11 17:42:01 - INFO - 定时15秒任务已完成\n\n"
+          }
+        },
+        "node-1763948938073": {
+          "status": "success",
+          "execution_info": {
+            "start_time": "2025-12-11T17:42:02.118165",
+            "end_time": "2025-12-11T17:42:05.154816",
+            "duration": 3.036651,
+            "inputs": [
+              {
+                "data": {
+                  "skill_name": "utils_time3",
+                  "params": {}
+                },
+                "timestamp": "2025-12-11T17:42:02.118191"
+              }
+            ],
+            "outputs": [
+              {
+                "data": true,
+                "timestamp": "2025-12-11T17:42:05.154711"
+              }
+            ],
+            "feedbacks": "2025-12-11 17:42:02 - INFO - 任务开始运行\n2025-12-11 17:42:05 - INFO - 运行成功\n\n"
+          }
+        },
+        "node-1763953827703": {
+          "status": "success",
+          "execution_info": {
+            "start_time": "2025-12-11T17:41:49.028115",
+            "end_time": "2025-12-11T17:41:51.155120",
+            "duration": 2.127005,
+            "inputs": [
+              {
+                "data": {
+                  "skill_name": "modbus_step",
+                  "params": {
+                    "config": "{{$p:/step/step3}}",
+                    "params": {}
+                  }
+                },
+                "timestamp": "2025-12-11T17:41:49.028143"
+              },
+              {
+                "data": {
+                  "parsed_params": {
+                    "config": {
+                      "step_id": "step3",
+                      "description": "设备复位",
+                      "writing": [
+                        {
+                          "device_name": "modbus1",
+                          "register_type": "coil",
+                          "address": 4002,
+                          "data_type": "bool",
+                          "write_mode": "coil",
+                          "write_value": "1",
+                          "description": "执行设备复位"
+                        }
+                      ],
+                      "reading": [],
+                      "input_params": []
+                    },
+                    "params": {},
+                    "manage": "modbus_step"
+                  }
+                },
+                "timestamp": "2025-12-11T17:41:49.028209"
+              }
+            ],
+            "outputs": [
+              {
+                "data": true,
+                "timestamp": "2025-12-11T17:41:51.155056"
+              }
+            ],
+            "feedbacks": "2025-12-11 17:41:49 - INFO - 任务开始运行\n2025-12-11 17:41:49 - INFO - modbus配置: {'step_id': 'step3', 'description': '设备复位', 'writing': [{'device_name': 'modbus1', 'register_type': 'coil', 'address': 4002, 'data_type': 'bool', 'write_mode': 'coil', 'write_value': '1', 'description': '执行设备复位'}], 'reading': [], 'input_params': []}\n2025-12-11 17:41:49 - INFO - 参数配置: {}\n2025-12-11 17:41:51 - INFO - 运行成功\n\n"
+          }
+        }
+      }
+    },
+    "V0": {
+      "flow_name": "V0",
+      "status": "success",
+      "completed_nodes": [
+        "start-node",
+        "end-node",
+        "node-1765443804862",
+        "node-1765445402701"
+      ],
+      "failed_nodes": [],
+      "flow_context": {
+        "start-node": {
+          "inputs": [
+            {
+              "input_1": "反反复复"
+            }
+          ],
+          "outputs": [
+            {
+              "input_1": "反反复复"
+            }
+          ],
+          "result": {
+            "status": "success",
+            "message": "开始节点执行完成",
+            "data": {
+              "input_1": "反反复复"
+            }
+          },
+          "trigger_sources": [],
+          "branch_attr": null,
+          "timestamp": "2025-12-11T17:41:02.402182"
+        },
+        "end-node": {
+          "inputs": [],
+          "outputs": [],
+          "result": {
+            "status": "success",
+            "message": "结束节点执行完成"
+          },
+          "trigger_sources": [
+            "node-1765445402701"
+          ],
+          "branch_attr": null,
+          "timestamp": "2025-12-11T17:41:02.758576"
+        },
+        "node-1765443804862": {
+          "inputs": [
+            {
+              "skill_name": "print",
+              "params": {
+                "dict": "{\"a\":\"{{$p:/point/a/P1/speed}}\"}",
+                "log": "{{$f:start-node:inputs:input_1}}"
+              }
+            },
+            {
+              "parsed_params": {
+                "dict": {
+                  "a": 80
+                },
+                "log": "反反复复",
+                "manage": "utils"
+              }
+            }
+          ],
+          "outputs": [
+            {
+              "log": "反反复复"
+            }
+          ],
+          "result": {
+            "status": "success",
+            "message": "执行成功"
+          },
+          "trigger_sources": [
+            "start-node"
+          ],
+          "branch_attr": null,
+          "timestamp": "2025-12-11T17:41:02.426439"
+        },
+        "node-1765445402701": {
+          "inputs": [
+            {
+              "skill_name": "print",
+              "params": {
+                "dict": "{\"a\":\"{{$p:/point/a/P1}}\"}",
+                "log": "{{$f:start-node:inputs:input_1}}"
+              }
+            },
+            {
+              "parsed_params": {
+                "dict": {
+                  "a": {
+                    "point": "{{common/P1}}",
+                    "remark": "坐标原点",
+                    "speed": 80
+                  }
+                },
+                "log": "反反复复",
+                "manage": "utils"
+              }
+            }
+          ],
+          "outputs": [
+            {
+              "log": "反反复复"
+            }
+          ],
+          "result": {
+            "status": "success",
+            "message": "执行成功"
+          },
+          "trigger_sources": [
+            "node-1765443804862"
+          ],
+          "branch_attr": null,
+          "timestamp": "2025-12-11T17:41:02.745838"
+        }
+      },
+      "node_branch_attr": {},
+      "node_trigger_sources": {
+        "end-node": [
+          "node-1765445402701"
+        ],
+        "node-1765443804862": [
+          "start-node"
+        ],
+        "node-1765445402701": [
+          "node-1765443804862"
+        ]
+      },
+      "initial_params": {
+        "input_1": "反反复复"
+      },
+      "nodes_state": {
+        "start-node": {
+          "status": "success",
+          "execution_info": {
+            "start_time": "2025-12-11T17:41:02.401536",
+            "end_time": "2025-12-11T17:41:02.402170",
+            "duration": 0.000634,
+            "inputs": [
+              {
+                "data": {
+                  "input_1": "反反复复"
+                },
+                "timestamp": "2025-12-11T17:41:02.402158"
+              }
+            ],
+            "outputs": [
+              {
+                "data": {
+                  "input_1": "反反复复"
+                },
+                "timestamp": "2025-12-11T17:41:02.402165"
+              }
+            ],
+            "feedbacks": "2025-12-11 17:41:02 - INFO - 开始节点执行\n"
+          }
+        },
+        "end-node": {
+          "status": "success",
+          "execution_info": {
+            "start_time": "2025-12-11T17:41:02.758540",
+            "end_time": "2025-12-11T17:41:02.758570",
+            "duration": 3e-05,
+            "inputs": [],
+            "outputs": [],
+            "feedbacks": "2025-12-11 17:41:02 - INFO - 结束节点执行\n"
+          }
+        },
+        "node-1765443804862": {
+          "status": "success",
+          "execution_info": {
+            "start_time": "2025-12-11T17:41:02.413762",
+            "end_time": "2025-12-11T17:41:02.426429",
+            "duration": 0.012667,
+            "inputs": [
+              {
+                "data": {
+                  "skill_name": "print",
+                  "params": {
+                    "dict": "{\"a\":\"{{$p:/point/a/P1/speed}}\"}",
+                    "log": "{{$f:start-node:inputs:input_1}}"
+                  }
+                },
+                "timestamp": "2025-12-11T17:41:02.413891"
+              },
+              {
+                "data": {
+                  "parsed_params": {
+                    "dict": {
+                      "a": 80
+                    },
+                    "log": "反反复复",
+                    "manage": "utils"
+                  }
+                },
+                "timestamp": "2025-12-11T17:41:02.413995"
+              }
+            ],
+            "outputs": [
+              {
+                "data": {
+                  "log": "反反复复"
+                },
+                "timestamp": "2025-12-11T17:41:02.426184"
+              }
+            ],
+            "feedbacks": "2025-12-11 17:41:02 - INFO - 任务开始运行\n2025-12-11 17:41:02 - INFO - 反反复复\n2025-12-11 17:41:02 - INFO - 打印反反复复任务已完成\n\n"
+          }
+        },
+        "node-1765445402701": {
+          "status": "success",
+          "execution_info": {
+            "start_time": "2025-12-11T17:41:02.437735",
+            "end_time": "2025-12-11T17:41:02.745826",
+            "duration": 0.308091,
+            "inputs": [
+              {
+                "data": {
+                  "skill_name": "print",
+                  "params": {
+                    "dict": "{\"a\":\"{{$p:/point/a/P1}}\"}",
+                    "log": "{{$f:start-node:inputs:input_1}}"
+                  }
+                },
+                "timestamp": "2025-12-11T17:41:02.437753"
+              },
+              {
+                "data": {
+                  "parsed_params": {
+                    "dict": {
+                      "a": {
+                        "point": "{{common/P1}}",
+                        "remark": "坐标原点",
+                        "speed": 80
+                      }
+                    },
+                    "log": "反反复复",
+                    "manage": "utils"
+                  }
+                },
+                "timestamp": "2025-12-11T17:41:02.437819"
+              }
+            ],
+            "outputs": [
+              {
+                "data": {
+                  "log": "反反复复"
+                },
+                "timestamp": "2025-12-11T17:41:02.745755"
+              }
+            ],
+            "feedbacks": "2025-12-11 17:41:02 - INFO - 任务开始运行\n2025-12-11 17:41:02 - INFO - 反反复复\n2025-12-11 17:41:02 - INFO - 打印反反复复任务已完成\n\n"
+          }
+        }
+      }
+    }
+  }
+}

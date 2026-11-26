@@ -1,0 +1,4795 @@
+{
+  "export_time": "2025-12-04T02:43:39.779Z",
+  "device_config": {
+    "app_name": "多线程工作站模拟程序",
+    "app_img": "http://localhost:5053/public/assets/logo.png",
+    "operates": [
+      {
+        "equipment_name": "arm",
+        "name": "arm_move_to",
+        "params": {
+          "p": {
+            "description": "目标点坐标",
+            "type": "dict"
+          }
+        },
+        "remark": "运行机械臂点位移动",
+        "result_return": {
+          "p": {
+            "description": "目标点坐标",
+            "type": "dict"
+          }
+        }
+      },
+      {
+        "equipment_name": "arm",
+        "name": "get_arm_joint",
+        "params": {},
+        "remark": "获取机械臂当前笛卡尔坐标位置",
+        "result_return": {
+          "joint1": {
+            "description": "x坐标",
+            "type": "float"
+          },
+          "joint2": {
+            "description": "y坐标",
+            "type": "float"
+          },
+          "joint3": {
+            "description": "z坐标",
+            "type": "float"
+          },
+          "joint4": {
+            "description": "rx坐标",
+            "type": "float"
+          },
+          "joint5": {
+            "description": "ry坐标",
+            "type": "float"
+          },
+          "joint6": {
+            "description": "rz坐标",
+            "type": "float"
+          }
+        }
+      },
+      {
+        "equipment_name": "arm",
+        "name": "get_arm_point",
+        "params": {},
+        "remark": "获取机械臂当前笛卡尔坐标位置",
+        "result_return": {
+          "rx": {
+            "description": "rx坐标",
+            "type": "float"
+          },
+          "ry": {
+            "description": "ry坐标",
+            "type": "float"
+          },
+          "rz": {
+            "description": "rz坐标",
+            "type": "float"
+          },
+          "x": {
+            "description": "x坐标",
+            "type": "float"
+          },
+          "y": {
+            "description": "y坐标",
+            "type": "float"
+          },
+          "z": {
+            "description": "z坐标",
+            "type": "float"
+          }
+        }
+      },
+      {
+        "equipment_name": "system",
+        "name": "clear_fault",
+        "params": {
+          "manager_name": {
+            "description": "设备名称",
+            "type": "str"
+          }
+        },
+        "remark": "程序重置操作",
+        "result_return": {}
+      },
+      {
+        "equipment_name": "system",
+        "name": "clear_lock",
+        "params": {},
+        "remark": "程序清除锁操作",
+        "result_return": {}
+      },
+      {
+        "equipment_name": "system",
+        "name": "connect",
+        "params": {
+          "config": {
+            "description": "设备配置",
+            "type": "dict"
+          },
+          "type": {
+            "description": "设备类型",
+            "type": "str"
+          }
+        },
+        "remark": "设备连接程序",
+        "result_return": {}
+      },
+      {
+        "equipment_name": "system",
+        "name": "lock",
+        "params": {
+          "lock_key": {
+            "description": "锁的名称",
+            "type": "str"
+          }
+        },
+        "remark": "程序上锁操作，可为任意字符串",
+        "result_return": {}
+      },
+      {
+        "equipment_name": "system",
+        "name": "release",
+        "params": {},
+        "remark": "释放所有不在运行中的设备实例，system除外",
+        "result_return": {
+          "after_count": {
+            "description": "释放后的设备实例数量",
+            "type": "int"
+          },
+          "before_count": {
+            "description": "释放前的设备实例数量",
+            "type": "int"
+          },
+          "errors": {
+            "description": "错误信息列表",
+            "type": "list"
+          },
+          "released_devices": {
+            "description": "成功释放的设备列表",
+            "type": "list"
+          },
+          "skipped_devices": {
+            "description": "跳过的设备列表（运行中的设备）",
+            "type": "list"
+          },
+          "success": {
+            "description": "操作是否成功",
+            "type": "bool"
+          }
+        }
+      },
+      {
+        "equipment_name": "system",
+        "name": "reset",
+        "params": {},
+        "remark": "程序重置操作",
+        "result_return": {
+          "log": {
+            "description": "打印的文本",
+            "type": "str"
+          }
+        }
+      },
+      {
+        "equipment_name": "system",
+        "name": "run_skill",
+        "params": {
+          "params": {
+            "description": "技能参数",
+            "mock": {},
+            "required": true,
+            "type": "dict"
+          },
+          "skill_name": {
+            "description": "技能名称",
+            "required": true,
+            "type": "str"
+          },
+          "timeout_time": {
+            "description": "超时时间",
+            "mock": 13000,
+            "required": false,
+            "type": "int"
+          }
+        },
+        "remark": "调用本地的技能执行",
+        "result_return": {}
+      }
+    ],
+    "orders": [
+      {
+        "equipment_name": "arm",
+        "name": "move_arm",
+        "params": {
+          "manage": {
+            "description": "线程服务名称",
+            "required": true,
+            "type": "str"
+          },
+          "points": {
+            "description": "点列表",
+            "required": true,
+            "type": "dict"
+          }
+        },
+        "remark": "将机械臂移动到指定位置",
+        "result_return": {
+          "points": {
+            "description": "点列表",
+            "type": "dict"
+          }
+        }
+      },
+      {
+        "equipment_name": "flow",
+        "name": "flow_start",
+        "params": {
+          "flow_name": {
+            "description": "流程名称",
+            "type": "str"
+          },
+          "flow_params": {
+            "default": "{}",
+            "description": "流程参数",
+            "type": "dict"
+          }
+        },
+        "remark": "启动流程",
+        "result_return": {}
+      },
+      {
+        "equipment_name": "modbus_step",
+        "name": "modbus_step",
+        "params": {
+          "config": {
+            "description": "modbus配置",
+            "required": true,
+            "type": "dict"
+          },
+          "params": {
+            "description": "参数配置",
+            "mock": "{}",
+            "required": true,
+            "type": "dict"
+          }
+        },
+        "remark": "modbus步骤执行器",
+        "result_return": {}
+      },
+      {
+        "equipment_name": "system",
+        "name": "skill2",
+        "params": {},
+        "remark": "一个3s定时器延迟程序",
+        "result_return": {}
+      },
+      {
+        "equipment_name": "utils",
+        "name": "lock_key",
+        "params": {
+          "lock": {
+            "description": "新的锁将会一直占用设备，为空时表示不加锁,也就是释放设备",
+            "mock": "lock1",
+            "type": "str"
+          },
+          "lock_key": {
+            "description": "钥匙，需要和设备参数中lock_key一致",
+            "mock": "lock1",
+            "type": "str"
+          }
+        },
+        "remark": "一个带钥匙的技能",
+        "result_return": {}
+      },
+      {
+        "equipment_name": "utils",
+        "name": "print",
+        "params": {
+          "log": {
+            "description": "字符串",
+            "required": true,
+            "type": "str"
+          }
+        },
+        "remark": "一个日志打印文本程序",
+        "result_return": {}
+      },
+      {
+        "equipment_name": "utils",
+        "name": "utils_calculator",
+        "params": {
+          "a": {
+            "description": "第一个数",
+            "required": true,
+            "type": "float"
+          },
+          "operator": {
+            "allowDynamicParam": false,
+            "control": "select",
+            "description": "计算规则",
+            "options": [
+              {
+                "label": "+",
+                "value": "+"
+              },
+              {
+                "label": "-",
+                "value": "-"
+              },
+              {
+                "label": "*",
+                "value": "*"
+              },
+              {
+                "label": "/",
+                "value": "/"
+              }
+            ],
+            "required": true,
+            "type": "str"
+          },
+          "x": {
+            "description": "第二个数",
+            "required": true,
+            "type": "float"
+          }
+        },
+        "remark": "计算器",
+        "result_return": {
+          "result": {
+            "description": "result",
+            "required": true,
+            "type": "float"
+          }
+        }
+      },
+      {
+        "equipment_name": "utils",
+        "name": "utils_location",
+        "params": {
+          "calc": {
+            "description": "计算方式",
+            "mock": "-",
+            "options": [
+              {
+                "label": "加",
+                "value": "+"
+              },
+              {
+                "label": "减",
+                "value": "-"
+              },
+              {
+                "label": "乘",
+                "value": "*"
+              },
+              {
+                "label": "除",
+                "value": "/"
+              },
+              {
+                "label": "等于",
+                "value": "="
+              }
+            ],
+            "required": true,
+            "type": "str"
+          },
+          "location_config": {
+            "description": "库位配置",
+            "required": true,
+            "type": "dict"
+          },
+          "value": {
+            "description": "库位值",
+            "required": true,
+            "type": "str"
+          }
+        },
+        "remark": "库位更新技能",
+        "result_return": {}
+      },
+      {
+        "equipment_name": "utils",
+        "name": "utils_time_sleep",
+        "params": {
+          "time": {
+            "description": "模拟技能执行的时间（秒）。必须是整数。",
+            "max": 30,
+            "min": 3,
+            "mock": 5,
+            "required": true,
+            "type": "int"
+          }
+        },
+        "remark": "一个定时器延迟程序",
+        "result_return": {
+          "time": {
+            "description": "返回执行的时间",
+            "type": "int"
+          }
+        }
+      },
+      {
+        "equipment_name": "utils",
+        "name": "utils_time3",
+        "params": {},
+        "remark": "一个3s定时器延迟程序",
+        "result_return": {}
+      }
+    ]
+  },
+  "device_status": {
+    "fault_code": "",
+    "message": "",
+    "status": "idle",
+    "task": {
+      "detail": "",
+      "order": null,
+      "over_time": null,
+      "result": {
+        "rx": 50.655318115153705,
+        "ry": 50.221695597126,
+        "rz": 83.5306716863426,
+        "x": 0.9569664627248176,
+        "y": 52.82387743556025,
+        "z": 78.01651498964922
+      },
+      "run_time": 0,
+      "start_time": null,
+      "status": null,
+      "task_id": null
+    }
+  },
+  "device_params": {
+    "device_config": {
+      "dobot": [
+        {
+          "description": "ss",
+          "ip": "192.168.31.11",
+          "name": "d1",
+          "port": 5001
+        },
+        {
+          "connecting": false,
+          "description": "ddd",
+          "ip": "192.168.31.22",
+          "name": "d2",
+          "port": 5000,
+          "status": "disconnected"
+        }
+      ],
+      "modbusTCP": [
+        {
+          "connecting": false,
+          "description": "kdkk",
+          "ip": "192.168.31.22",
+          "name": "m1",
+          "port": 502,
+          "status": "disconnected",
+          "timeout": 3
+        }
+      ]
+    },
+    "env_params": {},
+    "history": {
+      "flow_manager": {
+        "你好": {
+          "completed_nodes": [
+            "start-node",
+            "node-1758611462802",
+            "node-1758611695366",
+            "node-1758611715393",
+            "node-1763705116474",
+            "node-1763710889909"
+          ],
+          "failed_nodes": [],
+          "flow_context": {
+            "node-1758611462802": {
+              "branch_attr": null,
+              "inputs": [
+                {
+                  "original_params": {
+                    "operator": "gte",
+                    "sourceValue": "{{$f:start-node:inputs:param_1}}",
+                    "targetValue": "3"
+                  }
+                },
+                {
+                  "parsed_params": {
+                    "operator": "gte",
+                    "sourceValue": 2,
+                    "targetValue": "3"
+                  }
+                },
+                {
+                  "operator": "gte",
+                  "sourceValue": 2,
+                  "targetValue": "3"
+                }
+              ],
+              "outputs": [
+                {
+                  "result": false
+                }
+              ],
+              "result": {
+                "branch": "false",
+                "data": {
+                  "operator": "gte",
+                  "result": false,
+                  "sourceValue": 2,
+                  "targetValue": "3"
+                },
+                "result": false,
+                "status": "success"
+              },
+              "timestamp": "2025-12-04T09:59:40.994777",
+              "trigger_sources": ["start-node"]
+            },
+            "node-1758611695366": {
+              "branch_attr": "node-1763710889909:true",
+              "inputs": [
+                {
+                  "params": {},
+                  "skill_name": "utils_time3"
+                }
+              ],
+              "outputs": [true],
+              "result": {
+                "message": "执行成功",
+                "status": "success"
+              },
+              "timestamp": "2025-12-04T09:59:47.107745",
+              "trigger_sources": ["node-1763710889909"]
+            },
+            "node-1758611715393": {
+              "branch_attr": "node-1763710889909:true",
+              "inputs": [],
+              "outputs": [],
+              "result": {
+                "message": "结束节点执行完成",
+                "status": "success"
+              },
+              "timestamp": "2025-12-04T09:59:47.119788",
+              "trigger_sources": ["node-1758611695366"]
+            },
+            "node-1763705116474": {
+              "branch_attr": "node-1758611462802:false",
+              "inputs": [
+                {
+                  "params": {},
+                  "skill_name": "utils_time3"
+                }
+              ],
+              "outputs": [true],
+              "result": {
+                "message": "执行成功",
+                "status": "success"
+              },
+              "timestamp": "2025-12-04T09:59:44.038715",
+              "trigger_sources": ["node-1758611462802"]
+            },
+            "node-1763710889909": {
+              "branch_attr": null,
+              "inputs": [
+                {
+                  "original_params": {
+                    "operator": "gt",
+                    "sourceValue": "{{$f:start-node:inputs:output_2}}",
+                    "targetValue": "1"
+                  }
+                },
+                {
+                  "parsed_params": {
+                    "operator": "gt",
+                    "sourceValue": 3,
+                    "targetValue": "1"
+                  }
+                },
+                {
+                  "operator": "gt",
+                  "sourceValue": 3,
+                  "targetValue": "1"
+                }
+              ],
+              "outputs": [
+                {
+                  "result": true
+                }
+              ],
+              "result": {
+                "branch": "true",
+                "data": {
+                  "operator": "gt",
+                  "result": true,
+                  "sourceValue": 3,
+                  "targetValue": "1"
+                },
+                "result": true,
+                "status": "success"
+              },
+              "timestamp": "2025-12-04T09:59:44.048873",
+              "trigger_sources": ["node-1763705116474"]
+            },
+            "start-node": {
+              "branch_attr": null,
+              "inputs": [
+                {
+                  "output_2": 3,
+                  "param_1": 2
+                }
+              ],
+              "outputs": [
+                {
+                  "output_2": 3,
+                  "param_1": 2
+                }
+              ],
+              "result": {
+                "data": {
+                  "output_2": 3,
+                  "param_1": 2
+                },
+                "message": "开始节点执行完成",
+                "status": "success"
+              },
+              "timestamp": "2025-12-04T09:59:40.981549",
+              "trigger_sources": []
+            }
+          },
+          "flow_name": "你好",
+          "initial_params": {
+            "output_2": 3,
+            "param_1": 2
+          },
+          "node_branch_attr": {
+            "node-1758611695366": "node-1763710889909:true",
+            "node-1758611715393": "node-1763710889909:true",
+            "node-1763705116474": "node-1758611462802:false"
+          },
+          "node_trigger_sources": {
+            "node-1758611462802": ["start-node"],
+            "node-1758611695366": ["node-1763710889909"],
+            "node-1758611715393": ["node-1758611695366"],
+            "node-1763705116474": ["node-1758611462802"],
+            "node-1763710889909": ["node-1763705116474"]
+          },
+          "nodes_state": {
+            "node-1758611462802": {
+              "execution_info": {
+                "duration": 0.000222,
+                "end_time": "2025-12-04T09:59:40.994771",
+                "feedbacks": "2025-12-04 09:59:40 - INFO - 执行条件节点\n2025-12-04 09:59:40 - INFO - 流程参数解析完成，参数已更新\n2025-12-04 09:59:40 - INFO - 执行条件判断: 2 gte 3\n2025-12-04 09:59:40 - INFO - 条件判断结果: False (分支: false)\n",
+                "inputs": [
+                  {
+                    "data": {
+                      "original_params": {
+                        "operator": "gte",
+                        "sourceValue": "{{$f:start-node:inputs:param_1}}",
+                        "targetValue": "3"
+                      }
+                    },
+                    "timestamp": "2025-12-04T09:59:40.994746"
+                  },
+                  {
+                    "data": {
+                      "parsed_params": {
+                        "operator": "gte",
+                        "sourceValue": 2,
+                        "targetValue": "3"
+                      }
+                    },
+                    "timestamp": "2025-12-04T09:59:40.994748"
+                  },
+                  {
+                    "data": {
+                      "operator": "gte",
+                      "sourceValue": 2,
+                      "targetValue": "3"
+                    },
+                    "timestamp": "2025-12-04T09:59:40.994761"
+                  }
+                ],
+                "outputs": [
+                  {
+                    "data": {
+                      "result": false
+                    },
+                    "timestamp": "2025-12-04T09:59:40.994762"
+                  }
+                ],
+                "start_time": "2025-12-04T09:59:40.994549"
+              },
+              "status": "success"
+            },
+            "node-1758611506259": {
+              "execution_info": {
+                "duration": 0,
+                "end_time": null,
+                "feedbacks": "",
+                "inputs": [],
+                "outputs": [],
+                "start_time": null
+              },
+              "status": "default"
+            },
+            "node-1758611695366": {
+              "execution_info": {
+                "duration": 3.046837,
+                "end_time": "2025-12-04T09:59:47.107735",
+                "feedbacks": "2025-12-04 09:59:44 - INFO - 任务开始运行\n2025-12-04 09:59:47 - INFO - 运行成功\n\n",
+                "inputs": [
+                  {
+                    "data": {
+                      "params": {},
+                      "skill_name": "utils_time3"
+                    },
+                    "timestamp": "2025-12-04T09:59:44.060932"
+                  }
+                ],
+                "outputs": [
+                  {
+                    "data": true,
+                    "timestamp": "2025-12-04T09:59:47.107674"
+                  }
+                ],
+                "start_time": "2025-12-04T09:59:44.060898"
+              },
+              "status": "success"
+            },
+            "node-1758611715393": {
+              "execution_info": {
+                "duration": 0.000023,
+                "end_time": "2025-12-04T09:59:47.119784",
+                "feedbacks": "2025-12-04 09:59:47 - INFO - 结束节点执行\n",
+                "inputs": [],
+                "outputs": [],
+                "start_time": "2025-12-04T09:59:47.119761"
+              },
+              "status": "success"
+            },
+            "node-1763705116474": {
+              "execution_info": {
+                "duration": 3.033119,
+                "end_time": "2025-12-04T09:59:44.038694",
+                "feedbacks": "2025-12-04 09:59:41 - INFO - 任务开始运行\n2025-12-04 09:59:44 - INFO - 运行成功\n\n",
+                "inputs": [
+                  {
+                    "data": {
+                      "params": {},
+                      "skill_name": "utils_time3"
+                    },
+                    "timestamp": "2025-12-04T09:59:41.005598"
+                  }
+                ],
+                "outputs": [
+                  {
+                    "data": true,
+                    "timestamp": "2025-12-04T09:59:44.038579"
+                  }
+                ],
+                "start_time": "2025-12-04T09:59:41.005575"
+              },
+              "status": "success"
+            },
+            "node-1763710889909": {
+              "execution_info": {
+                "duration": 0.000157,
+                "end_time": "2025-12-04T09:59:44.048865",
+                "feedbacks": "2025-12-04 09:59:44 - INFO - 执行条件节点\n2025-12-04 09:59:44 - INFO - 流程参数解析完成，参数已更新\n2025-12-04 09:59:44 - INFO - 执行条件判断: 3 gt 1\n2025-12-04 09:59:44 - INFO - 条件判断结果: True (分支: true)\n",
+                "inputs": [
+                  {
+                    "data": {
+                      "original_params": {
+                        "operator": "gt",
+                        "sourceValue": "{{$f:start-node:inputs:output_2}}",
+                        "targetValue": "1"
+                      }
+                    },
+                    "timestamp": "2025-12-04T09:59:44.048832"
+                  },
+                  {
+                    "data": {
+                      "parsed_params": {
+                        "operator": "gt",
+                        "sourceValue": 3,
+                        "targetValue": "1"
+                      }
+                    },
+                    "timestamp": "2025-12-04T09:59:44.048836"
+                  },
+                  {
+                    "data": {
+                      "operator": "gt",
+                      "sourceValue": 3,
+                      "targetValue": "1"
+                    },
+                    "timestamp": "2025-12-04T09:59:44.048851"
+                  }
+                ],
+                "outputs": [
+                  {
+                    "data": {
+                      "result": true
+                    },
+                    "timestamp": "2025-12-04T09:59:44.048853"
+                  }
+                ],
+                "start_time": "2025-12-04T09:59:44.048708"
+              },
+              "status": "success"
+            },
+            "node-1763711594587": {
+              "execution_info": {
+                "duration": 0,
+                "end_time": null,
+                "feedbacks": "",
+                "inputs": [],
+                "outputs": [],
+                "start_time": null
+              },
+              "status": "default"
+            },
+            "node-1763948512670": {
+              "execution_info": {
+                "duration": 0,
+                "end_time": null,
+                "feedbacks": "",
+                "inputs": [],
+                "outputs": [],
+                "start_time": null
+              },
+              "status": "default"
+            },
+            "node-1763948938073": {
+              "execution_info": {
+                "duration": 0,
+                "end_time": null,
+                "feedbacks": "",
+                "inputs": [],
+                "outputs": [],
+                "start_time": null
+              },
+              "status": "default"
+            },
+            "node-1763953827703": {
+              "execution_info": {
+                "duration": 0,
+                "end_time": null,
+                "feedbacks": "",
+                "inputs": [],
+                "outputs": [],
+                "start_time": null
+              },
+              "status": "default"
+            },
+            "start-node": {
+              "execution_info": {
+                "duration": 0.000041,
+                "end_time": "2025-12-04T09:59:40.981544",
+                "feedbacks": "2025-12-04 09:59:40 - INFO - 开始节点执行\n",
+                "inputs": [
+                  {
+                    "data": {
+                      "output_2": 3,
+                      "param_1": 2
+                    },
+                    "timestamp": "2025-12-04T09:59:40.981541"
+                  }
+                ],
+                "outputs": [
+                  {
+                    "data": {
+                      "output_2": 3,
+                      "param_1": 2
+                    },
+                    "timestamp": "2025-12-04T09:59:40.981543"
+                  }
+                ],
+                "start_time": "2025-12-04T09:59:40.981503"
+              },
+              "status": "success"
+            }
+          },
+          "status": "success"
+        }
+      }
+    },
+    "location": {
+      "左侧样品管": {
+        "name": "左侧样品管",
+        "type": "int",
+        "unit": "个",
+        "value": 21
+      },
+      "消毒液体": {
+        "name": "消毒液体",
+        "type": "float",
+        "unit": "ml",
+        "value": 100.56
+      },
+      "移液枪头": {
+        "name": "移液枪头",
+        "type": "int",
+        "unit": "个",
+        "value": 98
+      }
+    },
+    "lock_key": null,
+    "point": {
+      "a": {
+        "P1": {
+          "point": "{{common/P1}}",
+          "remark": "坐标原点",
+          "speed": 80
+        },
+        "P2": {
+          "point": "{{common/P1}}",
+          "remark": "坐标原点",
+          "speed": 41
+        },
+        "P3": {
+          "offset": [10, 20, 0, 0, 0, 0],
+          "origin": "{{common/P1}}",
+          "remark": "偏移坐标到托盘上方",
+          "speed": 50
+        },
+        "P4": {
+          "point": [10.67, 23.02, 47.59, 38.31, 36.44, 54.01],
+          "remark": "过渡点位",
+          "speed": 50
+        },
+        "P5": {
+          "offset": [-2, 0, 0, 0, 0, 0],
+          "origin": "{{a/P4}}",
+          "remark": "1抓取点位",
+          "speed": 50
+        },
+        "P6": {
+          "offset": [37.35, 64.62, 24.56, -31.21, -7.37, 3.06],
+          "origin": "{{a/P4}}",
+          "remark": "",
+          "speed": 50
+        },
+        "P7": {
+          "point": [25.87, 77.2, 20.99, 24.86, 18.4, 52.01],
+          "remark": "",
+          "speed": 50
+        }
+      },
+      "a2": {
+        "P1": {
+          "point": [94.25, 37.48, 96.86, 85.81, 61.82, 53.73],
+          "remark": "",
+          "speed": 50
+        },
+        "P2": {
+          "point": "{{common/P1}}",
+          "remark": "坐标原点",
+          "speed": 80
+        },
+        "P3": {
+          "point": [54.71, 17.07, 46.31, 82.72, 74.72, 24.19],
+          "remark": "",
+          "speed": 50
+        },
+        "P4": {
+          "offset": [27.48, 59.66, -42.48, -42.34, -54.32, 16.54],
+          "origin": "{{a2/P3}}",
+          "remark": "",
+          "speed": 50
+        }
+      },
+      "common": {
+        "P1": {
+          "point": [295.39, -168.33, 580, 180, 0, 180],
+          "remark": "坐标原点",
+          "speed": 80
+        },
+        "P2": {
+          "joint": [29.57, 71.54, 20.91, 55.08, 36.18, 100.11],
+          "remark": "左侧基点",
+          "speed": 50
+        },
+        "P3": {
+          "point": [5.42, 4.22, 72.06, 53.28, 13.33, 70.78],
+          "remark": "右侧基点",
+          "speed": 50
+        }
+      },
+      "粉末台-梅特勒": {
+        "P1": {
+          "point": "{{common/P3}}",
+          "remark": "右侧基点",
+          "speed": 50
+        },
+        "P2": {
+          "offset": [31.24, 54.55, -68.18, -36.49, 43.75, 27.59],
+          "origin": "{{common/P3}}",
+          "remark": "",
+          "speed": 50
+        },
+        "P3": {
+          "point": [0.68, 62.82, 23.82, 36.47, 87.62, 16.47],
+          "remark": "",
+          "speed": 50
+        }
+      }
+    },
+    "sensor": {},
+    "start_time": "2025-12-04 10:00:30",
+    "step": {
+      "step1": {
+        "description": "设备系统初始化操作",
+        "input_params": [],
+        "reading": [
+          {
+            "address": 3036,
+            "count": 1,
+            "data_type": "bool",
+            "description": "",
+            "device_name": "modbus1",
+            "expected_value": true,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 10000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step1",
+        "writing": [
+          {
+            "address": 4000,
+            "data_type": "bool",
+            "description": "执行设备初始化",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step10": {
+        "description": "龙门X轴或Y轴回零操作",
+        "input_params": [
+          {
+            "dataType": "string",
+            "defaultValue": "x",
+            "description": "轴名称(x或y)",
+            "name": "axis"
+          }
+        ],
+        "reading": [
+          {
+            "address": 3100,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查龙门X轴无报警状态",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 10000,
+            "upper_tolerance": 0
+          },
+          {
+            "address": 3103,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查龙门Y轴无报警状态",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 10000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step10",
+        "writing": [
+          {
+            "address": 4105,
+            "data_type": "bool",
+            "description": "龙门X轴回零",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          },
+          {
+            "address": 4111,
+            "data_type": "bool",
+            "description": "龙门Y轴回零",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step11": {
+        "description": "龙门X轴相对位置移动操作",
+        "input_params": [
+          {
+            "dataType": "float",
+            "defaultValue": "0",
+            "description": "相对移动距离(mm)",
+            "name": "distance"
+          }
+        ],
+        "reading": [
+          {
+            "address": 3100,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查龙门X轴无报警状态",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 8000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step11",
+        "writing": [
+          {
+            "address": 4504,
+            "data_type": "float",
+            "description": "设置龙门X轴相对移动距离",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${distance}"
+          },
+          {
+            "address": 4103,
+            "data_type": "bool",
+            "description": "执行龙门X轴相对移动",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step12": {
+        "description": "龙门Y轴相对位置移动操作",
+        "input_params": [
+          {
+            "dataType": "float",
+            "defaultValue": "0",
+            "description": "相对移动距离(mm)",
+            "name": "distance"
+          }
+        ],
+        "reading": [
+          {
+            "address": 3103,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查龙门Y轴无报警状态",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 8000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step12",
+        "writing": [
+          {
+            "address": 4512,
+            "data_type": "float",
+            "description": "设置龙门Y轴相对移动距离",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${distance}"
+          },
+          {
+            "address": 4109,
+            "data_type": "bool",
+            "description": "执行龙门Y轴相对移动",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step13": {
+        "description": "龙门XY轴插补移动操作",
+        "input_params": [
+          {
+            "dataType": "float",
+            "defaultValue": "0",
+            "description": "龙门X轴插补坐标",
+            "name": "x_register"
+          },
+          {
+            "dataType": "float",
+            "defaultValue": "0",
+            "description": "龙门Y轴插补坐标",
+            "name": "y_register"
+          },
+          {
+            "dataType": "float",
+            "defaultValue": "0",
+            "description": "龙门XY轴插补速度",
+            "name": "xy_speed"
+          }
+        ],
+        "reading": [
+          {
+            "address": 3100,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查龙门X轴无报警状态",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 8000,
+            "upper_tolerance": 0
+          },
+          {
+            "address": 3103,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查龙门Y轴无报警状态",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 8000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step13",
+        "writing": [
+          {
+            "address": 4532,
+            "data_type": "bool",
+            "description": "龙门X轴插补坐标",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "${x_register}"
+          },
+          {
+            "address": 4534,
+            "data_type": "bool",
+            "description": "龙门Y轴插补坐标",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "${y_register}"
+          },
+          {
+            "address": 4536,
+            "data_type": "bool",
+            "description": "龙门XY轴插补速度",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "${xy_speed}"
+          },
+          {
+            "address": 4112,
+            "data_type": "bool",
+            "description": "执行龙门XY插补移动",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step14": {
+        "description": "翻转Z轴正向点动操作",
+        "input_params": [],
+        "reading": [
+          {
+            "address": 3106,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查翻转Z轴无报警状态",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 3000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step14",
+        "writing": [
+          {
+            "address": 4113,
+            "data_type": "bool",
+            "description": "翻转Z轴正向点动",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step15": {
+        "description": "翻转Z轴负向点动操作",
+        "input_params": [],
+        "reading": [
+          {
+            "address": 3106,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查翻转Z轴无报警状态",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 3000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step15",
+        "writing": [
+          {
+            "address": 4114,
+            "data_type": "bool",
+            "description": "翻转Z轴负向点动",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step16": {
+        "description": "翻转Z轴绝对定位移动操作",
+        "input_params": [
+          {
+            "dataType": "float",
+            "defaultValue": "0",
+            "description": "目标速度(mm/s)",
+            "name": "speed"
+          },
+          {
+            "dataType": "float",
+            "defaultValue": "0",
+            "description": "目标位置(mm)",
+            "name": "position"
+          }
+        ],
+        "reading": [
+          {
+            "address": 3106,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查翻转Z轴无报警状态",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 8000,
+            "upper_tolerance": 0
+          },
+          {
+            "address": 3504,
+            "count": 1,
+            "data_type": "float",
+            "description": "检查翻转Z轴当前位置",
+            "device_name": "modbus1",
+            "expected_value": "${position}",
+            "lower_tolerance": 0,
+            "register_type": "holding_registers",
+            "timeout": 8000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step16",
+        "writing": [
+          {
+            "address": 4522,
+            "data_type": "float",
+            "description": "设置翻转Z轴目标位置",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${position}"
+          },
+          {
+            "address": 4516,
+            "data_type": "float",
+            "description": "设置翻转Z轴目标速度",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${speed}"
+          },
+          {
+            "address": 4115,
+            "data_type": "bool",
+            "description": "执行翻转Z轴绝对定位",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step17": {
+        "description": "翻转Z轴相对位置移动操作",
+        "input_params": [
+          {
+            "dataType": "float",
+            "defaultValue": "0",
+            "description": "相对移动距离(mm)",
+            "name": "distance"
+          }
+        ],
+        "reading": [
+          {
+            "address": 3106,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查翻转Z轴无报警状态",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 8000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step17",
+        "writing": [
+          {
+            "address": 4116,
+            "data_type": "float",
+            "description": "执行翻转Z轴相对移动",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${distance}"
+          }
+        ]
+      },
+      "step18": {
+        "description": "翻转Z轴回到原点位置",
+        "input_params": [],
+        "reading": [
+          {
+            "address": 3106,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查翻转Z轴无报警状态",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 10000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step18",
+        "writing": [
+          {
+            "address": 4117,
+            "data_type": "bool",
+            "description": "翻转Z轴回原",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step19": {
+        "description": "停止翻转Z轴运动",
+        "input_params": [],
+        "reading": [
+          {
+            "address": 3106,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查翻转Z轴无报警状态",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 3000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step19",
+        "writing": [
+          {
+            "address": 4118,
+            "data_type": "bool",
+            "description": "翻转Z轴停止",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step20": {
+        "description": "培养皿翻转回到原点位置",
+        "input_params": [],
+        "reading": [],
+        "step_id": "step20",
+        "writing": [
+          {
+            "address": 4202,
+            "data_type": "bool",
+            "description": "培养皿翻转回原触发",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step21": {
+        "description": "控制培养皿翻转到指定位置",
+        "input_params": [
+          {
+            "dataType": "float",
+            "defaultValue": "",
+            "description": "目标位置",
+            "name": "position"
+          },
+          {
+            "dataType": "float",
+            "defaultValue": "",
+            "description": "移动速度",
+            "name": "speed"
+          },
+          {
+            "dataType": "float",
+            "defaultValue": "",
+            "description": "扭矩设置",
+            "name": "torque"
+          }
+        ],
+        "reading": [],
+        "step_id": "step21",
+        "writing": [
+          {
+            "address": 4584,
+            "data_type": "float",
+            "description": "设置培养皿翻转位置",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${position}"
+          },
+          {
+            "address": 4586,
+            "data_type": "float",
+            "description": "设置培养皿翻转速度",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${speed}"
+          },
+          {
+            "address": 4588,
+            "data_type": "float",
+            "description": "设置培养皿翻转扭矩",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${torque}"
+          },
+          {
+            "address": 4203,
+            "data_type": "bool",
+            "description": "培养皿翻转触发",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step22": {
+        "description": "培养皿正向点动操作",
+        "input_params": [],
+        "reading": [
+          {
+            "address": 3112,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查培养皿旋转轴无报警状态",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 3000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step22",
+        "writing": [
+          {
+            "address": 4125,
+            "data_type": "bool",
+            "description": "培养皿正向点动",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step23": {
+        "description": "培养皿负向点动操作",
+        "input_params": [],
+        "reading": [
+          {
+            "address": 3112,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查培养皿旋转轴无报警状态",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 3000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step23",
+        "writing": [
+          {
+            "address": 4126,
+            "data_type": "bool",
+            "description": "培养皿负向点动",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step24": {
+        "description": "培养皿旋转轴绝对定位移动操作",
+        "input_params": [
+          {
+            "dataType": "float",
+            "defaultValue": "0",
+            "description": "目标角度(度)",
+            "name": "angle"
+          }
+        ],
+        "reading": [
+          {
+            "address": 3112,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查培养皿旋转轴无报警状态",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 8000,
+            "upper_tolerance": 0
+          },
+          {
+            "address": 3508,
+            "count": 1,
+            "data_type": "float",
+            "description": "检查培养皿旋转轴当前角度",
+            "device_name": "modbus1",
+            "expected_value": "${angle}",
+            "lower_tolerance": 0,
+            "register_type": "holding_registers",
+            "timeout": 8000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step24",
+        "writing": [
+          {
+            "address": 4544,
+            "data_type": "float",
+            "description": "设置培养皿旋转角度",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${angle}"
+          },
+          {
+            "address": 4127,
+            "data_type": "bool",
+            "description": "执行培养皿旋转绝对定位",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step25": {
+        "description": "培养皿相对角度旋转操作",
+        "input_params": [
+          {
+            "dataType": "float",
+            "defaultValue": "0",
+            "description": "相对旋转角度(度)",
+            "name": "angle"
+          }
+        ],
+        "reading": [
+          {
+            "address": 3112,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查培养皿旋转轴无报警状态",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 8000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step25",
+        "writing": [
+          {
+            "address": 4128,
+            "data_type": "float",
+            "description": "执行培养皿相对旋转",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${angle}"
+          }
+        ]
+      },
+      "step26": {
+        "description": "培养皿旋转回到原点位置",
+        "input_params": [],
+        "reading": [
+          {
+            "address": 3112,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查培养皿旋转轴无报警状态",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 10000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step26",
+        "writing": [
+          {
+            "address": 4129,
+            "data_type": "bool",
+            "description": "培养皿旋转回原",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step27": {
+        "description": "停止培养皿旋转运动",
+        "input_params": [],
+        "reading": [
+          {
+            "address": 3112,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查培养皿旋转轴无报警状态",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 3000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step27",
+        "writing": [
+          {
+            "address": 4130,
+            "data_type": "bool",
+            "description": "培养皿旋转停止",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step28": {
+        "description": "管夹Y轴正向点动操作",
+        "input_params": [],
+        "reading": [
+          {
+            "address": 3109,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查管夹Y轴无报警状态",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 3000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step28",
+        "writing": [
+          {
+            "address": 4119,
+            "data_type": "bool",
+            "description": "管夹Y轴正向点动",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step29": {
+        "description": "管夹Y轴负向点动操作",
+        "input_params": [],
+        "reading": [
+          {
+            "address": 3109,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查管夹Y轴无报警状态",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 3000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step29",
+        "writing": [
+          {
+            "address": 4120,
+            "data_type": "bool",
+            "description": "管夹Y轴负向点动",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step3": {
+        "description": "设备复位",
+        "input_params": [],
+        "reading": [],
+        "step_id": "step3",
+        "writing": [
+          {
+            "address": 4002,
+            "data_type": "bool",
+            "description": "执行设备复位",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step30": {
+        "description": "管夹Y轴绝对定位移动操作",
+        "input_params": [
+          {
+            "dataType": "float",
+            "defaultValue": "0",
+            "description": "移动速度(mm/s)",
+            "name": "speed"
+          },
+          {
+            "dataType": "float",
+            "defaultValue": "0",
+            "description": "目标位置(mm)",
+            "name": "position"
+          }
+        ],
+        "reading": [
+          {
+            "address": 3109,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查管夹Y轴无报警状态",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 8000,
+            "upper_tolerance": 0
+          },
+          {
+            "address": 3506,
+            "count": 1,
+            "data_type": "float",
+            "description": "检查管夹Y轴当前位置",
+            "device_name": "modbus1",
+            "expected_value": "${position}",
+            "lower_tolerance": 0,
+            "register_type": "holding_registers",
+            "timeout": 8000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step30",
+        "writing": [
+          {
+            "address": 4530,
+            "data_type": "float",
+            "description": "设置管夹Y轴目标位置",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${position}"
+          },
+          {
+            "address": 4524,
+            "data_type": "float",
+            "description": "设置管夹Y轴移动速度",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${speed}"
+          },
+          {
+            "address": 4121,
+            "data_type": "bool",
+            "description": "执行管夹Y轴绝对定位",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step31": {
+        "description": "管夹Y轴相对位置移动操作",
+        "input_params": [
+          {
+            "dataType": "float",
+            "defaultValue": "0",
+            "description": "相对移动距离(mm)",
+            "name": "distance"
+          }
+        ],
+        "reading": [
+          {
+            "address": 3109,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查管夹Y轴无报警状态",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 8000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step31",
+        "writing": [
+          {
+            "address": 4528,
+            "data_type": "float",
+            "description": "设置管夹y轴相对移动距离",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${distance}"
+          },
+          {
+            "address": 4122,
+            "data_type": "bool",
+            "description": "执行管夹Y轴相对移动",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step32": {
+        "description": "管夹Y轴回到原点位置",
+        "input_params": [],
+        "reading": [
+          {
+            "address": 3109,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查管夹Y轴无报警状态",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 6000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step32",
+        "writing": [
+          {
+            "address": 4123,
+            "data_type": "bool",
+            "description": "管夹Y轴回原",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step33": {
+        "description": "停止管夹Y轴运动",
+        "input_params": [],
+        "reading": [
+          {
+            "address": 3109,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查管夹Y轴无报警状态",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 3000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step33",
+        "writing": [
+          {
+            "address": 4124,
+            "data_type": "bool",
+            "description": "管夹Y轴停止",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step34": {
+        "description": "机械臂末端连接的手爪上电",
+        "input_params": [],
+        "reading": [],
+        "step_id": "step34",
+        "writing": [
+          {
+            "address": 4317,
+            "data_type": "bool",
+            "description": "机械臂快换手爪上电",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "single",
+            "write_value": "1"
+          },
+          {
+            "address": 4317,
+            "data_type": "bool",
+            "delay_time": 500,
+            "description": "清空触发信号",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "single",
+            "write_value": "0"
+          }
+        ]
+      },
+      "step35": {
+        "description": "机械臂末端连接的手爪断电",
+        "input_params": [],
+        "reading": [],
+        "step_id": "step35",
+        "writing": [
+          {
+            "address": 4318,
+            "data_type": "bool",
+            "description": "机械臂快换手爪断电",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step36": {
+        "description": "机械臂末端抓紧需要连接的手爪",
+        "input_params": [],
+        "reading": [],
+        "step_id": "step36",
+        "writing": [
+          {
+            "address": 4320,
+            "data_type": "bool",
+            "description": "",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step37": {
+        "description": "机械臂末端松开需要连接的手爪",
+        "input_params": [],
+        "reading": [],
+        "step_id": "step37",
+        "writing": [
+          {
+            "address": 4319,
+            "data_type": "bool",
+            "description": "",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step38": {
+        "description": "快换试管夹爪回原",
+        "input_params": [],
+        "reading": [],
+        "step_id": "step38",
+        "writing": [
+          {
+            "address": 4208,
+            "data_type": "bool",
+            "description": "快换试管夹爪回原",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step39": {
+        "description": "控制快换试管夹爪移动",
+        "input_params": [
+          {
+            "dataType": "float",
+            "defaultValue": "30",
+            "description": "夹爪速度",
+            "name": "speed"
+          },
+          {
+            "dataType": "float",
+            "defaultValue": "60",
+            "description": "扭矩设置",
+            "name": "torque"
+          },
+          {
+            "dataType": "float",
+            "defaultValue": "",
+            "description": "目标位置(mm)",
+            "name": "position"
+          }
+        ],
+        "reading": [
+          {
+            "address": 3538,
+            "count": 1,
+            "data_type": "float",
+            "description": "读取快换试管夹爪位置",
+            "device_name": "modbus1",
+            "expected_value": "${position}",
+            "lower_tolerance": 0,
+            "register_type": "holding_registers",
+            "timeout": 2000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step39",
+        "writing": [
+          {
+            "address": 4604,
+            "data_type": "float",
+            "description": "设置夹爪速度",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${speed}"
+          },
+          {
+            "address": 4606,
+            "data_type": "bool",
+            "description": "设置夹爪扭矩",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "${torque}"
+          },
+          {
+            "address": 4602,
+            "data_type": "float",
+            "description": "设置夹爪位置",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${position}"
+          },
+          {
+            "address": 4209,
+            "data_type": "bool",
+            "description": "快换试管夹爪触发",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step4": {
+        "description": "机械臂快换手爪通讯复位",
+        "input_params": [],
+        "reading": [],
+        "step_id": "step4",
+        "writing": [
+          {
+            "address": 4009,
+            "data_type": "bool",
+            "description": "",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step40": {
+        "description": "快换研磨盖夹爪回原",
+        "input_params": [],
+        "reading": [],
+        "step_id": "step40",
+        "writing": [
+          {
+            "address": 4210,
+            "data_type": "bool",
+            "description": "",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step41": {
+        "description": "控制快换研磨盖夹爪移动",
+        "input_params": [
+          {
+            "dataType": "float",
+            "defaultValue": "30",
+            "description": "夹爪速度",
+            "name": "speed"
+          },
+          {
+            "dataType": "float",
+            "defaultValue": "60",
+            "description": "扭矩设置",
+            "name": "torque"
+          },
+          {
+            "dataType": "float",
+            "defaultValue": "",
+            "description": "目标位置(mm)",
+            "name": "position"
+          }
+        ],
+        "reading": [
+          {
+            "address": 3520,
+            "count": 1,
+            "data_type": "float",
+            "description": "检查快换研磨盖夹爪当前位置",
+            "device_name": "modbus1",
+            "expected_value": "${position}",
+            "lower_tolerance": 0,
+            "register_type": "holding_registers",
+            "timeout": 2000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step41",
+        "writing": [
+          {
+            "address": 4610,
+            "data_type": "float",
+            "description": "设置夹爪速度",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${speed}"
+          },
+          {
+            "address": 4612,
+            "data_type": "bool",
+            "description": "设置夹爪扭矩",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "${torque}"
+          },
+          {
+            "address": 4608,
+            "data_type": "float",
+            "description": "设置夹爪位置",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${position}"
+          },
+          {
+            "address": 4211,
+            "data_type": "bool",
+            "description": "快换研磨盖夹爪触发",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step42": {
+        "description": "快换治具夹爪回原",
+        "input_params": [],
+        "reading": [],
+        "step_id": "step42",
+        "writing": [
+          {
+            "address": 4212,
+            "data_type": "bool",
+            "description": "快换治具夹爪回原",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step43": {
+        "description": "控制快换治具夹爪移动",
+        "input_params": [
+          {
+            "dataType": "float",
+            "defaultValue": "30",
+            "description": "夹爪速度",
+            "name": "speed"
+          },
+          {
+            "dataType": "float",
+            "defaultValue": "60",
+            "description": "扭矩设置",
+            "name": "torque"
+          },
+          {
+            "dataType": "float",
+            "defaultValue": "",
+            "description": "目标位置(mm)",
+            "name": "position"
+          }
+        ],
+        "reading": [
+          {
+            "address": 3522,
+            "count": 1,
+            "data_type": "float",
+            "description": "检查快换治具夹爪当前位置",
+            "device_name": "modbus1",
+            "expected_value": "${position}",
+            "lower_tolerance": 0,
+            "register_type": "holding_registers",
+            "timeout": 2000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step43",
+        "writing": [
+          {
+            "address": 4616,
+            "data_type": "float",
+            "description": "设置夹爪速度",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${speed}"
+          },
+          {
+            "address": 4618,
+            "data_type": "bool",
+            "description": "设置夹爪扭矩",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "${torque}"
+          },
+          {
+            "address": 4614,
+            "data_type": "float",
+            "description": "设置夹爪位置",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${position}"
+          },
+          {
+            "address": 4213,
+            "data_type": "bool",
+            "description": "快换治具夹爪触发",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step44": {
+        "description": "快换培养皿夹爪回原",
+        "input_params": [],
+        "reading": [],
+        "step_id": "step44",
+        "writing": [
+          {
+            "address": 4214,
+            "data_type": "bool",
+            "description": "快换培养皿夹爪回原",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step45": {
+        "description": "控制快换培养皿夹爪移动",
+        "input_params": [
+          {
+            "dataType": "float",
+            "defaultValue": "30",
+            "description": "夹爪速度",
+            "name": "speed"
+          },
+          {
+            "dataType": "float",
+            "defaultValue": "60",
+            "description": "扭矩设置",
+            "name": "torque"
+          },
+          {
+            "dataType": "float",
+            "defaultValue": "10",
+            "description": "目标位置(mm)",
+            "name": "position"
+          }
+        ],
+        "reading": [
+          {
+            "address": 3524,
+            "count": 1,
+            "data_type": "float",
+            "description": "检查快换培养皿夹爪当前位置",
+            "device_name": "modbus1",
+            "expected_value": "${position}",
+            "lower_tolerance": 0.1,
+            "register_type": "holding_register",
+            "timeout": 10000,
+            "upper_tolerance": 0.1
+          }
+        ],
+        "step_id": "step45",
+        "writing": [
+          {
+            "address": 4622,
+            "data_type": "float",
+            "description": "设置夹爪速度",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${speed}"
+          },
+          {
+            "address": 4624,
+            "data_type": "float",
+            "description": "设置夹爪扭矩",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${torque}"
+          },
+          {
+            "address": 4620,
+            "data_type": "float",
+            "description": "设置夹爪位置",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${position}"
+          },
+          {
+            "address": 4215,
+            "data_type": "bool",
+            "description": "快换培养皿夹爪触发",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "single",
+            "write_value": "1"
+          },
+          {
+            "address": 4215,
+            "data_type": "bool",
+            "delay_time": 500,
+            "description": "清空触发信号",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "single",
+            "write_value": "0"
+          }
+        ]
+      },
+      "step46": {
+        "description": "加研磨珠轴正向点动",
+        "input_params": [],
+        "reading": [
+          {
+            "address": 3116,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查研磨珠轴无报警状态",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 3000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step46",
+        "writing": [
+          {
+            "address": 4131,
+            "data_type": "bool",
+            "description": "加研磨珠轴正向点动",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step47": {
+        "description": "加研磨珠轴负向点动",
+        "input_params": [],
+        "reading": [
+          {
+            "address": 3116,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查研磨珠轴无报警状态",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0.1,
+            "register_type": "coil",
+            "timeout": 3000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step47",
+        "writing": [
+          {
+            "address": 4132,
+            "data_type": "bool",
+            "description": "加研磨珠轴负向点动",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step48": {
+        "description": "加研磨珠轴停止",
+        "input_params": [],
+        "reading": [
+          {
+            "address": 3116,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查研磨珠轴无报警状态",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 2000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step48",
+        "writing": [
+          {
+            "address": 4133,
+            "data_type": "bool",
+            "description": "加研磨珠轴停止",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step49": {
+        "description": "增菌液Z轴回零",
+        "input_params": [],
+        "reading": [
+          {
+            "address": 3119,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查增菌液Z轴无报警状态",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 10000,
+            "upper_tolerance": 0
+          },
+          {
+            "address": 3120,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查增菌液Z轴回零完成状态",
+            "device_name": "modbus1",
+            "expected_value": 1,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 10000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step49",
+        "writing": [
+          {
+            "address": 4134,
+            "data_type": "bool",
+            "description": "增菌液Z轴回零",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step5": {
+        "description": "龙门轴正向点动",
+        "input_params": [
+          {
+            "dataType": "string",
+            "defaultValue": "x",
+            "description": "目标轴",
+            "name": "axis"
+          }
+        ],
+        "reading": [],
+        "step_id": "step5",
+        "writing": [
+          {
+            "address": 4106,
+            "data_type": "bool",
+            "description": "龙门Y轴正向点动",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          },
+          {
+            "address": 4100,
+            "data_type": "bool",
+            "description": "龙门X轴正向点动",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step50": {
+        "description": "增菌液Z轴速度写入",
+        "input_params": [
+          {
+            "dataType": "float",
+            "defaultValue": "2",
+            "description": "增菌液z轴速度写入",
+            "name": "speed"
+          }
+        ],
+        "reading": [
+          {
+            "address": 3119,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查增菌液Z轴无报警状态",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 2000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step50",
+        "writing": [
+          {
+            "address": 4554,
+            "data_type": "float",
+            "description": "增菌液Z轴速度",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${speed}"
+          },
+          {
+            "address": 4135,
+            "data_type": "bool",
+            "description": "设置增菌液Z轴速度",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step51": {
+        "description": "增菌液Z轴移动到指定位置",
+        "input_params": [
+          {
+            "dataType": "float",
+            "defaultValue": "0",
+            "description": "增菌液Z轴定位位置",
+            "name": "position"
+          }
+        ],
+        "reading": [
+          {
+            "address": 3119,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查增菌液Z轴无报警状态",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 5000,
+            "upper_tolerance": 0
+          },
+          {
+            "address": 3121,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查增菌液Z轴定位完成状态",
+            "device_name": "modbus1",
+            "expected_value": 1,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 5000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step51",
+        "writing": [
+          {
+            "address": 4556,
+            "data_type": "float",
+            "description": "增菌液Z轴定位位置",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${position}"
+          },
+          {
+            "address": 4136,
+            "data_type": "bool",
+            "description": "增菌液Z轴定位触发",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step52": {
+        "description": "开试管盖Z轴回零",
+        "input_params": [],
+        "reading": [
+          {
+            "address": 3122,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查开试管盖Z轴无报警状态",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 10000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step52",
+        "writing": [
+          {
+            "address": 4137,
+            "data_type": "bool",
+            "description": "",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step53": {
+        "description": "开试管盖Z轴速度写入",
+        "input_params": [
+          {
+            "dataType": "float",
+            "defaultValue": "2",
+            "description": "开试管盖Z轴速度写入",
+            "name": "speed"
+          }
+        ],
+        "reading": [
+          {
+            "address": 3122,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查开试管盖Z轴无报警状态",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 2000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step53",
+        "writing": [
+          {
+            "address": 4558,
+            "data_type": "float",
+            "description": "",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${speed}"
+          },
+          {
+            "address": 4138,
+            "data_type": "bool",
+            "description": "",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step54": {
+        "description": "开试管盖Z轴移动到指定位置",
+        "input_params": [
+          {
+            "dataType": "float",
+            "defaultValue": "0",
+            "description": "开试管盖Z轴定位位置",
+            "name": "position"
+          }
+        ],
+        "reading": [
+          {
+            "address": 3122,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查开试管盖Z轴无报警状态",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 5000,
+            "upper_tolerance": 0
+          },
+          {
+            "address": 3124,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查开试管盖Z轴定位完成状态",
+            "device_name": "modbus1",
+            "expected_value": 1,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 5000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step54",
+        "writing": [
+          {
+            "address": 4560,
+            "data_type": "float",
+            "description": "开试管盖Z轴定位位置",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${position}"
+          },
+          {
+            "address": 4139,
+            "data_type": "bool",
+            "description": "开试管盖Z轴定位触发",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step55": {
+        "description": "大肯液枪Z轴回零",
+        "input_params": [],
+        "reading": [
+          {
+            "address": 3125,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查大肯液枪Z轴无报警状态",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 10000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step55",
+        "writing": [
+          {
+            "address": 4140,
+            "data_type": "bool",
+            "description": "",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step56": {
+        "description": "大肯液枪Z轴速度写入",
+        "input_params": [
+          {
+            "dataType": "float",
+            "defaultValue": "1",
+            "description": "大肯液枪Z轴速度写入",
+            "name": "speed"
+          }
+        ],
+        "reading": [
+          {
+            "address": 3125,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查大肯液枪Z轴无报警状态",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 2000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step56",
+        "writing": [
+          {
+            "address": 4562,
+            "data_type": "float",
+            "description": "",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${speed}"
+          },
+          {
+            "address": 4141,
+            "data_type": "bool",
+            "description": "",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step57": {
+        "description": "大肯液枪Z轴移动到指定位置",
+        "input_params": [
+          {
+            "dataType": "float",
+            "defaultValue": "0",
+            "description": "大肯液枪Z轴定位位置",
+            "name": "position"
+          }
+        ],
+        "reading": [
+          {
+            "address": 3125,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查大肯液枪Z轴无报警状态",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 5000,
+            "upper_tolerance": 0
+          },
+          {
+            "address": 3127,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查大肯液枪Z轴定位完成状态",
+            "device_name": "modbus1",
+            "expected_value": 1,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 5000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step57",
+        "writing": [
+          {
+            "address": "${LARGE_PIPETTE_Z_POSITION_REGISTER}",
+            "data_type": "float",
+            "description": "大肯液枪Z轴定位位置",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${position}"
+          },
+          {
+            "address": 4142,
+            "data_type": "bool",
+            "description": "大肯液枪Z轴定位触发",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step58": {
+        "description": "喷码Z轴回零",
+        "input_params": [],
+        "reading": [
+          {
+            "address": 3128,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查喷码Z轴无报警状态",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 10000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step58",
+        "writing": [
+          {
+            "address": 4143,
+            "data_type": "bool",
+            "description": "",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step59": {
+        "description": "喷码Z轴速度写入",
+        "input_params": [
+          {
+            "dataType": "float",
+            "defaultValue": "2",
+            "description": "喷码Z轴速度写入",
+            "name": "speed"
+          }
+        ],
+        "reading": [
+          {
+            "address": 3128,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查喷码Z轴无报警状态",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 2000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step59",
+        "writing": [
+          {
+            "address": 4566,
+            "data_type": "float",
+            "description": "",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${speed}"
+          },
+          {
+            "address": 4144,
+            "data_type": "bool",
+            "description": "",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step6": {
+        "description": "龙门轴负向点动",
+        "input_params": [
+          {
+            "dataType": "string",
+            "defaultValue": "x",
+            "description": "目标轴",
+            "name": "axis"
+          }
+        ],
+        "reading": [],
+        "step_id": "step6",
+        "writing": [
+          {
+            "address": 4107,
+            "data_type": "bool",
+            "description": "龙门Y轴负向点动",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          },
+          {
+            "address": 4101,
+            "data_type": "bool",
+            "description": "龙门X轴负向点动",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step60": {
+        "description": "喷码Z轴移动到指定位置",
+        "input_params": [
+          {
+            "dataType": "float",
+            "defaultValue": "0",
+            "description": "喷码Z轴定位位置",
+            "name": "position"
+          }
+        ],
+        "reading": [
+          {
+            "address": 3128,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查喷码Z轴无报警状态",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 5000,
+            "upper_tolerance": 0
+          },
+          {
+            "address": 3130,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查喷码Z轴定位完成状态",
+            "device_name": "modbus1",
+            "expected_value": 1,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 5000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step60",
+        "writing": [
+          {
+            "address": 4568,
+            "data_type": "float",
+            "description": "喷码Z轴定位位置",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${position}"
+          },
+          {
+            "address": 4145,
+            "data_type": "bool",
+            "description": "",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step61": {
+        "description": "柱塞泵回零操作",
+        "input_params": [],
+        "reading": [
+          {
+            "address": 3130,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查柱塞泵无报警状态",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 8000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step61",
+        "writing": [
+          {
+            "address": 4146,
+            "data_type": "bool",
+            "description": "柱塞泵回零",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step62": {
+        "description": "柱塞泵加液操作",
+        "input_params": [
+          {
+            "dataType": "float",
+            "defaultValue": "10",
+            "description": "加液体积(微升)",
+            "name": "volume"
+          }
+        ],
+        "reading": [],
+        "step_id": "step62",
+        "writing": [
+          {
+            "address": 4706,
+            "data_type": "int",
+            "description": "设置柱塞泵加液体积",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${volume}"
+          },
+          {
+            "address": 4147,
+            "data_type": "bool",
+            "description": "柱塞泵加液触发",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step63": {
+        "description": "培养皿夹爪回到原点位置",
+        "input_params": [],
+        "reading": [],
+        "step_id": "step63",
+        "writing": [
+          {
+            "address": 4200,
+            "data_type": "bool",
+            "description": "培养皿夹爪回原触发",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step64": {
+        "description": "控制培养皿夹爪移动到指定位置",
+        "input_params": [
+          {
+            "dataType": "float",
+            "defaultValue": "",
+            "description": "目标位置",
+            "name": "position"
+          },
+          {
+            "dataType": "float",
+            "defaultValue": "",
+            "description": "移动速度",
+            "name": "speed"
+          },
+          {
+            "dataType": "float",
+            "defaultValue": "",
+            "description": "扭矩设置",
+            "name": "torque"
+          }
+        ],
+        "reading": [
+          {
+            "address": 3516,
+            "count": 1,
+            "data_type": "float",
+            "description": "检查培养皿夹爪当前位置",
+            "device_name": "modbus1",
+            "expected_value": "${position}",
+            "lower_tolerance": 0,
+            "register_type": "holding_registers",
+            "timeout": 8000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step64",
+        "writing": [
+          {
+            "address": 4578,
+            "data_type": "float",
+            "description": "设置培养皿夹爪位置",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${position}"
+          },
+          {
+            "address": 4580,
+            "data_type": "float",
+            "description": "设置培养皿夹爪速度",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${speed}"
+          },
+          {
+            "address": 4582,
+            "data_type": "float",
+            "description": "设置培养皿夹爪扭矩",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${torque}"
+          },
+          {
+            "address": 4201,
+            "data_type": "bool",
+            "description": "培养皿夹爪触发",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step65": {
+        "description": "样品管夹爪回到原点位置",
+        "input_params": [],
+        "reading": [],
+        "step_id": "step65",
+        "writing": [
+          {
+            "address": 4204,
+            "data_type": "bool",
+            "description": "样品管夹爪回原触发",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step66": {
+        "description": "控制样品管夹爪移动到指定位置",
+        "input_params": [
+          {
+            "dataType": "float",
+            "defaultValue": "",
+            "description": "目标位置",
+            "name": "position"
+          },
+          {
+            "dataType": "float",
+            "defaultValue": "",
+            "description": "移动速度",
+            "name": "speed"
+          },
+          {
+            "dataType": "float",
+            "defaultValue": "",
+            "description": "扭矩设置",
+            "name": "torque"
+          }
+        ],
+        "reading": [
+          {
+            "address": 3544,
+            "count": 1,
+            "data_type": "float",
+            "description": "检查样品管夹爪当前位置",
+            "device_name": "modbus1",
+            "expected_value": "${position}",
+            "lower_tolerance": 0,
+            "register_type": "holding_registers",
+            "timeout": 8000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step66",
+        "writing": [
+          {
+            "address": 4590,
+            "data_type": "float",
+            "description": "设置样品管夹爪位置",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${position}"
+          },
+          {
+            "address": 4592,
+            "data_type": "float",
+            "description": "设置样品管夹爪速度",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${speed}"
+          },
+          {
+            "address": 4594,
+            "data_type": "float",
+            "description": "设置样品管夹爪扭矩",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${torque}"
+          },
+          {
+            "address": 4205,
+            "data_type": "bool",
+            "description": "样品管夹爪触发",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step67": {
+        "description": "增菌管夹爪回到原点位置",
+        "input_params": [],
+        "reading": [],
+        "step_id": "step67",
+        "writing": [
+          {
+            "address": 4206,
+            "data_type": "bool",
+            "description": "增菌管夹爪回原触发",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step68": {
+        "description": "控制增菌管夹爪移动到指定位置",
+        "input_params": [
+          {
+            "dataType": "float",
+            "defaultValue": "",
+            "description": "目标位置",
+            "name": "position"
+          },
+          {
+            "dataType": "float",
+            "defaultValue": "",
+            "description": "移动速度",
+            "name": "speed"
+          },
+          {
+            "dataType": "float",
+            "defaultValue": "",
+            "description": "扭矩设置",
+            "name": "torque"
+          }
+        ],
+        "reading": [
+          {
+            "address": 3519,
+            "count": 1,
+            "data_type": "float",
+            "description": "检查增菌管夹爪当前位置",
+            "device_name": "modbus1",
+            "expected_value": "${position}",
+            "lower_tolerance": 0,
+            "register_type": "holding_registers",
+            "timeout": 8000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step68",
+        "writing": [
+          {
+            "address": 4596,
+            "data_type": "float",
+            "description": "设置增菌管夹爪位置",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${position}"
+          },
+          {
+            "address": 4598,
+            "data_type": "float",
+            "description": "设置增菌管夹爪速度",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${speed}"
+          },
+          {
+            "address": 4600,
+            "data_type": "float",
+            "description": "设置增菌管夹爪扭矩",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${torque}"
+          },
+          {
+            "address": 4207,
+            "data_type": "bool",
+            "description": "增菌管夹爪触发",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step69": {
+        "description": "试管夹夹爪回到原点位置",
+        "input_params": [],
+        "reading": [],
+        "step_id": "step69",
+        "writing": [
+          {
+            "address": 4216,
+            "data_type": "bool",
+            "description": "试管夹夹爪回原触发",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step7": {
+        "description": "龙门X轴或Y轴停止操作",
+        "input_params": [
+          {
+            "dataType": "string",
+            "defaultValue": "x",
+            "description": "轴名称(x或y)",
+            "name": "axis"
+          }
+        ],
+        "reading": [
+          {
+            "address": 3100,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查龙门X轴无报警状态",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 3000,
+            "upper_tolerance": 0
+          },
+          {
+            "address": 3103,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查龙门Y轴无报警状态",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 3000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step7",
+        "writing": [
+          {
+            "address": 4104,
+            "data_type": "bool",
+            "description": "龙门X轴停止",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          },
+          {
+            "address": 4110,
+            "data_type": "bool",
+            "description": "龙门Y轴停止",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step70": {
+        "description": "控制试管夹夹爪移动到指定位置",
+        "input_params": [
+          {
+            "dataType": "float",
+            "defaultValue": "",
+            "description": "目标位置",
+            "name": "position"
+          },
+          {
+            "dataType": "float",
+            "defaultValue": "",
+            "description": "移动速度",
+            "name": "speed"
+          },
+          {
+            "dataType": "float",
+            "defaultValue": "",
+            "description": "扭矩设置",
+            "name": "torque"
+          }
+        ],
+        "reading": [
+          {
+            "address": 3548,
+            "count": 1,
+            "data_type": "float",
+            "description": "检查试管夹夹爪当前位置",
+            "device_name": "modbus1",
+            "expected_value": "${position}",
+            "lower_tolerance": 0,
+            "register_type": "holding_registers",
+            "timeout": 8000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step70",
+        "writing": [
+          {
+            "address": 4626,
+            "data_type": "float",
+            "description": "设置试管夹夹爪位置",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${position}"
+          },
+          {
+            "address": 4628,
+            "data_type": "float",
+            "description": "设置试管夹夹爪速度",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${speed}"
+          },
+          {
+            "address": 4630,
+            "data_type": "float",
+            "description": "设置试管夹夹爪扭矩",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${torque}"
+          },
+          {
+            "address": 4217,
+            "data_type": "bool",
+            "description": "试管夹夹爪触发",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step71": {
+        "description": "试管夹旋转回到原点位置",
+        "input_params": [],
+        "reading": [],
+        "step_id": "step71",
+        "writing": [
+          {
+            "address": 4218,
+            "data_type": "bool",
+            "description": "试管夹旋转回原触发",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step72": {
+        "description": "控制试管夹旋转到指定位置",
+        "input_params": [
+          {
+            "dataType": "float",
+            "defaultValue": "",
+            "description": "目标位置",
+            "name": "position"
+          },
+          {
+            "dataType": "float",
+            "defaultValue": "",
+            "description": "移动速度",
+            "name": "speed"
+          },
+          {
+            "dataType": "float",
+            "defaultValue": "",
+            "description": "扭矩设置",
+            "name": "torque"
+          }
+        ],
+        "reading": [
+          {
+            "address": 3550,
+            "count": 1,
+            "data_type": "float",
+            "description": "检查试管夹旋转当前位置",
+            "device_name": "modbus1",
+            "expected_value": "${position}",
+            "lower_tolerance": 0,
+            "register_type": "holding_registers",
+            "timeout": 8000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step72",
+        "writing": [
+          {
+            "address": 4632,
+            "data_type": "float",
+            "description": "设置试管夹旋转位置",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${position}"
+          },
+          {
+            "address": 4634,
+            "data_type": "float",
+            "description": "设置试管夹旋转速度",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${speed}"
+          },
+          {
+            "address": 4636,
+            "data_type": "float",
+            "description": "设置试管夹旋转扭矩",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${torque}"
+          },
+          {
+            "address": 4219,
+            "data_type": "bool",
+            "description": "试管夹旋转触发",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step73": {
+        "description": "加研磨珠模板",
+        "input_params": [
+          {
+            "dataType": "int",
+            "defaultValue": "",
+            "description": "加的研磨珠数量",
+            "name": "number"
+          }
+        ],
+        "reading": [
+          {
+            "address": 3308,
+            "count": 1,
+            "data_type": "bool",
+            "description": "",
+            "device_name": "modbus1",
+            "expected_value": true,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 5000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step73",
+        "writing": [
+          {
+            "address": 4800,
+            "data_type": "int",
+            "description": "设置加的研磨珠数量",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${number}"
+          },
+          {
+            "address": 4316,
+            "data_type": "bool",
+            "description": "触发加研磨珠",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step74": {
+        "description": "液枪回到原点位置",
+        "input_params": [],
+        "reading": [
+          {
+            "address": 3300,
+            "count": 1,
+            "data_type": "bool",
+            "description": "",
+            "device_name": "modbus1",
+            "expected_value": true,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 5000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step74",
+        "writing": [
+          {
+            "address": 4300,
+            "data_type": "bool",
+            "description": "液枪回原触发",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step75": {
+        "description": "液枪吸液操作",
+        "input_params": [
+          {
+            "dataType": "float",
+            "defaultValue": "1",
+            "description": "吸液体积(微升)",
+            "name": "volume"
+          },
+          {
+            "dataType": "float",
+            "defaultValue": "10",
+            "description": "吸液速度",
+            "name": "speed"
+          }
+        ],
+        "reading": [
+          {
+            "address": 3303,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查液枪吸液完成状态",
+            "device_name": "modbus1",
+            "expected_value": 1,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 8000,
+            "upper_tolerance": 0
+          },
+          {
+            "address": 3306,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查液面检测状态",
+            "device_name": "modbus1",
+            "expected_value": 1,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 8000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step75",
+        "writing": [
+          {
+            "address": 4700,
+            "data_type": "float",
+            "description": "设置吸液体积",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${volume}"
+          },
+          {
+            "address": 4702,
+            "data_type": "float",
+            "description": "设置吸液速度",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${speed}"
+          },
+          {
+            "address": 4302,
+            "data_type": "bool",
+            "description": "执行吸液动作",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step76": {
+        "description": "液枪吐液操作",
+        "input_params": [
+          {
+            "dataType": "float",
+            "defaultValue": "1",
+            "description": "吐液体积(微升)",
+            "name": "volume"
+          }
+        ],
+        "reading": [
+          {
+            "address": 3307,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查液枪吐液完成状态",
+            "device_name": "modbus1",
+            "expected_value": 1,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 6000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step76",
+        "writing": [
+          {
+            "address": 4701,
+            "data_type": "float",
+            "description": "设置吐液体积",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${volume}"
+          },
+          {
+            "address": 4303,
+            "data_type": "bool",
+            "description": "执行吐液动作",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step77": {
+        "description": "液枪吹打操作",
+        "input_params": [
+          {
+            "dataType": "float",
+            "defaultValue": "1",
+            "description": "吹打体积(微升)",
+            "name": "volume"
+          },
+          {
+            "dataType": "integer",
+            "defaultValue": "3",
+            "description": "吹打次数",
+            "name": "cycles"
+          }
+        ],
+        "reading": [
+          {
+            "address": 3305,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查吹打混匀完成状态",
+            "device_name": "modbus1",
+            "expected_value": 1,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 10000,
+            "upper_tolerance": 0
+          },
+          {
+            "address": 3510,
+            "count": 1,
+            "data_type": "int",
+            "description": "检查当前吹打次数",
+            "device_name": "modbus1",
+            "expected_value": "${cycles}",
+            "lower_tolerance": 0,
+            "register_type": "holding_registers",
+            "timeout": 10000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step77",
+        "writing": [
+          {
+            "address": 4703,
+            "data_type": "float",
+            "description": "设置吹打体积",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${volume}"
+          },
+          {
+            "address": 4704,
+            "data_type": "float",
+            "description": "设置吹打次数",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${cycles}"
+          },
+          {
+            "address": 4309,
+            "data_type": "bool",
+            "description": "执行吹打动作",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step78": {
+        "description": "设置研磨机程序组数",
+        "input_params": [
+          {
+            "dataType": "integer",
+            "defaultValue": "5",
+            "description": "程序组数",
+            "name": "groups"
+          }
+        ],
+        "reading": [],
+        "step_id": "step78",
+        "writing": [
+          {
+            "address": 4705,
+            "data_type": "int",
+            "description": "设置研磨机程序组数",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${groups}"
+          },
+          {
+            "address": 4224,
+            "data_type": "bool",
+            "description": "执行研磨机程序组写入",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step79": {
+        "description": "研磨机开门操作",
+        "input_params": [],
+        "reading": [],
+        "step_id": "step79",
+        "writing": [
+          {
+            "address": 4220,
+            "data_type": "bool",
+            "description": "执行研磨机开门",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "single",
+            "write_value": "1"
+          },
+          {
+            "address": 4220,
+            "data_type": "bool",
+            "delay_time": 3000,
+            "description": "",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "single",
+            "write_value": "0"
+          }
+        ]
+      },
+      "step8": {
+        "description": "龙门X轴绝对定位移动操作",
+        "input_params": [
+          {
+            "dataType": "float",
+            "defaultValue": "20",
+            "description": "手动速度",
+            "name": "speed"
+          },
+          {
+            "dataType": "float",
+            "defaultValue": "0",
+            "description": "目标位置(mm)",
+            "name": "position"
+          }
+        ],
+        "reading": [
+          {
+            "address": 3100,
+            "count": 1,
+            "data_type": "bool",
+            "description": "",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 8000,
+            "upper_tolerance": 0
+          },
+          {
+            "address": 3500,
+            "count": 1,
+            "data_type": "float",
+            "description": "",
+            "device_name": "modbus1",
+            "expected_value": "${position}",
+            "lower_tolerance": 0,
+            "register_type": "holding_registers",
+            "timeout": 8000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step8",
+        "writing": [
+          {
+            "address": 4506,
+            "data_type": "float",
+            "description": "设置龙门X轴目标位置",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${position}"
+          },
+          {
+            "address": 4500,
+            "data_type": "float",
+            "description": "设置龙门X轴手动速度",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${speed}"
+          },
+          {
+            "address": 4102,
+            "data_type": "bool",
+            "description": "执行龙门X轴绝对定位",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step80": {
+        "description": "研磨机关门操作",
+        "input_params": [],
+        "reading": [
+          {
+            "address": 3036,
+            "count": 1,
+            "data_type": "bool",
+            "description": "",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 1000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step80",
+        "writing": [
+          {
+            "address": 4221,
+            "data_type": "bool",
+            "description": "执行研磨机关门",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step81": {
+        "description": "研磨机启动操作",
+        "input_params": [],
+        "reading": [],
+        "step_id": "step81",
+        "writing": [
+          {
+            "address": 4222,
+            "data_type": "bool",
+            "description": "执行研磨机启动",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step82": {
+        "description": "研磨机停止操作",
+        "input_params": [],
+        "reading": [],
+        "step_id": "step82",
+        "writing": [
+          {
+            "address": 4223,
+            "data_type": "bool",
+            "description": "执行研磨机停止",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step83": {
+        "description": "研磨机程序组写入操作",
+        "input_params": [],
+        "reading": [],
+        "step_id": "step83",
+        "writing": [
+          {
+            "address": 4224,
+            "data_type": "bool",
+            "description": "执行研磨机程序组写入",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step84": {
+        "description": "启动混匀仪",
+        "input_params": [],
+        "reading": [
+          {
+            "address": 3011,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查混匀仪物料检测状态",
+            "device_name": "modbus1",
+            "expected_value": 1,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 3000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step84",
+        "writing": [
+          {
+            "address": 4310,
+            "data_type": "bool",
+            "description": "混匀仪启动",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "single",
+            "write_value": "1"
+          },
+          {
+            "address": 4310,
+            "data_type": "bool",
+            "delay_time": 500,
+            "description": "清空触发信号",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "single",
+            "write_value": "0"
+          }
+        ]
+      },
+      "step85": {
+        "description": "停止混匀仪",
+        "input_params": [],
+        "reading": [
+          {
+            "address": 3011,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查混匀仪物料检测状态",
+            "device_name": "modbus1",
+            "expected_value": 1,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 3000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step85",
+        "writing": [
+          {
+            "address": 4311,
+            "data_type": "bool",
+            "description": "混匀仪停止",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "single",
+            "write_value": "1"
+          },
+          {
+            "address": 4311,
+            "data_type": "bool",
+            "delay_time": 500,
+            "description": "清空触发信号",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "single",
+            "write_value": "0"
+          }
+        ]
+      },
+      "step86": {
+        "description": "培养皿喷码操作",
+        "input_params": [],
+        "reading": [
+          {
+            "address": 3129,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查喷码升降电机回零完成状态",
+            "device_name": "modbus1",
+            "expected_value": 1,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 5000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step86",
+        "writing": [
+          {
+            "address": 4314,
+            "data_type": "bool",
+            "description": "培养皿喷码",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step87": {
+        "description": "增菌管喷码操作",
+        "input_params": [],
+        "reading": [
+          {
+            "address": 3129,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查喷码升降电机回零完成状态",
+            "device_name": "modbus1",
+            "expected_value": 1,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 5000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step87",
+        "writing": [
+          {
+            "address": 4315,
+            "data_type": "bool",
+            "description": "增菌管喷码",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step88": {
+        "description": "加热棒加热到指定温度",
+        "input_params": [
+          {
+            "dataType": "int",
+            "defaultValue": "",
+            "description": "加热棒加热到的温度",
+            "name": "temp_1"
+          },
+          {
+            "dataType": "int",
+            "defaultValue": "",
+            "description": "加热棒保护温度",
+            "name": "temp_2"
+          }
+        ],
+        "reading": [
+          {
+            "address": 3800,
+            "count": 1,
+            "data_type": "int",
+            "description": "检查加热棒加热到的温度",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "holding_registers",
+            "timeout": 3000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step88",
+        "writing": [
+          {
+            "address": 4802,
+            "data_type": "int",
+            "description": "加热棒加热到的温度",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${temp_1}"
+          },
+          {
+            "address": 5500,
+            "data_type": "int",
+            "description": "加热棒保护温度",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${temp_2}"
+          },
+          {
+            "address": 4312,
+            "data_type": "bool",
+            "description": "加热棒启动",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step89": {
+        "description": "停止加热棒",
+        "input_params": [],
+        "reading": [],
+        "step_id": "step89",
+        "writing": [
+          {
+            "address": 4313,
+            "data_type": "bool",
+            "description": "加热棒停止",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step9": {
+        "description": "龙门Y轴绝对定位移动操作",
+        "input_params": [
+          {
+            "dataType": "float",
+            "defaultValue": "10",
+            "description": "手动速度",
+            "name": "speed"
+          },
+          {
+            "dataType": "float",
+            "defaultValue": "0",
+            "description": "目标位置(mm)",
+            "name": "position"
+          }
+        ],
+        "reading": [
+          {
+            "address": 3103,
+            "count": 1,
+            "data_type": "bool",
+            "description": "",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 8000,
+            "upper_tolerance": 0
+          },
+          {
+            "address": 3502,
+            "count": 1,
+            "data_type": "float",
+            "description": "",
+            "device_name": "modbus1",
+            "expected_value": "${position}",
+            "lower_tolerance": 0,
+            "register_type": "holding_registers",
+            "timeout": 8000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step9",
+        "writing": [
+          {
+            "address": 4508,
+            "data_type": "float",
+            "description": "设置龙门Y轴手动速度",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${speed}"
+          },
+          {
+            "address": 4514,
+            "data_type": "float",
+            "description": "设置龙门Y轴目标位置",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${position}"
+          },
+          {
+            "address": 4108,
+            "data_type": "bool",
+            "description": "执行龙门Y轴绝对定位",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step90": {
+        "description": "移液器回到原点位置",
+        "input_params": [],
+        "reading": [
+          {
+            "address": 3300,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查移液器回原完成状态",
+            "device_name": "modbus1",
+            "expected_value": 1,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 10000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step90",
+        "writing": [
+          {
+            "address": 4300,
+            "data_type": "bool",
+            "description": "移液器回原",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step91": {
+        "description": "移液器丢弃吸头操作",
+        "input_params": [],
+        "reading": [
+          {
+            "address": 3308,
+            "count": 1,
+            "data_type": "bool",
+            "description": "检查移液器丢弃吸头完成状态",
+            "device_name": "modbus1",
+            "expected_value": 1,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 5000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step91",
+        "writing": [
+          {
+            "address": 4304,
+            "data_type": "bool",
+            "description": "移液器丢弃吸头",
+            "device_name": "modbus1",
+            "register_type": "coil",
+            "write_mode": "coil",
+            "write_value": "1"
+          }
+        ]
+      },
+      "step92": {
+        "description": "设置移液器各项参数",
+        "input_params": [
+          {
+            "dataType": "float",
+            "defaultValue": "100",
+            "description": "移液体积(μL)",
+            "name": "volume"
+          },
+          {
+            "dataType": "float",
+            "defaultValue": "50",
+            "description": "移液速度",
+            "name": "speed"
+          },
+          {
+            "dataType": "float",
+            "defaultValue": "10",
+            "description": "吹液体积(μL)",
+            "name": "blow_volume"
+          },
+          {
+            "dataType": "integer",
+            "defaultValue": "3",
+            "description": "吹液次数",
+            "name": "blow_count"
+          }
+        ],
+        "reading": [
+          {
+            "address": 3509,
+            "count": 1,
+            "data_type": "int",
+            "description": "检查移液体积设置",
+            "device_name": "modbus1",
+            "expected_value": "${volume}",
+            "lower_tolerance": 0,
+            "register_type": "holding_registers",
+            "timeout": 3000,
+            "upper_tolerance": 0
+          },
+          {
+            "address": 3706,
+            "count": 1,
+            "data_type": "int",
+            "description": "检查吹液次数设置",
+            "device_name": "modbus1",
+            "expected_value": "${blow_count}",
+            "lower_tolerance": 0,
+            "register_type": "holding_registers",
+            "timeout": 3000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step92",
+        "writing": [
+          {
+            "address": 4700,
+            "data_type": "int",
+            "description": "设置移液体积",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${volume}"
+          },
+          {
+            "address": 4702,
+            "data_type": "float",
+            "description": "设置移液速度",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${speed}"
+          },
+          {
+            "address": 4703,
+            "data_type": "int",
+            "description": "设置吹液体积",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${blow_volume}"
+          },
+          {
+            "address": 4704,
+            "data_type": "int",
+            "description": "设置吹液次数",
+            "device_name": "modbus1",
+            "register_type": "holding_register",
+            "write_mode": "single",
+            "write_value": "${blow_count}"
+          }
+        ]
+      },
+      "step93": {
+        "description": "测试",
+        "input_params": [],
+        "reading": [
+          {
+            "address": 3036,
+            "count": 1,
+            "data_type": "bool",
+            "description": "",
+            "device_name": "modbus1",
+            "expected_value": 0,
+            "lower_tolerance": 0,
+            "register_type": "coil",
+            "timeout": 1000,
+            "upper_tolerance": 0
+          }
+        ],
+        "step_id": "step93",
+        "writing": []
+      }
+    },
+    "volt": 10
+  }
+}

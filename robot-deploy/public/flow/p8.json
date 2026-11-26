@@ -1,0 +1,495 @@
+{
+  "name": "p8",
+  "description": "仅仅用于测试层级",
+  "pid": "你好",
+  "created_at": "2025-09-18T18:35:21.826743",
+  "updated_at": "2025-10-15T16:46:59.251781",
+  "flow": {
+    "elements": [
+      {
+        "id": "start-node",
+        "type": "start",
+        "dimensions": {
+          "width": 200,
+          "height": 75
+        },
+        "computedPosition": {
+          "x": 100,
+          "y": 206,
+          "z": 0
+        },
+        "handleBounds": {
+          "source": [
+            {
+              "id": null,
+              "type": "source",
+              "nodeId": "start-node",
+              "position": "right",
+              "x": 191.99988111692818,
+              "y": 26.593753056533647,
+              "width": 12,
+              "height": 22
+            }
+          ],
+          "target": null
+        },
+        "selected": false,
+        "dragging": false,
+        "resizing": false,
+        "initialized": false,
+        "isParent": false,
+        "position": {
+          "x": 100,
+          "y": 206
+        },
+        "data": {
+          "color": "#67C23A",
+          "description": "流程的起始节点",
+          "icon": "CaretRight",
+          "label": "开始",
+          "skillInfo": {
+            "description": "流程的起始节点",
+            "equipment_name": "system",
+            "params": {},
+            "result_return": {},
+            "type": "start"
+          },
+          "type": "start"
+        },
+        "events": {},
+        "elementType": "node"
+      },
+      {
+        "id": "end-node",
+        "type": "end",
+        "dimensions": {
+          "width": 200,
+          "height": 75
+        },
+        "computedPosition": {
+          "x": 666,
+          "y": 200,
+          "z": 0
+        },
+        "handleBounds": {
+          "source": null,
+          "target": [
+            {
+              "id": null,
+              "type": "target",
+              "nodeId": "end-node",
+              "position": "left",
+              "x": -3.999987049949551,
+              "y": 26.59372792056616,
+              "width": 12,
+              "height": 22
+            }
+          ]
+        },
+        "selected": false,
+        "dragging": false,
+        "resizing": false,
+        "initialized": false,
+        "isParent": false,
+        "position": {
+          "x": 666,
+          "y": 200
+        },
+        "data": {
+          "color": "#F56C6C",
+          "description": "流程的结束节点",
+          "icon": "Close",
+          "label": "结束",
+          "type": "end"
+        },
+        "events": {},
+        "elementType": "node"
+      },
+      {
+        "id": "node-1760517396017",
+        "type": "custom",
+        "dimensions": {
+          "width": 222,
+          "height": 215
+        },
+        "computedPosition": {
+          "x": 355,
+          "y": 361,
+          "z": 1000
+        },
+        "handleBounds": {
+          "source": [
+            {
+              "id": null,
+              "type": "source",
+              "nodeId": "node-1760517396017",
+              "position": "right",
+              "x": 213.8045285602504,
+              "y": 96.49994522369965,
+              "width": 12,
+              "height": 22
+            }
+          ],
+          "target": [
+            {
+              "id": null,
+              "type": "target",
+              "nodeId": "node-1760517396017",
+              "position": "left",
+              "x": -4.000037321884523,
+              "y": 96.49994522369965,
+              "width": 12,
+              "height": 22
+            }
+          ]
+        },
+        "selected": true,
+        "dragging": false,
+        "resizing": false,
+        "initialized": false,
+        "isParent": false,
+        "position": {
+          "x": 355,
+          "y": 361
+        },
+        "data": {
+          "_clickTimestamp": 1760518012798,
+          "_updateTimestamp": 1760518016199,
+          "color": "#909399",
+          "delay_execution_time": 4,
+          "description": "一个3s定时器延迟程序",
+          "equipment_name": "utils",
+          "icon": "Tools",
+          "label": "utils_time3",
+          "params": {},
+          "skillInfo": {
+            "category": "skill",
+            "color": "#909399",
+            "description": "一个3s定时器延迟程序",
+            "equipment_name": "utils",
+            "icon": "Tools",
+            "name": "utils_time3",
+            "params": {},
+            "result_return": {},
+            "type": "utils_time3"
+          },
+          "timeout_time": 10,
+          "type": "utils_time3"
+        },
+        "events": {},
+        "elementType": "node"
+      },
+      {
+        "id": "edge-1760517399520",
+        "type": "smoothstep",
+        "source": "start-node",
+        "target": "node-1760517396017",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "events": {},
+        "label": "",
+        "animated": false,
+        "labelBgStyle": {
+          "fill": "#ffffff",
+          "fillOpacity": 0.9
+        },
+        "labelStyle": {
+          "fill": "#2d3748",
+          "fontSize": 12,
+          "fontWeight": 600
+        },
+        "selected": false,
+        "sourceNode": {
+          "id": "start-node",
+          "type": "start",
+          "dimensions": {
+            "width": 200,
+            "height": 75
+          },
+          "computedPosition": {
+            "x": 100,
+            "y": 206,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "start-node",
+                "position": "right",
+                "x": 191.99988111692818,
+                "y": 26.593753056533647,
+                "width": 12,
+                "height": 22
+              }
+            ],
+            "target": null
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 100,
+            "y": 206
+          },
+          "data": {
+            "color": "#67C23A",
+            "description": "流程的起始节点",
+            "icon": "CaretRight",
+            "label": "开始",
+            "skillInfo": {
+              "description": "流程的起始节点",
+              "equipment_name": "system",
+              "params": {},
+              "result_return": {},
+              "type": "start"
+            },
+            "type": "start"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "sourceX": 303.9998811169282,
+        "sourceY": 243.59375305653364,
+        "style": {
+          "stroke": "#909399",
+          "strokeDasharray": "none",
+          "strokeWidth": 2
+        },
+        "targetNode": {
+          "id": "node-1760517396017",
+          "type": "custom",
+          "dimensions": {
+            "width": 222,
+            "height": 215
+          },
+          "computedPosition": {
+            "x": 355,
+            "y": 361,
+            "z": 1000
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1760517396017",
+                "position": "right",
+                "x": 213.8045285602504,
+                "y": 96.49994522369965,
+                "width": 12,
+                "height": 22
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1760517396017",
+                "position": "left",
+                "x": -4.000037321884523,
+                "y": 96.49994522369965,
+                "width": 12,
+                "height": 22
+              }
+            ]
+          },
+          "selected": true,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 355,
+            "y": 361
+          },
+          "data": {
+            "_clickTimestamp": 1760518012798,
+            "_updateTimestamp": 1760518016199,
+            "color": "#909399",
+            "delay_execution_time": 4,
+            "description": "一个3s定时器延迟程序",
+            "equipment_name": "utils",
+            "icon": "Tools",
+            "label": "utils_time3",
+            "params": {},
+            "skillInfo": {
+              "category": "skill",
+              "color": "#909399",
+              "description": "一个3s定时器延迟程序",
+              "equipment_name": "utils",
+              "icon": "Tools",
+              "name": "utils_time3",
+              "params": {},
+              "result_return": {},
+              "type": "utils_time3"
+            },
+            "timeout_time": 10,
+            "type": "utils_time3"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "targetX": 350.9999626781155,
+        "targetY": 468.4999452236997
+      },
+      {
+        "id": "edge-1760517402040",
+        "type": "smoothstep",
+        "source": "node-1760517396017",
+        "target": "end-node",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "events": {},
+        "label": "",
+        "animated": false,
+        "labelBgStyle": {
+          "fill": "#ffffff",
+          "fillOpacity": 0.9
+        },
+        "labelStyle": {
+          "fill": "#2d3748",
+          "fontSize": 12,
+          "fontWeight": 600
+        },
+        "selected": false,
+        "sourceNode": {
+          "id": "node-1760517396017",
+          "type": "custom",
+          "dimensions": {
+            "width": 222,
+            "height": 215
+          },
+          "computedPosition": {
+            "x": 355,
+            "y": 361,
+            "z": 1000
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1760517396017",
+                "position": "right",
+                "x": 213.8045285602504,
+                "y": 96.49994522369965,
+                "width": 12,
+                "height": 22
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1760517396017",
+                "position": "left",
+                "x": -4.000037321884523,
+                "y": 96.49994522369965,
+                "width": 12,
+                "height": 22
+              }
+            ]
+          },
+          "selected": true,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 355,
+            "y": 361
+          },
+          "data": {
+            "_clickTimestamp": 1760518012798,
+            "_updateTimestamp": 1760518016199,
+            "color": "#909399",
+            "delay_execution_time": 4,
+            "description": "一个3s定时器延迟程序",
+            "equipment_name": "utils",
+            "icon": "Tools",
+            "label": "utils_time3",
+            "params": {},
+            "skillInfo": {
+              "category": "skill",
+              "color": "#909399",
+              "description": "一个3s定时器延迟程序",
+              "equipment_name": "utils",
+              "icon": "Tools",
+              "name": "utils_time3",
+              "params": {},
+              "result_return": {},
+              "type": "utils_time3"
+            },
+            "timeout_time": 10,
+            "type": "utils_time3"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "sourceX": 580.8045285602504,
+        "sourceY": 468.4999452236997,
+        "style": {
+          "stroke": "#909399",
+          "strokeDasharray": "none",
+          "strokeWidth": 2
+        },
+        "targetNode": {
+          "id": "end-node",
+          "type": "end",
+          "dimensions": {
+            "width": 200,
+            "height": 75
+          },
+          "computedPosition": {
+            "x": 666,
+            "y": 200,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": null,
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "end-node",
+                "position": "left",
+                "x": -3.999987049949551,
+                "y": 26.59372792056616,
+                "width": 12,
+                "height": 22
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 666,
+            "y": 200
+          },
+          "data": {
+            "color": "#F56C6C",
+            "description": "流程的结束节点",
+            "icon": "Close",
+            "label": "结束",
+            "type": "end"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "targetX": 662.0000129500504,
+        "targetY": 237.59372792056615
+      }
+    ],
+    "timestamp": 1760518019239
+  },
+  "remark": ""
+}

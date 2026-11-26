@@ -1,0 +1,23 @@
+obstacle_range: 1.5 #2.5
+raytrace_range: 3.5 #3.5
+# footprint：箱体已拆，整车只剩底盘。
+#   实测 base_link.STL 去掉 z>0.55 的箱体后：
+#       X[-0.395, 0.366] 长 0.760 | Y[+/-0.252] 宽 0.503 | 总高 0.879（含轮拱）
+#   宽度沿全长都是 0.50m，前后没有收窄段。
+#   四个转向轮打满时会向外多摆约 5cm/侧，所以 Y 取 0.30 而不是 0.252。
+footprint: [[-0.42, -0.30], [-0.42, 0.30], [0.39, 0.30], [0.39, -0.30]]
+inflation_radius: 0.35 #0.6 旧值太胖，1m 通道算不出可行轨迹
+
+transform_tolerance: 0.13 #0.13
+
+observation_sources: scan
+scan:
+  data_type: LaserScan
+  topic: scan
+  marking: true
+  clearing: true
+  inf_is_valid: true
+
+map_type: costmap
+
+

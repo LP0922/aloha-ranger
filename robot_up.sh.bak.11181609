@@ -1,0 +1,105 @@
+#!/bin/bash
+# robot_up.sh - 一键启动整套系统
+#
+# 启动顺序（顺序不能乱）：
+#   1. rosmaster        —— 独立会话，避免杀 roslaunch 时把 master 一起带走
+#   2. 雷达组           —— Livox 驱动 + pointcloud_to_laserscan + rf2o
+#   3. 激光中值滤波     —— 发布 /scan_filtered，rf2o 和 amcl 都吃这个
+#   4. 导航             —— map_server + amcl + move_base + 底盘
+#
+# 用法: ./robot_up.sh          启动全部（已在跑的会跳过）
+#       ./robot_up.sh status   只看状态
+
+set +u
+SRC='source /opt/ros/noetic/setup.bash; source $HOME/agilex_ws/devel/setup.bash'
+
+# 让本脚本也能用 rosnode 查询
+source /opt/ros/noetic/setup.bash 2>/dev/null
+source "$HOME/agilex_ws/devel/setup.bash" 2>/dev/null
+
+running() {
+    rosnode list 2>/dev/null | grep -qx "$1"
+}
+
+status() {
+    echo "=== tmux 会话 ==="
+    tmux ls 2>/dev/null || echo "  (无)"
+    echo
+    echo "=== 关键节点 ==="
+    local all_ok=1
+    for n in /rosout /livox_lidar_publisher2 /pointcloud_to_laserscan \
+             /rf2o_laser_odometry /scan_median_filter /amcl /move_base /map_server; do
+        if running "$n"; then
+            printf '  %-26s 运行中\n' "$n"
+        else
+            printf '  %-26s 缺失\n' "$n"
+            all_ok=0
+        fi
+    done
+    echo
+    echo "=== 关键话题 ==="
+    for t in /scan /scan_filtered /odom /tf; do
+        local r
+        r=$(timeout 4 rostopic hz "$t" 2>/dev/null | grep -o 'average rate: [0-9.]*' | head -1)
+        printf '  %-16s %s\n' "$t" "${r:-无数据}"
+    done
+    echo
+    if [ "$all_ok" = "1" ]; then
+        echo "结论: 定位链路完整"
+    else
+        echo "结论: 有缺失，执行 ./robot_up.sh 补齐"
+    fi
+}
+
+if [ "$1" = "status" ]; then
+    status
+    exit 0
+fi
+
+echo "=== 启动检查 ==="
+
+# 1. rosmaster
+if running /rosout; then
+    echo "[1/4] rosmaster        已运行"
+else
+    tmux kill-session -t core 2>/dev/null
+    tmux new-session -d -s core "bash -lc 'source /opt/ros/noetic/setup.bash; roscore'"
+    echo "[1/4] rosmaster        启动中..."
+    sleep 6
+fi
+
+# 2. 雷达组
+if running /livox_lidar_publisher2; then
+    echo "[2/4] 雷达组          已运行"
+else
+    tmux kill-session -t lidar 2>/dev/null
+    tmux new-session -d -s lidar "bash -lc '$SRC; roslaunch ranger_bringup open_lidar.launch'"
+    echo "[2/4] 雷达组          启动中（等待 14s）..."
+    sleep 14
+fi
+
+# 3. 中值滤波（关键：rf2o 和 amcl 都依赖 /scan_filtered）
+if running /scan_median_filter; then
+    echo "[3/4] 激光中值滤波    已运行"
+else
+    tmux kill-session -t filt 2>/dev/null
+    tmux new-session -d -s filt "bash -lc '$SRC; python3 \$HOME/iqr/scan_median_filter.py _window:=15'"
+    echo "[3/4] 激光中值滤波    启动中（等待 6s）..."
+    sleep 6
+fi
+
+# 4. 导航
+if running /move_base; then
+    echo "[4/4] 导航            已运行"
+else
+    tmux kill-session -t nav 2>/dev/null
+    tmux new-session -d -s nav "bash -lc '$SRC; roslaunch ranger_bringup navigation_4wd.launch'"
+    echo "[4/4] 导航            启动中（等待 18s）..."
+    sleep 18
+fi
+
+echo
+status
+echo
+echo "下一步：在 rviz 里用 [2D Pose Estimate] 给一次初始位姿"
+echo "（amcl 每次启动都从 (0,0,0) 开始，不给位姿粒子会撒错位置）"

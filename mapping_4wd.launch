@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+<!--
+  mapping_4wd.launch —— 建图专用：gmapping + 底盘 + rviz
+
+  和 navigation_4wd.launch 的区别：
+    · 没有 move_base / costmap（建图时不开车导航）
+    · 没有 map_server（地图由 gmapping 现场生成）
+    · 没有 amcl（同样，定位由 gmapping 自己做）
+    · 多了 gmapping
+
+  ⚠ 建图时 scan_loc.py 绝对不能跑：它和 gmapping 都发 map->odom，
+    两个发布者会让地图坐标系每帧跳一次，建出来的图是歪的。
+    ros_3_map.sh 会先检查这个。
+
+  启动顺序（见 ros_3_map.sh）：
+    [1] roscore + 雷达组   bash ~/iqr/ros_1_core_lidar.sh
+    [2] 滤波 + odom 融合   bash ~/iqr/start_all.sh （加 map 参数）
+    [3] 本文件             bash ~/iqr/ros_3_map.sh
+-->
+<launch>
+  <!-- 和导航用同一个话题，建出来的图和 scan_loc 的输入一致 -->
+  <arg name="scan_topic" default="/scan_filtered"/>
+  <arg name="rviz" default="true"/>
+
+  <node pkg="gmapping" type="slam_gmapping" name="slam_gmapping" output="screen">
+    <remap from="scan" to="$(arg scan_topic)"/>
+    <rosparam>
+      odom_frame: odom
+      base_frame: base_link
+      map_frame: map
+
+      map_update_interval: 0.5
+
+      maxUrange: 10.0
+      maxRange: 10.1
+      particles: 100
+
+      linearUpdate: 0.3
+      angularUpdate: 0.5
+      temporalUpdate: 2.0
+      resampleThreshold: 0.5
+
+      xmin: -100.0
+      ymin: -100.0
+      xmax: 100.0
+      ymax: 100.0
+      delta: 0.05
+
+      sigma: 0.05
+      kernelSize: 1
+      lstep: 0.05
+      astep: 0.05
+      iterations: 5
+      lsigma: 0.075
+      ogain: 3.0
+      lskip: 0
+      llsamplerange: 0.01
+      llsamplestep: 0.01
+      lasamplerange: 0.005
+      lasamplestep: 0.005
+    </rosparam>
+  </node>
+
+  <group if="$(arg rviz)">
+    <node name="rviz_map" pkg="rviz" type="rviz"
+          args="-d $(find ranger_bringup)/rviz/mapping.rviz"/>
+  </group>
+
+  <!-- 底盘：/ranger_base_node/odom 轮速，odom_fusion 要用它 -->
+  <include file="$(find ranger_bringup)/launch/ranger_mini_v2.launch">
+  </include>
+</launch>

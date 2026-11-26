@@ -1,0 +1,442 @@
+========================================================================
+  巡检车 手动启动步骤（原始命令版）
+  机器：192.168.32.218  用户 agilex    ROS Noetic
+  整理时间：2026-11-20
+========================================================================
+
+【怎么用这份文档】
+
+一共 6 个终端（或 6 个 tmux 窗口），按顺序一步步敲。
+每个新开的终端，第一件事都是这两行（后面步骤里不再重复写）：
+
+    source /opt/ros/noetic/setup.bash
+    source ~/agilex_ws/devel/setup.bash
+
+顺序不能乱，原因在后面每一步都写了。全套起来大约 45 秒。
+
+
+========================================================================
+第 0 步  CAN 总线（底盘能动的唯一前提）
+========================================================================
+
+先看有没有起来：
+
+    ip -details link show can0
+
+如果输出里有 "state UP" 和 "bitrate 500000"，直接跳到第 1 步。
+
+如果提示 "Cannot find device" 或者状态是 DOWN，按下面来：
+
+    sudo modprobe gs_usb
+    sudo ip link set can0 up type can bitrate 500000
+
+也可以用它自带的脚本（效果一样）：
+
+    rosrun ranger_bringup setup_can2usb.bash
+    或者
+    sudo bash ~/iqr/can_setup_once.sh     # 配置成开机自启，只需做一次
+
+验证：
+
+    ip -details link show can0 | grep -E 'state|bitrate'
+
+要看到 state UP + bitrate 500000。
+
+> can0 没 UP 的后果：底盘节点 ranger_base_node 起不来，车不会动，
+> 而且不会有任何报错，只是不理你。
+
+
+========================================================================
+第 1 步  rosmaster                       【终端 1】
+========================================================================
+
+    source /opt/ros/noetic/setup.bash
+    roscore
+
+保持这个终端不关。看到 "started core service [/rosout]" 就行。
+
+> 独立开一个终端，别和 roslaunch 混在一起 —— 后面 Ctrl+C 停 roslaunch
+> 的时候容易把 master 一起带走，那样所有节点都会掉。
+
+
+========================================================================
+第 2 步  雷达组                          【终端 2】
+========================================================================
+
+    source /opt/ros/noetic/setup.bash
+    source ~/agilex_ws/devel/setup.bash
+
+    roslaunch ranger_bringup open_lidar.launch scan_topic:=/scan_filtered rf2o_odom_topic:=/odom_rf2o rf2o_publish_tf:=false
+
+    （上面这一行是完整的一条命令，中间不要按回车。抄的时候整行复制，
+      别只复制后半截 —— 光敲 "scan_topic:=/scan_filtered" bash 会报
+      "No such file or directory"。）
+
+等 14 秒左右。
+
+这一个 launch 会带起 5 样东西：
+  - livox_ros_driver2      MID360 驱动，发 /livox/lidar，自带一个点云 rviz
+  - pointcloud_to_laserscan 点云转激光，输出 /scan（frame 是 base_link）
+  - static_transform_publisher  base_link -> livox_frame（外参 0.3032, 0, 0.06）
+  - rf2o_laser_odometry    激光里程计，算 /odom_rf2o
+  - c2165 display.launch   车模型 / robot_state_publisher
+
+后两个参数为什么这么传：
+  scan_topic:=/scan_filtered    rf2o 吃滤波后的激光，别吃原始的
+  rf2o_odom_topic:=/odom_rf2o   rf2o 的里程计走独立话题，不占 /odom
+  rf2o_publish_tf:=false        rf2o 不发 odom->base_link，让给融合节点
+                                （两边同时发的话，rviz 里车会来回跳）
+
+验证：
+
+    rostopic hz /livox/lidar        # 大约 10Hz
+    rostopic hz /scan               # 大约 10Hz
+
+
+========================================================================
+第 3 步  激光中值滤波                    【终端 3】
+========================================================================
+
+    source /opt/ros/noetic/setup.bash
+    source ~/agilex_ws/devel/setup.bash
+
+    python3 ~/iqr/scan_median_filter.py _window:=3
+
+等 6 秒。
+
+_window:=3 是 3 帧中值，滞后约 0.1 秒。不要调大：
+窗口 15 的时候滞后 0.7 秒，但时间戳还是当前帧，等于让定位器一直看着
+0.7 秒前的世界，走直线就会歪。
+
+这个节点把 /scan 加工成 /scan_filtered，后面 rf2o、定位、导航都吃这个。
+
+验证：
+
+    rostopic hz /scan_filtered      # 大约 10Hz
+
+
+========================================================================
+第 4 步  odom 融合                       【终端 4】
+========================================================================
+
+    source /opt/ros/noetic/setup.bash
+    source ~/agilex_ws/devel/setup.bash
+
+    python3 ~/iqr/odom_fusion.py
+
+等 4 秒。
+
+它把底盘的轮速（/ranger_base_node/odom）和激光里程计（/odom_rf2o）融合，
+发布 /odom 和 odom->base_link 的 TF。
+
+必须在导航之前起 —— 导航起来时找不到 odom->base_link 会直接失败。
+
+验证：
+
+    rosrun tf tf_echo odom base_link    # 位姿在动就对了
+
+
+========================================================================
+第 5 步  定位 scan_loc                   【终端 5】
+========================================================================
+
+    source /opt/ros/noetic/setup.bash
+    source ~/agilex_ws/devel/setup.bash
+
+    python3 ~/iqr/scan_loc.py
+
+等 2~3 秒，日志里应该出现：
+
+    地图就绪: 543x472 格 / 27.2x23.6 m
+    全局定位搜索 ...
+    全局定位成功 (-0.24, -0.21, -144.5°)
+    scan_loc | (-0.23, -0.21, -144.6°) | 分数 0.99 | 10 帧 低分 0 | 11ms/帧
+
+map 这个坐标系就是它发的。分数 0.98 以上、低分 0 帧就是正常。
+
+它每帧对静态地图重新做匹配，误差不累积，不用在 rviz 里点 2D Pose Estimate。
+
+★ 必须在第 6 步（导航）之前起。
+  反过来就是 move_base 一直刷：
+  "Timed out waiting for transform from base_link to map ... target_frame map does not exist"
+
+
+========================================================================
+第 6 步  导航 + 底盘 + rviz              【终端 6】
+========================================================================
+
+    source /opt/ros/noetic/setup.bash
+    source ~/agilex_ws/devel/setup.bash
+
+    roslaunch ranger_bringup navigation_4wd.launch scan_topic:=/scan_filtered use_amcl:=false
+
+    （同样是一整行，别断。）
+
+等 18 秒。
+
+这一个 launch 会带起：
+  - map_server        加载地图 maps/test.yaml
+  - move_base         全局/局部规划
+  - ranger_mini_v2.launch   底盘驱动 ranger_base_node（读 can0）
+  - rviz              car_rviz，用 rviz/slam.rviz 配置
+
+use_amcl:=false 是关掉 AMCL，定位交给第 5 步的 scan_loc。
+想临时用回 AMCL 做对比：use_amcl:=true，并且第 5 步的 scan_loc 不要起。
+
+rviz 要显示器。如果是通过 ssh 起的，要带：
+
+    export DISPLAY=:0
+
+否则 rviz 起不来会连累整个 launch 退出，看起来像"导航起不来"。
+
+
+========================================================================
+第 7 步  检查（跑任务之前一定要看）
+========================================================================
+
+【新终端】或者任意已有终端：
+
+    source /opt/ros/noetic/setup.bash
+    source ~/agilex_ws/devel/setup.bash
+
+(1) 节点齐不齐
+
+    rosnode list
+
+应该能看到这 8 个：
+
+    /livox_lidar_publisher2     雷达驱动
+    /pointcloud_to_laserscan    点云转激光
+    /scan_median_filter         中值滤波
+    /odom_fusion                里程计融合
+    /scan_loc                   定位（发 map->odom）
+    /map_server                 地图
+    /move_base                  规划
+    /ranger_base_node           底盘
+
+少 /scan_loc   -> 第 5 步没起来，导航会一直等 map
+少 /odom_fusion -> 第 4 步没起来，导航会一直等 odom->base_link
+少 /ranger_base_node -> 底盘不通，查 can0（第 0 步）
+
+(2) 关键 TF
+
+    rosrun tf tf_echo map base_link
+
+要能打出 Translation，没有就是定位没出结果。
+
+(3) 规划能不能通
+
+    rosservice call /move_base/make_plan "{start: {header: {frame_id: 'map'}}, goal: {header: {frame_id: 'map'}}}"
+
+这个服务只算不动车，可以用来验证地图和定位是否对得上。
+
+(4) 底盘状态
+
+    rostopic echo -n1 /system_state
+
+看 control_mode：
+    1 = CAN 控制档，正常，能速度控制
+    3 = 不在控制档，发速度不会动
+
+    rostopic echo -n1 /actuator_state     # 电机电流，动的时候不是 0
+
+
+========================================================================
+第 8 步  跑任务
+========================================================================
+
+【新终端】或复用终端：
+
+    source /opt/ros/noetic/setup.bash
+    source ~/agilex_ws/devel/setup.bash
+    cd ~/iqr
+
+先看录了什么点位：
+
+    python3 mission.py show --name loop1
+
+只打印计划，不动车（强烈建议先跑一遍）：
+
+    python3 mission.py run --name loop1 --dry-run
+
+真跑（会先倒数 5 秒）：
+
+    python3 mission.py run --name loop1
+
+急停：Ctrl+C，会先停车再退出。
+
+跑完看两行：
+  "直行完成：1.830/1.830m，横向偏 +0.004m（峰值 2.1cm），朝向偏 +0.3°"
+   峰值横偏 1~3cm 正常，越大越说明颠簸没压住
+   最大纠偏角老顶到 6° 说明颠得多或者增益偏小
+
+
+========================================================================
+第 9 步（可选）网页控制台
+========================================================================
+
+【终端 7】
+
+    source /opt/ros/noetic/setup.bash
+    source ~/agilex_ws/devel/setup.bash
+    python3 ~/iqr/webui.py --name loop1 --port 8080
+
+浏览器打开：http://192.168.32.218:8080
+
+它做的事：
+  · 把 /map 画出来（自动裁到障碍范围，只传 27x23m 那一块，不用装 rviz）
+  · 点地图加点：第 1 下 A、第 2 下 B、第 3 下 C，自动成一段；
+    落点自动成为下一段的 A，所以之后每两下就多一段
+  · 每段四个按钮：直行 / 倒车 / 横移 / 整段
+  · 急停：置位 mission.STOP，运动循环一个周期内停，并连发 20 帧零速
+  · 撤销 / 清空；和命令行共用同一个 mission_<name>.json
+
+注意：
+  · 纯 HTTP，没有认证，别暴露到公网
+  · 「倒车」必须先点过「直行」，否则拒动（不知道实际走了多远）
+  · 单步执行时 u/v 是按「车当前位姿」算的，所以执行前车要停在 A 附近、
+    横向尽量准 —— 和命令行完全同一套规则
+  · 同一时间只允许一个动作在跑（服务端有锁），重复点会被挡回来
+  · 停掉它：Ctrl+C。它挂在 tmux 会话 web 里，重启用
+        tmux kill-session -t web 之后重新起
+
+========================================================================
+停机（顺序反过来）
+========================================================================
+
+1) 任务终端 Ctrl+C                    停止执行，车停下
+2) 终端 6（导航）Ctrl+C              停 move_base / 底盘 / rviz
+3) 终端 5（scan_loc）Ctrl+C
+4) 终端 4（融合）Ctrl+C
+5) 终端 3（滤波）Ctrl+C
+6) 终端 2（雷达）Ctrl+C
+7) 终端 1（roscore）Ctrl+C
+
+一次性全停（不想一个个 Ctrl+C）：
+
+    rosnode kill -a
+
+只停底盘但保留地图和定位：
+
+    rosnode kill /ranger_base_node
+
+> 停完确认没有残留：
+>     rosnode list        # 应该只剩 /rosout，或者全空
+>     pgrep -a roslaunch
+
+
+========================================================================
+附：标点位的命令（不用每次开机都跑）
+========================================================================
+
+(1) 定道路轴向（只需一次，换场地才重定）
+
+    python3 mission.py pick-axis --name loop1
+
+往 rviz 里点两个点，都在同一条通道上，方向取「第一点 -> 第二点」，
+必须是车头前进方向。屏幕上会打印轴向角度。
+
+(2) 点 A / B / C 三个点
+
+    python3 mission.py pick-rect --name loop1
+
+    第 1 点  A  起点
+    第 2 点  B  同一条通道上、沿轴向前方一段距离（折返点）
+    第 3 点  C  旁边那条通道上的横移目标
+
+走法：A 直行到 B -> 倒车回 A -> 横移到 C。
+
+(3) 想连续点时用这个，只点一次 A，之后一直点下去
+
+    python3 mission.py pick-sweep --name loop1
+
+    第 1 点 = A（整轮只点这一次）
+    第 2 点 = B，第 3 点 = C  -> 第 1 段
+    第 4 点 = B，第 5 点 = C  -> 第 2 段
+    一直点，每两点多一段，没有上限。Ctrl+C 收工，已点的都存着。
+
+(4) 核对和改错
+
+    python3 mission.py show  --name loop1    看已录的段
+    python3 mission.py undo  --name loop1    删最后一段
+    python3 mission.py clear --name loop1    清掉所有段（轴向保留），并擦掉 rviz 上的点
+
+点错了的三个信号：
+  "沿轴 -x.xx m" / "B 在车后面"   -> B 点到 A 后方了，会先倒着走
+  "横移只有 ±0.0xm，等于原地往返" -> C 几乎没横向位移，车道没换
+
+
+========================================================================
+附：常见问题
+========================================================================
+
+Q: move_base 一直刷 "target_frame map does not exist"
+A: scan_loc 没起，或者起着但没匹配上。看终端 5 有没有「全局定位成功」。
+
+Q: 报 "拿不到 map 位姿"
+A: 同上。另外确认 rosrun tf tf_echo map base_link 有输出。
+
+Q: 车完全不动，但 /cmd_vel 有数据
+A: 查 can0（第 0 步）和 control_mode（第 7 步 (4)），要 1 不能是 3。
+
+Q: rviz 起不来，导航 launch 直接退出
+A: DISPLAY 没设。export DISPLAY=:0 再起。
+
+Q: 直行左右摇摆
+A: 调增益，别改文件：
+   python3 mission.py run --name loop1 --lat-k 0.5 --yaw-k 2.2
+   会打印阻尼比 ζ，ζ 小于 1 就会摇。默认 K_LAT=0.60 / K_YAW=2.60，ζ=1.04。
+
+Q: 导航没走成，想让它照样盲走
+A: 默认不允许（没有绕障能力就停下）。加 --blind 才允许闭环直行补上。
+
+Q: 想用回原来的 AMCL
+A: 第 6 步改成 use_amcl:=true，第 5 步不要起 scan_loc，
+   然后在 rviz 里用 2D Pose Estimate 给一次初始位姿。
+
+Q: 想退回原厂纯激光里程计（不要融合）
+A: 第 2 步去掉 rf2o_odom_topic 和 rf2o_publish_tf 两个参数，
+   第 4 步的 odom_fusion.py 不要起。
+
+
+========================================================================
+一页速查（照抄这 7 行就能起来）
+========================================================================
+
+  # 第 0 步：只在 can0 没起来时跑
+  sudo ip link set can0 up type can bitrate 500000
+
+  # 终端 1
+  source /opt/ros/noetic/setup.bash; roscore
+
+  # 终端 2（等 14s）
+  source /opt/ros/noetic/setup.bash; source ~/agilex_ws/devel/setup.bash
+  roslaunch ranger_bringup open_lidar.launch scan_topic:=/scan_filtered rf2o_odom_topic:=/odom_rf2o rf2o_publish_tf:=false
+
+  # 终端 3（等 6s）
+  source /opt/ros/noetic/setup.bash; source ~/agilex_ws/devel/setup.bash
+  python3 ~/iqr/scan_median_filter.py _window:=3
+
+  # 终端 4（等 4s）
+  source /opt/ros/noetic/setup.bash; source ~/agilex_ws/devel/setup.bash
+  python3 ~/iqr/odom_fusion.py
+
+  # 终端 5（等 3s，看到「全局定位成功」再往下）
+  source /opt/ros/noetic/setup.bash; source ~/agilex_ws/devel/setup.bash
+  python3 ~/iqr/scan_loc.py
+
+  # 终端 6（等 18s）
+  source /opt/ros/noetic/setup.bash; source ~/agilex_ws/devel/setup.bash
+  roslaunch ranger_bringup navigation_4wd.launch scan_topic:=/scan_filtered use_amcl:=false
+
+  # 检查
+  rosnode list
+  rosrun tf tf_echo map base_link
+
+  # 跑任务
+  cd ~/iqr
+  python3 mission.py run --name loop1 --dry-run
+  python3 mission.py run --name loop1
+
+  # 图形界面（可选，浏览器开 http://192.168.32.218:8080）
+  python3 ~/iqr/webui.py --name loop1 --port 8080

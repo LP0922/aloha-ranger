@@ -1,0 +1,1964 @@
+{
+  "name": "a_test",
+  "description": "测试流程",
+  "created_at": "2025-08-05T19:09:59.164010",
+  "updated_at": "2025-08-07T10:19:46.514756",
+  "flow": {
+    "elements": [
+      {
+        "id": "node-1754394800636",
+        "type": "custom",
+        "dimensions": {
+          "width": 221,
+          "height": 126
+        },
+        "computedPosition": {
+          "x": 308.782601591391,
+          "y": 219.94312440390053,
+          "z": 0
+        },
+        "handleBounds": {
+          "source": [
+            {
+              "id": null,
+              "type": "source",
+              "nodeId": "node-1754394800636",
+              "position": "right",
+              "x": 213.265625,
+              "y": 56.75,
+              "width": 12,
+              "height": 12
+            }
+          ],
+          "target": [
+            {
+              "id": null,
+              "type": "target",
+              "nodeId": "node-1754394800636",
+              "position": "left",
+              "x": -4,
+              "y": 56.75,
+              "width": 12,
+              "height": 12
+            }
+          ]
+        },
+        "selected": false,
+        "dragging": false,
+        "resizing": false,
+        "initialized": false,
+        "isParent": false,
+        "position": {
+          "x": 308.782601591391,
+          "y": 219.94312440390053
+        },
+        "data": {
+          "color": "#909399",
+          "description": "一个3s定时器延迟程序",
+          "equipment_name": "time",
+          "executionInfo": {
+            "duration": 0,
+            "end_time": null,
+            "feedbacks": [],
+            "inputs": [],
+            "outputs": [],
+            "start_time": null
+          },
+          "executionStatus": "default",
+          "icon": "Tools",
+          "label": "time_skill",
+          "params": {},
+          "skillInfo": {
+            "color": "#909399",
+            "description": "一个3s定时器延迟程序",
+            "equipment_name": "time",
+            "icon": "Tools",
+            "name": "time_skill",
+            "params": {},
+            "type": "time_skill"
+          },
+          "type": "time_skill"
+        },
+        "events": {}
+      },
+      {
+        "id": "node-1754447107638",
+        "type": "start",
+        "dimensions": {
+          "width": 200,
+          "height": 75
+        },
+        "computedPosition": {
+          "x": -2.426972012421274,
+          "y": 106.45434407162941,
+          "z": 0
+        },
+        "handleBounds": {
+          "source": [
+            {
+              "id": null,
+              "type": "source",
+              "nodeId": "node-1754447107638",
+              "position": "right",
+              "x": 192,
+              "y": 31.59375,
+              "width": 12,
+              "height": 12
+            }
+          ],
+          "target": null
+        },
+        "selected": false,
+        "dragging": false,
+        "resizing": false,
+        "initialized": false,
+        "isParent": false,
+        "position": {
+          "x": -2.426972012421274,
+          "y": 106.45434407162941
+        },
+        "data": {
+          "color": "#67C23A",
+          "description": "流程的起始节点",
+          "executionInfo": {
+            "duration": 0,
+            "end_time": null,
+            "feedbacks": [],
+            "inputs": [],
+            "outputs": [],
+            "start_time": null
+          },
+          "executionStatus": "default",
+          "icon": "CaretRight",
+          "label": "开始",
+          "type": "start"
+        },
+        "events": {}
+      },
+      {
+        "id": "node-1754447110935",
+        "type": "end",
+        "dimensions": {
+          "width": 200,
+          "height": 75
+        },
+        "computedPosition": {
+          "x": 1157.747080829263,
+          "y": 113.49872754096077,
+          "z": 0
+        },
+        "handleBounds": {
+          "source": null,
+          "target": [
+            {
+              "id": null,
+              "type": "target",
+              "nodeId": "node-1754447110935",
+              "position": "left",
+              "x": -4,
+              "y": 31.59375,
+              "width": 12,
+              "height": 12
+            }
+          ]
+        },
+        "selected": false,
+        "dragging": false,
+        "resizing": false,
+        "initialized": false,
+        "isParent": false,
+        "position": {
+          "x": 1157.747080829263,
+          "y": 113.49872754096077
+        },
+        "data": {
+          "color": "#F56C6C",
+          "description": "流程的结束节点",
+          "executionInfo": {
+            "duration": 0,
+            "end_time": null,
+            "feedbacks": [],
+            "inputs": [],
+            "outputs": [],
+            "start_time": null
+          },
+          "executionStatus": "default",
+          "icon": "Close",
+          "label": "结束",
+          "type": "end"
+        },
+        "events": {},
+        "elementType": "node"
+      },
+      {
+        "id": "node-1754447112677",
+        "type": "output",
+        "dimensions": {
+          "width": 150,
+          "height": 95
+        },
+        "computedPosition": {
+          "x": 896.9209261317742,
+          "y": 103.85695038434704,
+          "z": 0
+        },
+        "handleBounds": {
+          "source": [
+            {
+              "id": null,
+              "type": "source",
+              "nodeId": "node-1754447112677",
+              "position": "right",
+              "x": 202,
+              "y": 41.59375,
+              "width": 12,
+              "height": 12
+            }
+          ],
+          "target": [
+            {
+              "id": null,
+              "type": "target",
+              "nodeId": "node-1754447112677",
+              "position": "left",
+              "x": 6,
+              "y": 41.59375,
+              "width": 12,
+              "height": 12
+            }
+          ]
+        },
+        "selected": false,
+        "dragging": false,
+        "resizing": false,
+        "initialized": false,
+        "isParent": false,
+        "position": {
+          "x": 896.9209261317742,
+          "y": 103.85695038434704
+        },
+        "data": {
+          "color": "#E6A23C",
+          "description": "数据输出节点",
+          "executionInfo": {
+            "duration": 0,
+            "end_time": null,
+            "feedbacks": [],
+            "inputs": [],
+            "outputs": [],
+            "start_time": null
+          },
+          "executionStatus": "default",
+          "icon": "Upload",
+          "label": "输出",
+          "outputPath": "/output/data",
+          "outputType": "file",
+          "type": "output"
+        },
+        "events": {}
+      },
+      {
+        "id": "node-1754459206248",
+        "type": "custom",
+        "dimensions": {
+          "width": 221,
+          "height": 126
+        },
+        "computedPosition": {
+          "x": 607.0962654552192,
+          "y": 88.63676992968121,
+          "z": 0
+        },
+        "handleBounds": {
+          "source": [
+            {
+              "id": null,
+              "type": "source",
+              "nodeId": "node-1754459206248",
+              "position": "right",
+              "x": 213.26556396484375,
+              "y": 56.75,
+              "width": 12,
+              "height": 12
+            }
+          ],
+          "target": [
+            {
+              "id": null,
+              "type": "target",
+              "nodeId": "node-1754459206248",
+              "position": "left",
+              "x": -4,
+              "y": 56.75,
+              "width": 12,
+              "height": 12
+            }
+          ]
+        },
+        "selected": false,
+        "dragging": false,
+        "resizing": false,
+        "initialized": false,
+        "isParent": false,
+        "position": {
+          "x": 607.0962654552192,
+          "y": 88.63676992968121
+        },
+        "data": {
+          "color": "#E6A23C",
+          "description": "一个3s定时器延迟程序",
+          "equipment_name": "system",
+          "executionInfo": {
+            "duration": 0,
+            "end_time": null,
+            "feedbacks": [],
+            "inputs": [],
+            "outputs": [],
+            "start_time": null
+          },
+          "executionStatus": "default",
+          "icon": "Timer",
+          "label": "skill2",
+          "params": {},
+          "skillInfo": {
+            "color": "#E6A23C",
+            "description": "一个3s定时器延迟程序",
+            "equipment_name": "system",
+            "icon": "Timer",
+            "name": "skill2",
+            "params": {},
+            "type": "skill2"
+          },
+          "type": "skill2"
+        },
+        "events": {}
+      },
+      {
+        "id": "node-1754460318460",
+        "type": "custom",
+        "dimensions": {
+          "width": 208,
+          "height": 159
+        },
+        "computedPosition": {
+          "x": 318,
+          "y": 8,
+          "z": 0
+        },
+        "handleBounds": {
+          "source": [
+            {
+              "id": null,
+              "type": "source",
+              "nodeId": "node-1754460318460",
+              "position": "right",
+              "x": 200,
+              "y": 73.5,
+              "width": 12,
+              "height": 12
+            }
+          ],
+          "target": [
+            {
+              "id": null,
+              "type": "target",
+              "nodeId": "node-1754460318460",
+              "position": "left",
+              "x": -4,
+              "y": 73.5,
+              "width": 12,
+              "height": 12
+            }
+          ]
+        },
+        "selected": false,
+        "dragging": false,
+        "resizing": false,
+        "initialized": false,
+        "isParent": false,
+        "position": {
+          "x": 318,
+          "y": 8
+        },
+        "data": {
+          "color": "#67C23A",
+          "description": "一个定时器延迟程序",
+          "equipment_name": "system",
+          "executionInfo": {
+            "duration": 0,
+            "end_time": null,
+            "feedbacks": [],
+            "inputs": [],
+            "outputs": [],
+            "start_time": null
+          },
+          "executionStatus": "default",
+          "icon": "Timer",
+          "label": "skill1",
+          "params": {
+            "time": 10
+          },
+          "skillInfo": {
+            "category": "skill",
+            "color": "#67C23A",
+            "description": "一个定时器延迟程序",
+            "equipment_name": "system",
+            "icon": "Timer",
+            "name": "skill1",
+            "params": {
+              "time": {
+                "description": "模拟技能执行的时间（秒）。必须是整数。",
+                "max": 30,
+                "min": 3,
+                "mock": 5,
+                "required": true,
+                "type": "int"
+              }
+            },
+            "result_return": {
+              "time": {
+                "description": "返回执行的时间",
+                "type": "dict"
+              }
+            },
+            "type": "skill1"
+          },
+          "type": "skill1"
+        },
+        "events": {}
+      },
+      {
+        "id": "node-1754533044476",
+        "type": "custom",
+        "dimensions": {
+          "width": 221,
+          "height": 126
+        },
+        "computedPosition": {
+          "x": 607.2043987523491,
+          "y": 230.60244930528535,
+          "z": 0
+        },
+        "handleBounds": {
+          "source": [
+            {
+              "id": null,
+              "type": "source",
+              "nodeId": "node-1754533044476",
+              "position": "right",
+              "x": 213.2654428715749,
+              "y": 56.74993836293916,
+              "width": 12,
+              "height": 12
+            }
+          ],
+          "target": [
+            {
+              "id": null,
+              "type": "target",
+              "nodeId": "node-1754533044476",
+              "position": "left",
+              "x": -4.00005507625324,
+              "y": 56.74993836293916,
+              "width": 12,
+              "height": 12
+            }
+          ]
+        },
+        "selected": false,
+        "dragging": false,
+        "resizing": false,
+        "initialized": false,
+        "isParent": false,
+        "position": {
+          "x": 607.2043987523491,
+          "y": 230.60244930528535
+        },
+        "data": {
+          "label": "time_skill",
+          "type": "time_skill",
+          "params": {},
+          "equipment_name": "time",
+          "description": "一个3s定时器延迟程序",
+          "skillInfo": {
+            "type": "time_skill",
+            "name": "time_skill",
+            "description": "一个3s定时器延迟程序",
+            "icon": "Tools",
+            "color": "#909399",
+            "params": {},
+            "equipment_name": "time",
+            "category": "skill",
+            "result_return": {}
+          },
+          "icon": "Tools",
+          "color": "#909399",
+          "executionStatus": "default",
+          "executionInfo": {
+            "duration": 0,
+            "end_time": null,
+            "feedbacks": [],
+            "inputs": [],
+            "outputs": [],
+            "start_time": null
+          }
+        },
+        "events": {}
+      },
+      {
+        "id": "node-1754533147046",
+        "type": "custom",
+        "dimensions": {
+          "width": 208,
+          "height": 159
+        },
+        "computedPosition": {
+          "x": 612.3983004820469,
+          "y": 374.001999432886,
+          "z": 0
+        },
+        "handleBounds": {
+          "source": [
+            {
+              "id": null,
+              "type": "source",
+              "nodeId": "node-1754533147046",
+              "position": "right",
+              "x": 199.99989742390602,
+              "y": 73.49996071640281,
+              "width": 12,
+              "height": 12
+            }
+          ],
+          "target": [
+            {
+              "id": null,
+              "type": "target",
+              "nodeId": "node-1754533147046",
+              "position": "left",
+              "x": -4.00005507625324,
+              "y": 73.49996071640281,
+              "width": 12,
+              "height": 12
+            }
+          ]
+        },
+        "selected": false,
+        "dragging": false,
+        "resizing": false,
+        "initialized": false,
+        "isParent": false,
+        "position": {
+          "x": 612.3983004820469,
+          "y": 374.001999432886
+        },
+        "data": {
+          "label": "skill1",
+          "type": "skill1",
+          "params": {
+            "time": 10
+          },
+          "equipment_name": "system",
+          "description": "一个定时器延迟程序",
+          "skillInfo": {
+            "type": "skill1",
+            "name": "skill1",
+            "description": "一个定时器延迟程序",
+            "icon": "Timer",
+            "color": "#67C23A",
+            "params": {
+              "time": {
+                "description": "模拟技能执行的时间（秒）。必须是整数。",
+                "max": 30,
+                "min": 3,
+                "mock": 5,
+                "required": true,
+                "type": "int"
+              }
+            },
+            "equipment_name": "system",
+            "category": "skill",
+            "result_return": {
+              "time": {
+                "description": "返回执行的时间",
+                "type": "int"
+              }
+            }
+          },
+          "icon": "Timer",
+          "color": "#67C23A"
+        },
+        "events": {}
+      },
+      {
+        "id": "edge-1754447574211",
+        "type": "smoothstep",
+        "source": "node-1754447112677",
+        "target": "node-1754447110935",
+        "data": {
+          "executionStatus": "default"
+        },
+        "events": {},
+        "label": "",
+        "animated": false,
+        "class": "edge-default",
+        "selected": false,
+        "sourceNode": {
+          "id": "node-1754447112677",
+          "type": "output",
+          "dimensions": {
+            "width": 150,
+            "height": 95
+          },
+          "computedPosition": {
+            "x": 896.9209261317742,
+            "y": 103.85695038434704,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1754447112677",
+                "position": "right",
+                "x": 202,
+                "y": 41.59375,
+                "width": 12,
+                "height": 12
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1754447112677",
+                "position": "left",
+                "x": 6,
+                "y": 41.59375,
+                "width": 12,
+                "height": 12
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 896.9209261317742,
+            "y": 103.85695038434704
+          },
+          "data": {
+            "color": "#E6A23C",
+            "description": "数据输出节点",
+            "executionInfo": {
+              "duration": 0,
+              "end_time": null,
+              "feedbacks": [],
+              "inputs": [],
+              "outputs": [],
+              "start_time": null
+            },
+            "executionStatus": "default",
+            "icon": "Upload",
+            "label": "输出",
+            "outputPath": "/output/data",
+            "outputType": "file",
+            "type": "output"
+          },
+          "events": {}
+        },
+        "sourceX": 1110.9209261317742,
+        "sourceY": 151.45070038434704,
+        "style": {
+          "stroke": "#909399",
+          "strokeDasharray": "none",
+          "strokeWidth": 2
+        },
+        "targetNode": {
+          "id": "node-1754447110935",
+          "type": "end",
+          "dimensions": {
+            "width": 200,
+            "height": 75
+          },
+          "computedPosition": {
+            "x": 1157.747080829263,
+            "y": 113.49872754096077,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": null,
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1754447110935",
+                "position": "left",
+                "x": -4,
+                "y": 31.59375,
+                "width": 12,
+                "height": 12
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 1157.747080829263,
+            "y": 113.49872754096077
+          },
+          "data": {
+            "color": "#F56C6C",
+            "description": "流程的结束节点",
+            "executionInfo": {
+              "duration": 0,
+              "end_time": null,
+              "feedbacks": [],
+              "inputs": [],
+              "outputs": [],
+              "start_time": null
+            },
+            "executionStatus": "default",
+            "icon": "Close",
+            "label": "结束",
+            "type": "end"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "targetX": 1153.747080829263,
+        "targetY": 151.09247754096077
+      },
+      {
+        "id": "edge-1754460322374",
+        "type": "smoothstep",
+        "source": "node-1754447107638",
+        "target": "node-1754460318460",
+        "data": {
+          "executionStatus": "default"
+        },
+        "events": {},
+        "label": "",
+        "animated": false,
+        "class": "edge-default",
+        "selected": false,
+        "sourceNode": {
+          "id": "node-1754447107638",
+          "type": "start",
+          "dimensions": {
+            "width": 200,
+            "height": 75
+          },
+          "computedPosition": {
+            "x": -2.426972012421274,
+            "y": 106.45434407162941,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1754447107638",
+                "position": "right",
+                "x": 192,
+                "y": 31.59375,
+                "width": 12,
+                "height": 12
+              }
+            ],
+            "target": null
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": -2.426972012421274,
+            "y": 106.45434407162941
+          },
+          "data": {
+            "color": "#67C23A",
+            "description": "流程的起始节点",
+            "executionInfo": {
+              "duration": 0,
+              "end_time": null,
+              "feedbacks": [],
+              "inputs": [],
+              "outputs": [],
+              "start_time": null
+            },
+            "executionStatus": "default",
+            "icon": "CaretRight",
+            "label": "开始",
+            "type": "start"
+          },
+          "events": {}
+        },
+        "sourceX": 201.5730279875787,
+        "sourceY": 144.0480940716294,
+        "style": {
+          "stroke": "#909399",
+          "strokeDasharray": "none",
+          "strokeWidth": 2
+        },
+        "targetNode": {
+          "id": "node-1754460318460",
+          "type": "custom",
+          "dimensions": {
+            "width": 208,
+            "height": 159
+          },
+          "computedPosition": {
+            "x": 318,
+            "y": 8,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1754460318460",
+                "position": "right",
+                "x": 200,
+                "y": 73.5,
+                "width": 12,
+                "height": 12
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1754460318460",
+                "position": "left",
+                "x": -4,
+                "y": 73.5,
+                "width": 12,
+                "height": 12
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 318,
+            "y": 8
+          },
+          "data": {
+            "color": "#67C23A",
+            "description": "一个定时器延迟程序",
+            "equipment_name": "system",
+            "executionInfo": {
+              "duration": 0,
+              "end_time": null,
+              "feedbacks": [],
+              "inputs": [],
+              "outputs": [],
+              "start_time": null
+            },
+            "executionStatus": "default",
+            "icon": "Timer",
+            "label": "skill1",
+            "params": {
+              "time": 10
+            },
+            "skillInfo": {
+              "category": "skill",
+              "color": "#67C23A",
+              "description": "一个定时器延迟程序",
+              "equipment_name": "system",
+              "icon": "Timer",
+              "name": "skill1",
+              "params": {
+                "time": {
+                  "description": "模拟技能执行的时间（秒）。必须是整数。",
+                  "max": 30,
+                  "min": 3,
+                  "mock": 5,
+                  "required": true,
+                  "type": "int"
+                }
+              },
+              "result_return": {
+                "time": {
+                  "description": "返回执行的时间",
+                  "type": "dict"
+                }
+              },
+              "type": "skill1"
+            },
+            "type": "skill1"
+          },
+          "events": {}
+        },
+        "targetX": 314,
+        "targetY": 87.5
+      },
+      {
+        "id": "edge-1754472320803",
+        "type": "smoothstep",
+        "source": "node-1754447107638",
+        "target": "node-1754394800636",
+        "data": {
+          "executionStatus": "default"
+        },
+        "events": {},
+        "label": "",
+        "animated": false,
+        "class": "edge-default",
+        "selected": false,
+        "sourceNode": {
+          "id": "node-1754447107638",
+          "type": "start",
+          "dimensions": {
+            "width": 200,
+            "height": 75
+          },
+          "computedPosition": {
+            "x": -2.426972012421274,
+            "y": 106.45434407162941,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1754447107638",
+                "position": "right",
+                "x": 192,
+                "y": 31.59375,
+                "width": 12,
+                "height": 12
+              }
+            ],
+            "target": null
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": -2.426972012421274,
+            "y": 106.45434407162941
+          },
+          "data": {
+            "color": "#67C23A",
+            "description": "流程的起始节点",
+            "executionInfo": {
+              "duration": 0,
+              "end_time": null,
+              "feedbacks": [],
+              "inputs": [],
+              "outputs": [],
+              "start_time": null
+            },
+            "executionStatus": "default",
+            "icon": "CaretRight",
+            "label": "开始",
+            "type": "start"
+          },
+          "events": {}
+        },
+        "sourceX": 201.5730279875787,
+        "sourceY": 144.0480940716294,
+        "style": {
+          "stroke": "#909399",
+          "strokeDasharray": "none",
+          "strokeWidth": 2
+        },
+        "targetNode": {
+          "id": "node-1754394800636",
+          "type": "custom",
+          "dimensions": {
+            "width": 221,
+            "height": 126
+          },
+          "computedPosition": {
+            "x": 308.782601591391,
+            "y": 219.94312440390053,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1754394800636",
+                "position": "right",
+                "x": 213.265625,
+                "y": 56.75,
+                "width": 12,
+                "height": 12
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1754394800636",
+                "position": "left",
+                "x": -4,
+                "y": 56.75,
+                "width": 12,
+                "height": 12
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 308.782601591391,
+            "y": 219.94312440390053
+          },
+          "data": {
+            "color": "#909399",
+            "description": "一个3s定时器延迟程序",
+            "equipment_name": "time",
+            "executionInfo": {
+              "duration": 0,
+              "end_time": null,
+              "feedbacks": [],
+              "inputs": [],
+              "outputs": [],
+              "start_time": null
+            },
+            "executionStatus": "default",
+            "icon": "Tools",
+            "label": "time_skill",
+            "params": {},
+            "skillInfo": {
+              "color": "#909399",
+              "description": "一个3s定时器延迟程序",
+              "equipment_name": "time",
+              "icon": "Tools",
+              "name": "time_skill",
+              "params": {},
+              "type": "time_skill"
+            },
+            "type": "time_skill"
+          },
+          "events": {}
+        },
+        "targetX": 304.782601591391,
+        "targetY": 282.6931244039005
+      },
+      {
+        "id": "edge-1754472324974",
+        "type": "smoothstep",
+        "source": "node-1754394800636",
+        "target": "node-1754459206248",
+        "data": {
+          "executionStatus": "default"
+        },
+        "events": {},
+        "label": "",
+        "animated": false,
+        "class": "edge-default",
+        "selected": false,
+        "sourceNode": {
+          "id": "node-1754394800636",
+          "type": "custom",
+          "dimensions": {
+            "width": 221,
+            "height": 126
+          },
+          "computedPosition": {
+            "x": 308.782601591391,
+            "y": 219.94312440390053,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1754394800636",
+                "position": "right",
+                "x": 213.265625,
+                "y": 56.75,
+                "width": 12,
+                "height": 12
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1754394800636",
+                "position": "left",
+                "x": -4,
+                "y": 56.75,
+                "width": 12,
+                "height": 12
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 308.782601591391,
+            "y": 219.94312440390053
+          },
+          "data": {
+            "color": "#909399",
+            "description": "一个3s定时器延迟程序",
+            "equipment_name": "time",
+            "executionInfo": {
+              "duration": 0,
+              "end_time": null,
+              "feedbacks": [],
+              "inputs": [],
+              "outputs": [],
+              "start_time": null
+            },
+            "executionStatus": "default",
+            "icon": "Tools",
+            "label": "time_skill",
+            "params": {},
+            "skillInfo": {
+              "color": "#909399",
+              "description": "一个3s定时器延迟程序",
+              "equipment_name": "time",
+              "icon": "Tools",
+              "name": "time_skill",
+              "params": {},
+              "type": "time_skill"
+            },
+            "type": "time_skill"
+          },
+          "events": {}
+        },
+        "sourceX": 534.0482265913911,
+        "sourceY": 282.6931244039005,
+        "style": {
+          "stroke": "#909399",
+          "strokeDasharray": "none",
+          "strokeWidth": 2
+        },
+        "targetNode": {
+          "id": "node-1754459206248",
+          "type": "custom",
+          "dimensions": {
+            "width": 221,
+            "height": 126
+          },
+          "computedPosition": {
+            "x": 607.0962654552192,
+            "y": 88.63676992968121,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1754459206248",
+                "position": "right",
+                "x": 213.26556396484375,
+                "y": 56.75,
+                "width": 12,
+                "height": 12
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1754459206248",
+                "position": "left",
+                "x": -4,
+                "y": 56.75,
+                "width": 12,
+                "height": 12
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 607.0962654552192,
+            "y": 88.63676992968121
+          },
+          "data": {
+            "color": "#E6A23C",
+            "description": "一个3s定时器延迟程序",
+            "equipment_name": "system",
+            "executionInfo": {
+              "duration": 0,
+              "end_time": null,
+              "feedbacks": [],
+              "inputs": [],
+              "outputs": [],
+              "start_time": null
+            },
+            "executionStatus": "default",
+            "icon": "Timer",
+            "label": "skill2",
+            "params": {},
+            "skillInfo": {
+              "color": "#E6A23C",
+              "description": "一个3s定时器延迟程序",
+              "equipment_name": "system",
+              "icon": "Timer",
+              "name": "skill2",
+              "params": {},
+              "type": "skill2"
+            },
+            "type": "skill2"
+          },
+          "events": {}
+        },
+        "targetX": 603.0962654552192,
+        "targetY": 151.3867699296812
+      },
+      {
+        "id": "edge-1754472327493",
+        "type": "smoothstep",
+        "source": "node-1754460318460",
+        "target": "node-1754459206248",
+        "data": {
+          "executionStatus": "default"
+        },
+        "events": {},
+        "label": "",
+        "animated": false,
+        "class": "edge-default",
+        "selected": false,
+        "sourceNode": {
+          "id": "node-1754460318460",
+          "type": "custom",
+          "dimensions": {
+            "width": 208,
+            "height": 159
+          },
+          "computedPosition": {
+            "x": 318,
+            "y": 8,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1754460318460",
+                "position": "right",
+                "x": 200,
+                "y": 73.5,
+                "width": 12,
+                "height": 12
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1754460318460",
+                "position": "left",
+                "x": -4,
+                "y": 73.5,
+                "width": 12,
+                "height": 12
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 318,
+            "y": 8
+          },
+          "data": {
+            "color": "#67C23A",
+            "description": "一个定时器延迟程序",
+            "equipment_name": "system",
+            "executionInfo": {
+              "duration": 0,
+              "end_time": null,
+              "feedbacks": [],
+              "inputs": [],
+              "outputs": [],
+              "start_time": null
+            },
+            "executionStatus": "default",
+            "icon": "Timer",
+            "label": "skill1",
+            "params": {
+              "time": 10
+            },
+            "skillInfo": {
+              "category": "skill",
+              "color": "#67C23A",
+              "description": "一个定时器延迟程序",
+              "equipment_name": "system",
+              "icon": "Timer",
+              "name": "skill1",
+              "params": {
+                "time": {
+                  "description": "模拟技能执行的时间（秒）。必须是整数。",
+                  "max": 30,
+                  "min": 3,
+                  "mock": 5,
+                  "required": true,
+                  "type": "int"
+                }
+              },
+              "result_return": {
+                "time": {
+                  "description": "返回执行的时间",
+                  "type": "dict"
+                }
+              },
+              "type": "skill1"
+            },
+            "type": "skill1"
+          },
+          "events": {}
+        },
+        "sourceX": 530,
+        "sourceY": 87.5,
+        "style": {
+          "stroke": "#909399",
+          "strokeDasharray": "none",
+          "strokeWidth": 2
+        },
+        "targetNode": {
+          "id": "node-1754459206248",
+          "type": "custom",
+          "dimensions": {
+            "width": 221,
+            "height": 126
+          },
+          "computedPosition": {
+            "x": 607.0962654552192,
+            "y": 88.63676992968121,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1754459206248",
+                "position": "right",
+                "x": 213.26556396484375,
+                "y": 56.75,
+                "width": 12,
+                "height": 12
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1754459206248",
+                "position": "left",
+                "x": -4,
+                "y": 56.75,
+                "width": 12,
+                "height": 12
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 607.0962654552192,
+            "y": 88.63676992968121
+          },
+          "data": {
+            "color": "#E6A23C",
+            "description": "一个3s定时器延迟程序",
+            "equipment_name": "system",
+            "executionInfo": {
+              "duration": 0,
+              "end_time": null,
+              "feedbacks": [],
+              "inputs": [],
+              "outputs": [],
+              "start_time": null
+            },
+            "executionStatus": "default",
+            "icon": "Timer",
+            "label": "skill2",
+            "params": {},
+            "skillInfo": {
+              "color": "#E6A23C",
+              "description": "一个3s定时器延迟程序",
+              "equipment_name": "system",
+              "icon": "Timer",
+              "name": "skill2",
+              "params": {},
+              "type": "skill2"
+            },
+            "type": "skill2"
+          },
+          "events": {}
+        },
+        "targetX": 603.0962654552192,
+        "targetY": 151.3867699296812
+      },
+      {
+        "id": "edge-1754533049370",
+        "type": "smoothstep",
+        "source": "node-1754459206248",
+        "target": "node-1754533044476",
+        "data": {
+          "executionStatus": "default"
+        },
+        "events": {},
+        "label": "",
+        "animated": false,
+        "style": {
+          "stroke": "#909399",
+          "strokeWidth": 2,
+          "strokeDasharray": "none"
+        },
+        "selected": false,
+        "sourceNode": {
+          "id": "node-1754459206248",
+          "type": "custom",
+          "dimensions": {
+            "width": 221,
+            "height": 126
+          },
+          "computedPosition": {
+            "x": 607.0962654552192,
+            "y": 88.63676992968121,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1754459206248",
+                "position": "right",
+                "x": 213.26556396484375,
+                "y": 56.75,
+                "width": 12,
+                "height": 12
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1754459206248",
+                "position": "left",
+                "x": -4,
+                "y": 56.75,
+                "width": 12,
+                "height": 12
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 607.0962654552192,
+            "y": 88.63676992968121
+          },
+          "data": {
+            "color": "#E6A23C",
+            "description": "一个3s定时器延迟程序",
+            "equipment_name": "system",
+            "executionInfo": {
+              "duration": 0,
+              "end_time": null,
+              "feedbacks": [],
+              "inputs": [],
+              "outputs": [],
+              "start_time": null
+            },
+            "executionStatus": "default",
+            "icon": "Timer",
+            "label": "skill2",
+            "params": {},
+            "skillInfo": {
+              "color": "#E6A23C",
+              "description": "一个3s定时器延迟程序",
+              "equipment_name": "system",
+              "icon": "Timer",
+              "name": "skill2",
+              "params": {},
+              "type": "skill2"
+            },
+            "type": "skill2"
+          },
+          "events": {}
+        },
+        "targetNode": {
+          "id": "node-1754533044476",
+          "type": "custom",
+          "dimensions": {
+            "width": 221,
+            "height": 126
+          },
+          "computedPosition": {
+            "x": 607.2043987523491,
+            "y": 230.60244930528535,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1754533044476",
+                "position": "right",
+                "x": 213.2654428715749,
+                "y": 56.74993836293916,
+                "width": 12,
+                "height": 12
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1754533044476",
+                "position": "left",
+                "x": -4.00005507625324,
+                "y": 56.74993836293916,
+                "width": 12,
+                "height": 12
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 607.2043987523491,
+            "y": 230.60244930528535
+          },
+          "data": {
+            "label": "time_skill",
+            "type": "time_skill",
+            "params": {},
+            "equipment_name": "time",
+            "description": "一个3s定时器延迟程序",
+            "skillInfo": {
+              "type": "time_skill",
+              "name": "time_skill",
+              "description": "一个3s定时器延迟程序",
+              "icon": "Tools",
+              "color": "#909399",
+              "params": {},
+              "equipment_name": "time",
+              "category": "skill",
+              "result_return": {}
+            },
+            "icon": "Tools",
+            "color": "#909399",
+            "executionStatus": "default",
+            "executionInfo": {
+              "duration": 0,
+              "end_time": null,
+              "feedbacks": [],
+              "inputs": [],
+              "outputs": [],
+              "start_time": null
+            }
+          },
+          "events": {}
+        },
+        "sourceX": 832.3618294200629,
+        "sourceY": 151.3867699296812,
+        "targetX": 603.2043436760958,
+        "targetY": 293.35238766822454,
+        "class": "edge-default"
+      },
+      {
+        "id": "edge-1754533165509",
+        "type": "smoothstep",
+        "source": "node-1754533044476",
+        "target": "node-1754533147046",
+        "data": {},
+        "events": {},
+        "label": "",
+        "animated": false,
+        "style": {
+          "stroke": "#909399",
+          "strokeWidth": 2
+        },
+        "selected": false,
+        "sourceNode": {
+          "id": "node-1754533044476",
+          "type": "custom",
+          "dimensions": {
+            "width": 221,
+            "height": 126
+          },
+          "computedPosition": {
+            "x": 607.2043987523491,
+            "y": 230.60244930528535,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1754533044476",
+                "position": "right",
+                "x": 213.2654428715749,
+                "y": 56.74993836293916,
+                "width": 12,
+                "height": 12
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1754533044476",
+                "position": "left",
+                "x": -4.00005507625324,
+                "y": 56.74993836293916,
+                "width": 12,
+                "height": 12
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 607.2043987523491,
+            "y": 230.60244930528535
+          },
+          "data": {
+            "label": "time_skill",
+            "type": "time_skill",
+            "params": {},
+            "equipment_name": "time",
+            "description": "一个3s定时器延迟程序",
+            "skillInfo": {
+              "type": "time_skill",
+              "name": "time_skill",
+              "description": "一个3s定时器延迟程序",
+              "icon": "Tools",
+              "color": "#909399",
+              "params": {},
+              "equipment_name": "time",
+              "category": "skill",
+              "result_return": {}
+            },
+            "icon": "Tools",
+            "color": "#909399",
+            "executionStatus": "default",
+            "executionInfo": {
+              "duration": 0,
+              "end_time": null,
+              "feedbacks": [],
+              "inputs": [],
+              "outputs": [],
+              "start_time": null
+            }
+          },
+          "events": {}
+        },
+        "targetNode": {
+          "id": "node-1754533147046",
+          "type": "custom",
+          "dimensions": {
+            "width": 208,
+            "height": 159
+          },
+          "computedPosition": {
+            "x": 612.3983004820469,
+            "y": 374.001999432886,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1754533147046",
+                "position": "right",
+                "x": 199.99989742390602,
+                "y": 73.49996071640281,
+                "width": 12,
+                "height": 12
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1754533147046",
+                "position": "left",
+                "x": -4.00005507625324,
+                "y": 73.49996071640281,
+                "width": 12,
+                "height": 12
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 612.3983004820469,
+            "y": 374.001999432886
+          },
+          "data": {
+            "label": "skill1",
+            "type": "skill1",
+            "params": {
+              "time": 10
+            },
+            "equipment_name": "system",
+            "description": "一个定时器延迟程序",
+            "skillInfo": {
+              "type": "skill1",
+              "name": "skill1",
+              "description": "一个定时器延迟程序",
+              "icon": "Timer",
+              "color": "#67C23A",
+              "params": {
+                "time": {
+                  "description": "模拟技能执行的时间（秒）。必须是整数。",
+                  "max": 30,
+                  "min": 3,
+                  "mock": 5,
+                  "required": true,
+                  "type": "int"
+                }
+              },
+              "equipment_name": "system",
+              "category": "skill",
+              "result_return": {
+                "time": {
+                  "description": "返回执行的时间",
+                  "type": "int"
+                }
+              }
+            },
+            "icon": "Timer",
+            "color": "#67C23A"
+          },
+          "events": {}
+        },
+        "sourceX": 832.469841623924,
+        "sourceY": 293.35238766822454,
+        "targetX": 608.3982454057937,
+        "targetY": 453.50196014928883
+      },
+      {
+        "id": "edge-1754533172633",
+        "type": "smoothstep",
+        "source": "node-1754533147046",
+        "target": "node-1754447112677",
+        "data": {},
+        "events": {},
+        "label": "",
+        "animated": false,
+        "style": {
+          "stroke": "#909399",
+          "strokeWidth": 2
+        },
+        "selected": false,
+        "sourceNode": {
+          "id": "node-1754533147046",
+          "type": "custom",
+          "dimensions": {
+            "width": 208,
+            "height": 159
+          },
+          "computedPosition": {
+            "x": 612.3983004820469,
+            "y": 374.001999432886,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1754533147046",
+                "position": "right",
+                "x": 199.99989742390602,
+                "y": 73.49996071640281,
+                "width": 12,
+                "height": 12
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1754533147046",
+                "position": "left",
+                "x": -4.00005507625324,
+                "y": 73.49996071640281,
+                "width": 12,
+                "height": 12
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 612.3983004820469,
+            "y": 374.001999432886
+          },
+          "data": {
+            "label": "skill1",
+            "type": "skill1",
+            "params": {
+              "time": 10
+            },
+            "equipment_name": "system",
+            "description": "一个定时器延迟程序",
+            "skillInfo": {
+              "type": "skill1",
+              "name": "skill1",
+              "description": "一个定时器延迟程序",
+              "icon": "Timer",
+              "color": "#67C23A",
+              "params": {
+                "time": {
+                  "description": "模拟技能执行的时间（秒）。必须是整数。",
+                  "max": 30,
+                  "min": 3,
+                  "mock": 5,
+                  "required": true,
+                  "type": "int"
+                }
+              },
+              "equipment_name": "system",
+              "category": "skill",
+              "result_return": {
+                "time": {
+                  "description": "返回执行的时间",
+                  "type": "int"
+                }
+              }
+            },
+            "icon": "Timer",
+            "color": "#67C23A"
+          },
+          "events": {}
+        },
+        "targetNode": {
+          "id": "node-1754447112677",
+          "type": "output",
+          "dimensions": {
+            "width": 150,
+            "height": 95
+          },
+          "computedPosition": {
+            "x": 896.9209261317742,
+            "y": 103.85695038434704,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1754447112677",
+                "position": "right",
+                "x": 202,
+                "y": 41.59375,
+                "width": 12,
+                "height": 12
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1754447112677",
+                "position": "left",
+                "x": 6,
+                "y": 41.59375,
+                "width": 12,
+                "height": 12
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 896.9209261317742,
+            "y": 103.85695038434704
+          },
+          "data": {
+            "color": "#E6A23C",
+            "description": "数据输出节点",
+            "executionInfo": {
+              "duration": 0,
+              "end_time": null,
+              "feedbacks": [],
+              "inputs": [],
+              "outputs": [],
+              "start_time": null
+            },
+            "executionStatus": "default",
+            "icon": "Upload",
+            "label": "输出",
+            "outputPath": "/output/data",
+            "outputType": "file",
+            "type": "output"
+          },
+          "events": {}
+        },
+        "sourceX": 824.3981979059529,
+        "sourceY": 453.50196014928883,
+        "targetX": 902.9209261317742,
+        "targetY": 151.45070038434704
+      }
+    ],
+    "timestamp": 1754533186500
+  },
+  "remark": ""
+}

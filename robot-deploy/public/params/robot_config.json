@@ -1,0 +1,49 @@
+{
+  "map_dir": {
+    "description": "地图存放路径",
+    "type": "string",
+    "value": "/home/agilex/iqr/robot-deploy/maps"
+  },
+  "map_save_cmd": {
+    "description": "保存地图命令",
+    "type": "string",
+    "value": ""
+  },
+  "model_config": {
+    "description": "模型配置",
+    "type": "dict",
+    "value": {
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": 4.5
+    }
+  },
+  "model_path": {
+    "description": "模型路径",
+    "type": "string",
+    "value": "/public/model/chassis.glb"
+  },
+  "robot_id": {
+    "description": "机器人ID",
+    "type": "string",
+    "value": "IQR-001"
+  },
+  "robot_mode": {
+    "description": "机器人模式",
+    "type": "string",
+    "value": "navigation"
+  },
+  "robot_task": {
+    "description": "机器人任务配置",
+    "type": "list",
+    "value": []
+  },
+  "web_camera_url": {
+    "description": "相机视频流地址",
+    "type": "string",
+    "value": ""
+  }
+}

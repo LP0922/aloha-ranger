@@ -1,0 +1,104 @@
+2026-11-24 10:19:02 - INFO - 启动定时任务...
+2026-11-24 10:19:32 - INFO - 启动定时任务...
+2026-11-24 10:20:29 - INFO - 启动定时任务...
+2026-11-24 10:45:20 - INFO - 启动定时任务...
+2026-11-24 10:46:48 - INFO - 启动定时任务...
+2026-11-24 10:46:48 - ERROR - 无法获取文件状态: /home/agilex/iqr/robot-deploy/public/ros_map/map5.png, 错误: [Errno 2] No such file or directory: '/home/agilex/iqr/robot-deploy/public/ros_map/map5.png'
+2026-11-24 10:46:48 - INFO - map5 创建
+2026-11-24 10:46:48 - ERROR - 无法获取文件状态: /home/agilex/iqr/robot-deploy/public/ros_map/test.png, 错误: [Errno 2] No such file or directory: '/home/agilex/iqr/robot-deploy/public/ros_map/test.png'
+2026-11-24 10:46:48 - INFO - test 创建
+2026-11-24 10:46:48 - ERROR - 无法获取文件状态: /home/agilex/iqr/robot-deploy/public/ros_map/map11.png, 错误: [Errno 2] No such file or directory: '/home/agilex/iqr/robot-deploy/public/ros_map/map11.png'
+2026-11-24 10:46:48 - INFO - map11 创建
+2026-11-24 10:46:48 - ERROR - 无法获取文件状态: /home/agilex/iqr/robot-deploy/public/ros_map/map3.png, 错误: [Errno 2] No such file or directory: '/home/agilex/iqr/robot-deploy/public/ros_map/map3.png'
+2026-11-24 10:46:49 - INFO - map3 创建
+2026-11-24 10:46:49 - ERROR - 无法获取文件状态: /home/agilex/iqr/robot-deploy/public/ros_map/001.png, 错误: [Errno 2] No such file or directory: '/home/agilex/iqr/robot-deploy/public/ros_map/001.png'
+2026-11-24 10:46:49 - INFO - 001 创建
+2026-11-24 10:46:49 - ERROR - 无法获取文件状态: /home/agilex/iqr/robot-deploy/public/ros_map/map_1.png, 错误: [Errno 2] No such file or directory: '/home/agilex/iqr/robot-deploy/public/ros_map/map_1.png'
+2026-11-24 10:46:49 - INFO - map_1 创建
+2026-11-24 10:46:49 - INFO - map1 未更新
+2026-11-24 10:46:49 - ERROR - 无法获取文件状态: /home/agilex/iqr/robot-deploy/public/ros_map/map2.png, 错误: [Errno 2] No such file or directory: '/home/agilex/iqr/robot-deploy/public/ros_map/map2.png'
+2026-11-24 10:46:49 - INFO - map2 创建
+2026-11-24 10:46:49 - ERROR - 无法获取文件状态: /home/agilex/iqr/robot-deploy/public/ros_map/map.png, 错误: [Errno 2] No such file or directory: '/home/agilex/iqr/robot-deploy/public/ros_map/map.png'
+2026-11-24 10:46:49 - INFO - map 创建
+2026-11-24 10:46:49 - ERROR - 无法获取文件状态: /home/agilex/iqr/robot-deploy/public/ros_map/map_lxj.png, 错误: [Errno 2] No such file or directory: '/home/agilex/iqr/robot-deploy/public/ros_map/map_lxj.png'
+2026-11-24 10:46:49 - INFO - map_lxj 创建
+2026-11-24 10:47:53 - INFO - 启动定时任务...
+2026-11-24 10:47:53 - INFO - test 更新
+2026-11-24 11:03:53 - INFO - 启动定时任务...
+2026-11-24 11:03:53 - INFO - 程序启动，开始载入流程状态...
+2026-11-24 11:03:53 - INFO - 流程 '你好' 状态已恢复，已完成节点: 9, 失败节点: 0, 当前状态: success
+2026-11-24 11:03:53 - INFO - 流程 'V0' 状态已恢复，已完成节点: 4, 失败节点: 0, 当前状态: success
+2026-11-24 11:03:53 - INFO - 流程状态已成功载入，共恢复 2 个流程
+2026-11-24 11:03:53 - INFO - 流程状态载入成功: 流程状态已成功载入，共恢复 2 个流程
+2026-11-24 11:03:53 - INFO - 已恢复 2 个流程: 你好, V0
+2026-11-24 11:03:53 - INFO - 程序启动，开始执行init函数...
+2026-11-24 11:03:53 - INFO - init技能已启动执行
+2026-11-24 11:03:53 - INFO - 服务已启动,监听地址:0.0.0.0:5059
+2026-11-24 11:03:53 - INFO - 浏览器访问:http://localhost:5059
+2026-11-24 11:03:53 - WARNING - 退出程序:Control+C
+2026-11-24 11:04:21 - INFO - test 未更新
+2026-11-24 11:09:12 - INFO - test 未更新
+2026-11-24 11:19:09 - INFO - 启动定时任务...
+2026-11-24 11:19:09 - INFO - 程序启动，开始载入流程状态...
+2026-11-24 11:19:09 - INFO - 流程 '你好' 状态已恢复，已完成节点: 9, 失败节点: 0, 当前状态: success
+2026-11-24 11:19:09 - INFO - 流程 'V0' 状态已恢复，已完成节点: 4, 失败节点: 0, 当前状态: success
+2026-11-24 11:19:09 - INFO - 流程状态已成功载入，共恢复 2 个流程
+2026-11-24 11:19:09 - INFO - 流程状态载入成功: 流程状态已成功载入，共恢复 2 个流程
+2026-11-24 11:19:09 - INFO - 已恢复 2 个流程: 你好, V0
+2026-11-24 11:19:09 - INFO - 程序启动，开始执行init函数...
+2026-11-24 11:19:09 - INFO - init技能已启动执行
+2026-11-24 11:19:09 - INFO - 服务已启动,监听地址:0.0.0.0:5059
+2026-11-24 11:19:09 - INFO - 浏览器访问:http://localhost:5059
+2026-11-24 11:19:09 - WARNING - 退出程序:Control+C
+2026-11-24 11:27:19 - INFO - test 未更新
+2026-11-24 14:55:36 - INFO - 启动定时任务...
+2026-11-24 14:55:36 - INFO - 程序启动，开始载入流程状态...
+2026-11-24 14:55:36 - INFO - 流程 '你好' 状态已恢复，已完成节点: 9, 失败节点: 0, 当前状态: success
+2026-11-24 14:55:36 - INFO - 流程 'V0' 状态已恢复，已完成节点: 4, 失败节点: 0, 当前状态: success
+2026-11-24 14:55:36 - INFO - 流程状态已成功载入，共恢复 2 个流程
+2026-11-24 14:55:36 - INFO - 流程状态载入成功: 流程状态已成功载入，共恢复 2 个流程
+2026-11-24 14:55:36 - INFO - 已恢复 2 个流程: 你好, V0
+2026-11-24 14:55:36 - INFO - 程序启动，开始执行init函数...
+2026-11-24 14:55:36 - INFO - init技能已启动执行
+2026-11-24 14:55:36 - INFO - 服务已启动,监听地址:0.0.0.0:5059
+2026-11-24 14:55:36 - INFO - 浏览器访问:http://localhost:5059
+2026-11-24 14:55:36 - WARNING - 退出程序:Control+C
+2026-11-24 14:55:39 - INFO - test 未更新
+2026-11-24 14:57:40 - INFO - test 未更新
+2026-11-24 15:05:35 - INFO - 启动定时任务...
+2026-11-24 15:05:35 - INFO - 程序启动，开始载入流程状态...
+2026-11-24 15:05:35 - INFO - 流程 '你好' 状态已恢复，已完成节点: 9, 失败节点: 0, 当前状态: success
+2026-11-24 15:05:35 - INFO - 流程 'V0' 状态已恢复，已完成节点: 4, 失败节点: 0, 当前状态: success
+2026-11-24 15:05:35 - INFO - 流程状态已成功载入，共恢复 2 个流程
+2026-11-24 15:05:35 - INFO - 流程状态载入成功: 流程状态已成功载入，共恢复 2 个流程
+2026-11-24 15:05:35 - INFO - 已恢复 2 个流程: 你好, V0
+2026-11-24 15:05:35 - INFO - 程序启动，开始执行init函数...
+2026-11-24 15:05:35 - INFO - init技能已启动执行
+2026-11-24 15:05:35 - INFO - 服务已启动,监听地址:0.0.0.0:5059
+2026-11-24 15:05:35 - INFO - 浏览器访问:http://localhost:5059
+2026-11-24 15:05:35 - WARNING - 退出程序:Control+C
+2026-11-24 15:05:38 - INFO - test 未更新
+2026-11-24 15:07:48 - INFO - test 未更新
+2026-11-24 15:14:05 - INFO - test 未更新
+2026-11-24 15:54:09 - INFO - test 未更新
+2026-11-24 16:29:23 - INFO - test 未更新
+2026-11-24 16:36:34 - INFO - test 未更新
+2026-11-24 17:34:08 - INFO - 收到退出信号 2，开始载出流程状态...
+2026-11-24 17:34:08 - INFO - 程序退出，开始载出流程状态...
+2026-11-24 17:34:08 - INFO - 流程 '你好' 状态已载出，已完成节点: 9, 失败节点: 0
+2026-11-24 17:34:08 - INFO - 流程 'V0' 状态已载出，已完成节点: 4, 失败节点: 0
+2026-11-24 17:34:08 - INFO - 流程状态已成功载出到 public/params/history.json
+2026-11-24 17:34:08 - INFO - 流程状态载出成功: 流程状态已成功载出，共 2 个流程
+2026-11-24 17:34:08 - INFO - 已保存 2 个流程状态: 你好, V0
+2026-11-24 17:34:10 - INFO - 启动定时任务...
+2026-11-24 17:34:10 - INFO - 程序启动，开始载入流程状态...
+2026-11-24 17:34:10 - INFO - 流程 '你好' 状态已恢复，已完成节点: 9, 失败节点: 0, 当前状态: success
+2026-11-24 17:34:10 - INFO - 流程 'V0' 状态已恢复，已完成节点: 4, 失败节点: 0, 当前状态: success
+2026-11-24 17:34:10 - INFO - 流程状态已成功载入，共恢复 2 个流程
+2026-11-24 17:34:10 - INFO - 流程状态载入成功: 流程状态已成功载入，共恢复 2 个流程
+2026-11-24 17:34:10 - INFO - 已恢复 2 个流程: 你好, V0
+2026-11-24 17:34:10 - INFO - 程序启动，开始执行init函数...
+2026-11-24 17:34:10 - INFO - init技能已启动执行
+2026-11-24 17:34:10 - INFO - 服务已启动,监听地址:0.0.0.0:5059
+2026-11-24 17:34:10 - INFO - 浏览器访问:http://localhost:5059
+2026-11-24 17:34:10 - WARNING - 退出程序:Control+C

@@ -1,0 +1,15 @@
+APScheduler==3.11.0
+blinker==1.9.0
+click==8.1.8
+colorama==0.4.6
+Flask==3.1.0
+flask-cors==5.0.1
+itsdangerous==2.2.0
+Jinja2==3.1.6
+loguru==0.7.3
+MarkupSafe==3.0.2
+Pillow==10.0.0
+python-dotenv==1.1.0
+requests==2.31.0
+tzlocal==5.3.1
+Werkzeug==3.1.3

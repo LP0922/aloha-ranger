@@ -1,0 +1,35 @@
+<launch>
+  <!--
+    static_bringup.launch —— 静态导航专用："只有地图 + 底盘"
+
+    和 navigation_4wd.launch 的差别：这里**没有** move_base、costmap、amcl、
+    rviz。因为静态导航把目标点直接拆成「沿车头直行 + 侧向横移」，控制律在
+    static_nav.py / webui 的「直达」里，不需要规划器。
+
+    留在里面的只有两样：
+      map_server        发 /map，给 scan_loc 定位、给网页画图、给 static_nav
+                        做障碍检查
+      ranger_mini_v2    底盘驱动（ranger_base_node），发轮速 odom、收 /cmd_vel
+
+    所以整条链路是：
+      ros_1_core_lidar.sh  ->  roscore + 雷达 + rf2o
+      start_all.sh        ->  滤波 / 融合 / scan_loc / 网页
+      本 launch           ->  地图 + 底盘
+      网页「直达」或 static_nav.py -> 直接发 /cmd_vel
+
+    用法:
+      roslaunch ~/iqr/static_bringup.launch
+      roslaunch ~/iqr/static_bringup.launch map:=$(find ranger_bringup)/maps/test.yaml
+
+    ⚠ 别和 navigation_4wd.launch 同时起：两个 map_server 同名，后来者会把
+      前一个顶掉；move_base 也会跟静态导航抢 /cmd_vel。
+  -->
+  <arg name="map" default="$(find ranger_bringup)/maps/test.yaml"/>
+
+  <node name="map_server" pkg="map_server" type="map_server"
+        args="$(arg map)" output="screen">
+    <param name="frame_id" value="map"/>
+  </node>
+
+  <include file="$(find ranger_bringup)/launch/ranger_mini_v2.launch"/>
+</launch>

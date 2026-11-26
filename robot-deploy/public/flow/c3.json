@@ -1,0 +1,2027 @@
+{
+  "name": "c3",
+  "description": "test",
+  "created_at": "2025-08-21T18:43:35.158635",
+  "updated_at": "2025-09-18T18:05:26.753318",
+  "flow": {
+    "elements": [
+      {
+        "id": "node-1755773020238",
+        "type": "start",
+        "dimensions": {
+          "width": 200,
+          "height": 175
+        },
+        "computedPosition": {
+          "x": -157.55522482195158,
+          "y": -7.171901477268161,
+          "z": 0
+        },
+        "handleBounds": {
+          "source": [
+            {
+              "id": null,
+              "type": "source",
+              "nodeId": "node-1755773020238",
+              "position": "right",
+              "x": 192.00009579950662,
+              "y": 81.50003452395687,
+              "width": 12,
+              "height": 12
+            }
+          ],
+          "target": null
+        },
+        "selected": false,
+        "dragging": false,
+        "resizing": false,
+        "initialized": false,
+        "isParent": false,
+        "position": {
+          "x": -157.55522482195158,
+          "y": -7.171901477268161
+        },
+        "data": {
+          "_clickTimestamp": 1756192658063,
+          "_updateTimestamp": 1756192666578,
+          "color": "#67C23A",
+          "description": "流程的起始节点",
+          "icon": "CaretRight",
+          "label": "开始",
+          "skillInfo": {
+            "description": "流程的起始节点",
+            "equipment_name": "system",
+            "params": {
+              "param_1": {
+                "description": "param_1",
+                "required": true,
+                "type": "int"
+              }
+            },
+            "result_return": {
+              "param_1": {
+                "description": "param_1",
+                "required": true,
+                "type": "int"
+              }
+            },
+            "type": "start"
+          },
+          "type": "start"
+        },
+        "events": {},
+        "elementType": "node"
+      },
+      {
+        "id": "node-1755773032812",
+        "type": "end",
+        "dimensions": {
+          "width": 200,
+          "height": 75
+        },
+        "computedPosition": {
+          "x": 1047.3693456179517,
+          "y": 285.2106985999061,
+          "z": 0
+        },
+        "handleBounds": {
+          "source": null,
+          "target": [
+            {
+              "id": null,
+              "type": "target",
+              "nodeId": "node-1755773032812",
+              "position": "left",
+              "x": -4.000045508754239,
+              "y": 31.593824157623214,
+              "width": 12,
+              "height": 12
+            }
+          ]
+        },
+        "selected": false,
+        "dragging": false,
+        "resizing": false,
+        "initialized": false,
+        "isParent": false,
+        "position": {
+          "x": 1047.3693456179517,
+          "y": 285.2106985999061
+        },
+        "data": {
+          "color": "#F56C6C",
+          "description": "流程的结束节点",
+          "icon": "Close",
+          "label": "结束",
+          "type": "end"
+        },
+        "events": {},
+        "elementType": "node"
+      },
+      {
+        "id": "node-1755795565754",
+        "type": "custom",
+        "dimensions": {
+          "width": 379,
+          "height": 164
+        },
+        "computedPosition": {
+          "x": 240.86944091247085,
+          "y": -1.163198859411409,
+          "z": 0
+        },
+        "handleBounds": {
+          "source": [
+            {
+              "id": null,
+              "type": "source",
+              "nodeId": "node-1755795565754",
+              "position": "right",
+              "x": 370.55472955053733,
+              "y": 75.75002805812619,
+              "width": 12,
+              "height": 12
+            }
+          ],
+          "target": [
+            {
+              "id": null,
+              "type": "target",
+              "nodeId": "node-1755795565754",
+              "position": "left",
+              "x": -4.000045508754239,
+              "y": 75.75002805812619,
+              "width": 12,
+              "height": 12
+            }
+          ]
+        },
+        "selected": false,
+        "dragging": false,
+        "resizing": false,
+        "initialized": false,
+        "isParent": false,
+        "position": {
+          "x": 240.86944091247085,
+          "y": -1.163198859411409
+        },
+        "data": {
+          "_clickTimestamp": 1756088418666,
+          "_updateTimestamp": 1756088418707,
+          "color": "#909399",
+          "description": "一个定时器延迟程序",
+          "equipment_name": "utils",
+          "icon": "Tools",
+          "label": "utils_time_sleep",
+          "params": {
+            "time": "{{$f:node-1755773020238:inputs:param_1}}"
+          },
+          "skillInfo": {
+            "category": "skill",
+            "color": "#909399",
+            "description": "一个定时器延迟程序",
+            "equipment_name": "utils",
+            "icon": "Tools",
+            "name": "utils_time_sleep",
+            "params": {
+              "time": {
+                "description": "模拟技能执行的时间（秒）。必须是整数。",
+                "max": 30,
+                "min": 3,
+                "mock": 5,
+                "required": true,
+                "type": "int"
+              }
+            },
+            "result_return": {
+              "time": {
+                "description": "返回执行的时间",
+                "type": "int"
+              }
+            },
+            "type": "utils_time_sleep"
+          },
+          "type": "utils_time_sleep"
+        },
+        "events": {},
+        "elementType": "node"
+      },
+      {
+        "id": "node-1756180984395",
+        "type": "custom",
+        "dimensions": {
+          "width": 259,
+          "height": 184
+        },
+        "computedPosition": {
+          "x": 711.621706569793,
+          "y": 230.35421536159436,
+          "z": 0
+        },
+        "handleBounds": {
+          "source": [
+            {
+              "id": null,
+              "type": "source",
+              "nodeId": "node-1756180984395",
+              "position": "right",
+              "x": 250.5312653334404,
+              "y": 86.0000351901595,
+              "width": 12,
+              "height": 12
+            }
+          ],
+          "target": [
+            {
+              "id": null,
+              "type": "target",
+              "nodeId": "node-1756180984395",
+              "position": "left",
+              "x": -4.000045508754239,
+              "y": 86.0000351901595,
+              "width": 12,
+              "height": 12
+            }
+          ]
+        },
+        "selected": false,
+        "dragging": false,
+        "resizing": false,
+        "initialized": false,
+        "isParent": false,
+        "position": {
+          "x": 711.621706569793,
+          "y": 230.35421536159436
+        },
+        "data": {
+          "_clickTimestamp": 1756194958656,
+          "_updateTimestamp": 1756194958676,
+          "color": "#909399",
+          "description": "modbus步骤执行器",
+          "equipment_name": "modbus_step",
+          "icon": "Tools",
+          "label": "modbus_step",
+          "params": {
+            "config": "{{$p:/step/step5}}",
+            "params": {
+              "axis": "x"
+            }
+          },
+          "skillInfo": {
+            "category": "skill",
+            "color": "#909399",
+            "description": "modbus步骤执行器",
+            "equipment_name": "modbus_step",
+            "icon": "Tools",
+            "name": "modbus_step",
+            "params": {
+              "config": {
+                "description": "modbus配置",
+                "required": true,
+                "type": "dict"
+              },
+              "params": {
+                "description": "参数配置",
+                "mock": "{}",
+                "required": true,
+                "type": "dict"
+              }
+            },
+            "result_return": {
+              "result": {
+                "description": "步骤执行结果",
+                "required": false,
+                "type": "dict"
+              },
+              "status": {
+                "description": "执行状态",
+                "required": false,
+                "type": "bool"
+              }
+            },
+            "type": "modbus_step"
+          },
+          "type": "modbus_step"
+        },
+        "events": {},
+        "elementType": "node"
+      },
+      {
+        "id": "node-1756194887365",
+        "type": "condition",
+        "dimensions": {
+          "width": 474,
+          "height": 180
+        },
+        "computedPosition": {
+          "x": 151.10476160787005,
+          "y": 231.5950448905811,
+          "z": 0
+        },
+        "handleBounds": {
+          "source": [
+            {
+              "id": "node-1756194887365-true",
+              "type": "source",
+              "nodeId": "node-1756194887365",
+              "position": "right",
+              "x": 465.5391351053064,
+              "y": 84.0937982425566,
+              "width": 12,
+              "height": 12
+            },
+            {
+              "id": "node-1756194887365-false",
+              "type": "source",
+              "nodeId": "node-1756194887365",
+              "position": "bottom",
+              "x": 230.76570443118834,
+              "y": 172.18757461900626,
+              "width": 12,
+              "height": 12
+            }
+          ],
+          "target": [
+            {
+              "id": null,
+              "type": "target",
+              "nodeId": "node-1756194887365",
+              "position": "left",
+              "x": -4.000045508754239,
+              "y": 84.0937982425566,
+              "width": 12,
+              "height": 12
+            }
+          ]
+        },
+        "selected": false,
+        "dragging": false,
+        "resizing": false,
+        "initialized": false,
+        "isParent": false,
+        "position": {
+          "x": 151.10476160787005,
+          "y": 231.5950448905811
+        },
+        "data": {
+          "_clickTimestamp": 1756194894429,
+          "_updateTimestamp": 1756194911951,
+          "color": "#9C27B0",
+          "description": "根据条件判断执行不同的分支",
+          "equipment_name": "system",
+          "icon": "Switch",
+          "label": "判断节点",
+          "operator": "gt",
+          "params": {
+            "operator": "gt",
+            "sourceValue": "{{$f:node-1755773020238:inputs:param_1}}",
+            "targetValue": "3"
+          },
+          "result": false,
+          "skillInfo": {
+            "description": "根据条件判断执行不同的分支",
+            "equipment_name": "system",
+            "name": "判断节点",
+            "params": {
+              "operator": {
+                "allowDynamicParam": false,
+                "control": "select",
+                "default": "gt",
+                "description": "比较操作符",
+                "options": [
+                  {
+                    "label": "等于",
+                    "value": "eq"
+                  },
+                  {
+                    "label": "不等于",
+                    "value": "ne"
+                  },
+                  {
+                    "label": "大于",
+                    "value": "gt"
+                  },
+                  {
+                    "label": "大于等于",
+                    "value": "gte"
+                  },
+                  {
+                    "label": "小于",
+                    "value": "lt"
+                  },
+                  {
+                    "label": "小于等于",
+                    "value": "lte"
+                  },
+                  {
+                    "label": "包含",
+                    "value": "contains"
+                  },
+                  {
+                    "label": "不包含",
+                    "value": "not_contains"
+                  },
+                  {
+                    "label": "开头是",
+                    "value": "starts_with"
+                  },
+                  {
+                    "label": "结尾是",
+                    "value": "ends_with"
+                  },
+                  {
+                    "label": "在列表中",
+                    "value": "in"
+                  },
+                  {
+                    "label": "不在列表中",
+                    "value": "not_in"
+                  }
+                ],
+                "order": 2,
+                "required": true,
+                "type": "str"
+              },
+              "sourceValue": {
+                "default": "1",
+                "description": "原始值，可以是固定值或动态参数",
+                "order": 1,
+                "required": true,
+                "type": "str"
+              },
+              "targetValue": {
+                "default": "0",
+                "description": "目标值，可以是固定值或动态参数",
+                "order": 3,
+                "required": true,
+                "type": "str"
+              }
+            },
+            "result_return": {
+              "result": {
+                "description": "判断结果，true或false",
+                "required": false,
+                "type": "bool"
+              }
+            },
+            "type": "condition"
+          },
+          "sourceValue": "1",
+          "targetValue": "0",
+          "type": "condition"
+        },
+        "events": {},
+        "elementType": "node"
+      },
+      {
+        "id": "node-1756194942345",
+        "type": "end",
+        "dimensions": {
+          "width": 200,
+          "height": 75
+        },
+        "computedPosition": {
+          "x": 375.00385756859623,
+          "y": 526.3458170846419,
+          "z": 0
+        },
+        "handleBounds": {
+          "source": null,
+          "target": [
+            {
+              "id": null,
+              "type": "target",
+              "nodeId": "node-1756194942345",
+              "position": "left",
+              "x": -4.000045508754239,
+              "y": 31.593756782762025,
+              "width": 12,
+              "height": 12
+            }
+          ]
+        },
+        "selected": false,
+        "dragging": false,
+        "resizing": false,
+        "initialized": false,
+        "isParent": false,
+        "position": {
+          "x": 375.00385756859623,
+          "y": 526.3458170846419
+        },
+        "data": {
+          "color": "#F56C6C",
+          "description": "流程的结束节点",
+          "icon": "Close",
+          "label": "结束",
+          "type": "end"
+        },
+        "events": {},
+        "elementType": "node"
+      },
+      {
+        "id": "node-1756203680647",
+        "type": "custom",
+        "dimensions": {
+          "width": 200,
+          "height": 180
+        },
+        "computedPosition": {
+          "x": 78.12078940876114,
+          "y": 485.0426008655676,
+          "z": 1000
+        },
+        "handleBounds": {
+          "source": [
+            {
+              "id": null,
+              "type": "source",
+              "nodeId": "node-1756203680647",
+              "position": "right",
+              "x": 192.00009579950662,
+              "y": 83.7499843259123,
+              "width": 12,
+              "height": 12
+            }
+          ],
+          "target": [
+            {
+              "id": null,
+              "type": "target",
+              "nodeId": "node-1756203680647",
+              "position": "left",
+              "x": -3.9999781338930505,
+              "y": 83.7499843259123,
+              "width": 12,
+              "height": 12
+            }
+          ]
+        },
+        "selected": true,
+        "dragging": false,
+        "resizing": false,
+        "initialized": false,
+        "isParent": false,
+        "position": {
+          "x": 78.12078940876114,
+          "y": 485.0426008655676
+        },
+        "data": {
+          "color": "#909399",
+          "description": "启动流程",
+          "equipment_name": "flow",
+          "icon": "Tools",
+          "label": "flow_start",
+          "params": {
+            "flow_name": "a1",
+            "flow_params": {}
+          },
+          "skillInfo": {
+            "category": "skill",
+            "color": "#909399",
+            "description": "启动流程",
+            "equipment_name": "flow",
+            "icon": "Tools",
+            "name": "flow_start",
+            "params": {
+              "flow_name": {
+                "description": "流程名称",
+                "type": "str"
+              },
+              "flow_params": {
+                "default": "{}",
+                "description": "流程参数",
+                "type": "dict"
+              }
+            },
+            "result_return": {
+              "flow_name": {
+                "description": "流程名称",
+                "type": "str"
+              },
+              "flow_params": {
+                "description": "流程参数",
+                "type": "dict"
+              }
+            },
+            "type": "flow_start"
+          },
+          "type": "flow_start",
+          "_clickTimestamp": 1756205051878,
+          "_updateTimestamp": 1756205058007
+        },
+        "events": {},
+        "elementType": "node"
+      },
+      {
+        "id": "edge-1755795573609",
+        "type": "smoothstep",
+        "source": "node-1755773020238",
+        "target": "node-1755795565754",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "events": {},
+        "label": "",
+        "animated": false,
+        "labelBgStyle": {
+          "fill": "#ffffff",
+          "fillOpacity": 0.9
+        },
+        "labelStyle": {
+          "fill": "#2d3748",
+          "fontSize": 12,
+          "fontWeight": 600
+        },
+        "selected": false,
+        "sourceNode": {
+          "id": "node-1755773020238",
+          "type": "start",
+          "dimensions": {
+            "width": 200,
+            "height": 175
+          },
+          "computedPosition": {
+            "x": -157.55522482195158,
+            "y": -7.171901477268161,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1755773020238",
+                "position": "right",
+                "x": 192.00009579950662,
+                "y": 81.50003452395687,
+                "width": 12,
+                "height": 12
+              }
+            ],
+            "target": null
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": -157.55522482195158,
+            "y": -7.171901477268161
+          },
+          "data": {
+            "_clickTimestamp": 1756192658063,
+            "_updateTimestamp": 1756192666578,
+            "color": "#67C23A",
+            "description": "流程的起始节点",
+            "icon": "CaretRight",
+            "label": "开始",
+            "skillInfo": {
+              "description": "流程的起始节点",
+              "equipment_name": "system",
+              "params": {
+                "param_1": {
+                  "description": "param_1",
+                  "required": true,
+                  "type": "int"
+                }
+              },
+              "result_return": {
+                "param_1": {
+                  "description": "param_1",
+                  "required": true,
+                  "type": "int"
+                }
+              },
+              "type": "start"
+            },
+            "type": "start"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "sourceX": 46.44487097755504,
+        "sourceY": 80.3281330466887,
+        "style": {
+          "stroke": "#909399",
+          "strokeDasharray": "none",
+          "strokeWidth": 2
+        },
+        "targetNode": {
+          "id": "node-1755795565754",
+          "type": "custom",
+          "dimensions": {
+            "width": 379,
+            "height": 164
+          },
+          "computedPosition": {
+            "x": 240.86944091247085,
+            "y": -1.163198859411409,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1755795565754",
+                "position": "right",
+                "x": 370.55472955053733,
+                "y": 75.75002805812619,
+                "width": 12,
+                "height": 12
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1755795565754",
+                "position": "left",
+                "x": -4.000045508754239,
+                "y": 75.75002805812619,
+                "width": 12,
+                "height": 12
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 240.86944091247085,
+            "y": -1.163198859411409
+          },
+          "data": {
+            "_clickTimestamp": 1756088418666,
+            "_updateTimestamp": 1756088418707,
+            "color": "#909399",
+            "description": "一个定时器延迟程序",
+            "equipment_name": "utils",
+            "icon": "Tools",
+            "label": "utils_time_sleep",
+            "params": {
+              "time": "{{$f:node-1755773020238:inputs:param_1}}"
+            },
+            "skillInfo": {
+              "category": "skill",
+              "color": "#909399",
+              "description": "一个定时器延迟程序",
+              "equipment_name": "utils",
+              "icon": "Tools",
+              "name": "utils_time_sleep",
+              "params": {
+                "time": {
+                  "description": "模拟技能执行的时间（秒）。必须是整数。",
+                  "max": 30,
+                  "min": 3,
+                  "mock": 5,
+                  "required": true,
+                  "type": "int"
+                }
+              },
+              "result_return": {
+                "time": {
+                  "description": "返回执行的时间",
+                  "type": "int"
+                }
+              },
+              "type": "utils_time_sleep"
+            },
+            "type": "utils_time_sleep"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "targetX": 236.86939540371662,
+        "targetY": 80.58682919871478
+      },
+      {
+        "id": "edge-1756180996347",
+        "type": "smoothstep",
+        "source": "node-1756180984395",
+        "target": "node-1755773032812",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "events": {},
+        "label": "",
+        "animated": false,
+        "labelBgStyle": {
+          "fill": "#ffffff",
+          "fillOpacity": 0.9
+        },
+        "labelStyle": {
+          "fill": "#2d3748",
+          "fontSize": 12,
+          "fontWeight": 600
+        },
+        "selected": false,
+        "sourceNode": {
+          "id": "node-1756180984395",
+          "type": "custom",
+          "dimensions": {
+            "width": 259,
+            "height": 184
+          },
+          "computedPosition": {
+            "x": 711.621706569793,
+            "y": 230.35421536159436,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1756180984395",
+                "position": "right",
+                "x": 250.5312653334404,
+                "y": 86.0000351901595,
+                "width": 12,
+                "height": 12
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1756180984395",
+                "position": "left",
+                "x": -4.000045508754239,
+                "y": 86.0000351901595,
+                "width": 12,
+                "height": 12
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 711.621706569793,
+            "y": 230.35421536159436
+          },
+          "data": {
+            "_clickTimestamp": 1756194958656,
+            "_updateTimestamp": 1756194958676,
+            "color": "#909399",
+            "description": "modbus步骤执行器",
+            "equipment_name": "modbus_step",
+            "icon": "Tools",
+            "label": "modbus_step",
+            "params": {
+              "config": "{{$p:/step/step5}}",
+              "params": {
+                "axis": "x"
+              }
+            },
+            "skillInfo": {
+              "category": "skill",
+              "color": "#909399",
+              "description": "modbus步骤执行器",
+              "equipment_name": "modbus_step",
+              "icon": "Tools",
+              "name": "modbus_step",
+              "params": {
+                "config": {
+                  "description": "modbus配置",
+                  "required": true,
+                  "type": "dict"
+                },
+                "params": {
+                  "description": "参数配置",
+                  "mock": "{}",
+                  "required": true,
+                  "type": "dict"
+                }
+              },
+              "result_return": {
+                "result": {
+                  "description": "步骤执行结果",
+                  "required": false,
+                  "type": "dict"
+                },
+                "status": {
+                  "description": "执行状态",
+                  "required": false,
+                  "type": "bool"
+                }
+              },
+              "type": "modbus_step"
+            },
+            "type": "modbus_step"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "sourceX": 974.1529719032334,
+        "sourceY": 322.35425055175386,
+        "style": {
+          "stroke": "#909399",
+          "strokeDasharray": "none",
+          "strokeWidth": 2
+        },
+        "targetNode": {
+          "id": "node-1755773032812",
+          "type": "end",
+          "dimensions": {
+            "width": 200,
+            "height": 75
+          },
+          "computedPosition": {
+            "x": 1047.3693456179517,
+            "y": 285.2106985999061,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": null,
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1755773032812",
+                "position": "left",
+                "x": -4.000045508754239,
+                "y": 31.593824157623214,
+                "width": 12,
+                "height": 12
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 1047.3693456179517,
+            "y": 285.2106985999061
+          },
+          "data": {
+            "color": "#F56C6C",
+            "description": "流程的结束节点",
+            "icon": "Close",
+            "label": "结束",
+            "type": "end"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "targetX": 1043.3693001091974,
+        "targetY": 322.8045227575293
+      },
+      {
+        "id": "edge-1756194892064",
+        "type": "smoothstep",
+        "source": "node-1755795565754",
+        "target": "node-1756194887365",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "events": {},
+        "label": "",
+        "animated": false,
+        "labelBgStyle": {
+          "fill": "#ffffff",
+          "fillOpacity": 0.9
+        },
+        "labelStyle": {
+          "fill": "#2d3748",
+          "fontSize": 12,
+          "fontWeight": 600
+        },
+        "selected": false,
+        "sourceNode": {
+          "id": "node-1755795565754",
+          "type": "custom",
+          "dimensions": {
+            "width": 379,
+            "height": 164
+          },
+          "computedPosition": {
+            "x": 240.86944091247085,
+            "y": -1.163198859411409,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1755795565754",
+                "position": "right",
+                "x": 370.55472955053733,
+                "y": 75.75002805812619,
+                "width": 12,
+                "height": 12
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1755795565754",
+                "position": "left",
+                "x": -4.000045508754239,
+                "y": 75.75002805812619,
+                "width": 12,
+                "height": 12
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 240.86944091247085,
+            "y": -1.163198859411409
+          },
+          "data": {
+            "_clickTimestamp": 1756088418666,
+            "_updateTimestamp": 1756088418707,
+            "color": "#909399",
+            "description": "一个定时器延迟程序",
+            "equipment_name": "utils",
+            "icon": "Tools",
+            "label": "utils_time_sleep",
+            "params": {
+              "time": "{{$f:node-1755773020238:inputs:param_1}}"
+            },
+            "skillInfo": {
+              "category": "skill",
+              "color": "#909399",
+              "description": "一个定时器延迟程序",
+              "equipment_name": "utils",
+              "icon": "Tools",
+              "name": "utils_time_sleep",
+              "params": {
+                "time": {
+                  "description": "模拟技能执行的时间（秒）。必须是整数。",
+                  "max": 30,
+                  "min": 3,
+                  "mock": 5,
+                  "required": true,
+                  "type": "int"
+                }
+              },
+              "result_return": {
+                "time": {
+                  "description": "返回执行的时间",
+                  "type": "int"
+                }
+              },
+              "type": "utils_time_sleep"
+            },
+            "type": "utils_time_sleep"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "sourceX": 623.4241704630082,
+        "sourceY": 80.58682919871478,
+        "style": {
+          "stroke": "#909399",
+          "strokeWidth": 2
+        },
+        "targetNode": {
+          "id": "node-1756194887365",
+          "type": "condition",
+          "dimensions": {
+            "width": 474,
+            "height": 180
+          },
+          "computedPosition": {
+            "x": 151.10476160787005,
+            "y": 231.5950448905811,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": "node-1756194887365-true",
+                "type": "source",
+                "nodeId": "node-1756194887365",
+                "position": "right",
+                "x": 465.5391351053064,
+                "y": 84.0937982425566,
+                "width": 12,
+                "height": 12
+              },
+              {
+                "id": "node-1756194887365-false",
+                "type": "source",
+                "nodeId": "node-1756194887365",
+                "position": "bottom",
+                "x": 230.76570443118834,
+                "y": 172.18757461900626,
+                "width": 12,
+                "height": 12
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1756194887365",
+                "position": "left",
+                "x": -4.000045508754239,
+                "y": 84.0937982425566,
+                "width": 12,
+                "height": 12
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 151.10476160787005,
+            "y": 231.5950448905811
+          },
+          "data": {
+            "_clickTimestamp": 1756194894429,
+            "_updateTimestamp": 1756194911951,
+            "color": "#9C27B0",
+            "description": "根据条件判断执行不同的分支",
+            "equipment_name": "system",
+            "icon": "Switch",
+            "label": "判断节点",
+            "operator": "gt",
+            "params": {
+              "operator": "gt",
+              "sourceValue": "{{$f:node-1755773020238:inputs:param_1}}",
+              "targetValue": "3"
+            },
+            "result": false,
+            "skillInfo": {
+              "description": "根据条件判断执行不同的分支",
+              "equipment_name": "system",
+              "name": "判断节点",
+              "params": {
+                "operator": {
+                  "allowDynamicParam": false,
+                  "control": "select",
+                  "default": "gt",
+                  "description": "比较操作符",
+                  "options": [
+                    {
+                      "label": "等于",
+                      "value": "eq"
+                    },
+                    {
+                      "label": "不等于",
+                      "value": "ne"
+                    },
+                    {
+                      "label": "大于",
+                      "value": "gt"
+                    },
+                    {
+                      "label": "大于等于",
+                      "value": "gte"
+                    },
+                    {
+                      "label": "小于",
+                      "value": "lt"
+                    },
+                    {
+                      "label": "小于等于",
+                      "value": "lte"
+                    },
+                    {
+                      "label": "包含",
+                      "value": "contains"
+                    },
+                    {
+                      "label": "不包含",
+                      "value": "not_contains"
+                    },
+                    {
+                      "label": "开头是",
+                      "value": "starts_with"
+                    },
+                    {
+                      "label": "结尾是",
+                      "value": "ends_with"
+                    },
+                    {
+                      "label": "在列表中",
+                      "value": "in"
+                    },
+                    {
+                      "label": "不在列表中",
+                      "value": "not_in"
+                    }
+                  ],
+                  "order": 2,
+                  "required": true,
+                  "type": "str"
+                },
+                "sourceValue": {
+                  "default": "1",
+                  "description": "原始值，可以是固定值或动态参数",
+                  "order": 1,
+                  "required": true,
+                  "type": "str"
+                },
+                "targetValue": {
+                  "default": "0",
+                  "description": "目标值，可以是固定值或动态参数",
+                  "order": 3,
+                  "required": true,
+                  "type": "str"
+                }
+              },
+              "result_return": {
+                "result": {
+                  "description": "判断结果，true或false",
+                  "required": false,
+                  "type": "bool"
+                }
+              },
+              "type": "condition"
+            },
+            "sourceValue": "1",
+            "targetValue": "0",
+            "type": "condition"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "targetX": 147.10471609911582,
+        "targetY": 321.6888431331377
+      },
+      {
+        "id": "edge-1756194927412",
+        "type": "smoothstep",
+        "source": "node-1756194887365",
+        "target": "node-1756180984395",
+        "sourceHandle": "node-1756194887365-true",
+        "targetHandle": null,
+        "data": {},
+        "events": {},
+        "label": "True",
+        "animated": false,
+        "labelBgStyle": {
+          "fill": "#ffffff",
+          "fillOpacity": 0.9
+        },
+        "labelStyle": {
+          "fill": "#67c23a",
+          "fontSize": 12,
+          "fontWeight": 600
+        },
+        "selected": false,
+        "sourceNode": {
+          "id": "node-1756194887365",
+          "type": "condition",
+          "dimensions": {
+            "width": 474,
+            "height": 180
+          },
+          "computedPosition": {
+            "x": 151.10476160787005,
+            "y": 231.5950448905811,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": "node-1756194887365-true",
+                "type": "source",
+                "nodeId": "node-1756194887365",
+                "position": "right",
+                "x": 465.5391351053064,
+                "y": 84.0937982425566,
+                "width": 12,
+                "height": 12
+              },
+              {
+                "id": "node-1756194887365-false",
+                "type": "source",
+                "nodeId": "node-1756194887365",
+                "position": "bottom",
+                "x": 230.76570443118834,
+                "y": 172.18757461900626,
+                "width": 12,
+                "height": 12
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1756194887365",
+                "position": "left",
+                "x": -4.000045508754239,
+                "y": 84.0937982425566,
+                "width": 12,
+                "height": 12
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 151.10476160787005,
+            "y": 231.5950448905811
+          },
+          "data": {
+            "_clickTimestamp": 1756194894429,
+            "_updateTimestamp": 1756194911951,
+            "color": "#9C27B0",
+            "description": "根据条件判断执行不同的分支",
+            "equipment_name": "system",
+            "icon": "Switch",
+            "label": "判断节点",
+            "operator": "gt",
+            "params": {
+              "operator": "gt",
+              "sourceValue": "{{$f:node-1755773020238:inputs:param_1}}",
+              "targetValue": "3"
+            },
+            "result": false,
+            "skillInfo": {
+              "description": "根据条件判断执行不同的分支",
+              "equipment_name": "system",
+              "name": "判断节点",
+              "params": {
+                "operator": {
+                  "allowDynamicParam": false,
+                  "control": "select",
+                  "default": "gt",
+                  "description": "比较操作符",
+                  "options": [
+                    {
+                      "label": "等于",
+                      "value": "eq"
+                    },
+                    {
+                      "label": "不等于",
+                      "value": "ne"
+                    },
+                    {
+                      "label": "大于",
+                      "value": "gt"
+                    },
+                    {
+                      "label": "大于等于",
+                      "value": "gte"
+                    },
+                    {
+                      "label": "小于",
+                      "value": "lt"
+                    },
+                    {
+                      "label": "小于等于",
+                      "value": "lte"
+                    },
+                    {
+                      "label": "包含",
+                      "value": "contains"
+                    },
+                    {
+                      "label": "不包含",
+                      "value": "not_contains"
+                    },
+                    {
+                      "label": "开头是",
+                      "value": "starts_with"
+                    },
+                    {
+                      "label": "结尾是",
+                      "value": "ends_with"
+                    },
+                    {
+                      "label": "在列表中",
+                      "value": "in"
+                    },
+                    {
+                      "label": "不在列表中",
+                      "value": "not_in"
+                    }
+                  ],
+                  "order": 2,
+                  "required": true,
+                  "type": "str"
+                },
+                "sourceValue": {
+                  "default": "1",
+                  "description": "原始值，可以是固定值或动态参数",
+                  "order": 1,
+                  "required": true,
+                  "type": "str"
+                },
+                "targetValue": {
+                  "default": "0",
+                  "description": "目标值，可以是固定值或动态参数",
+                  "order": 3,
+                  "required": true,
+                  "type": "str"
+                }
+              },
+              "result_return": {
+                "result": {
+                  "description": "判断结果，true或false",
+                  "required": false,
+                  "type": "bool"
+                }
+              },
+              "type": "condition"
+            },
+            "sourceValue": "1",
+            "targetValue": "0",
+            "type": "condition"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "sourceX": 628.6438967131764,
+        "sourceY": 321.6888431331377,
+        "style": {
+          "stroke": "#909399",
+          "strokeWidth": 2
+        },
+        "targetNode": {
+          "id": "node-1756180984395",
+          "type": "custom",
+          "dimensions": {
+            "width": 259,
+            "height": 184
+          },
+          "computedPosition": {
+            "x": 711.621706569793,
+            "y": 230.35421536159436,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1756180984395",
+                "position": "right",
+                "x": 250.5312653334404,
+                "y": 86.0000351901595,
+                "width": 12,
+                "height": 12
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1756180984395",
+                "position": "left",
+                "x": -4.000045508754239,
+                "y": 86.0000351901595,
+                "width": 12,
+                "height": 12
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 711.621706569793,
+            "y": 230.35421536159436
+          },
+          "data": {
+            "_clickTimestamp": 1756194958656,
+            "_updateTimestamp": 1756194958676,
+            "color": "#909399",
+            "description": "modbus步骤执行器",
+            "equipment_name": "modbus_step",
+            "icon": "Tools",
+            "label": "modbus_step",
+            "params": {
+              "config": "{{$p:/step/step5}}",
+              "params": {
+                "axis": "x"
+              }
+            },
+            "skillInfo": {
+              "category": "skill",
+              "color": "#909399",
+              "description": "modbus步骤执行器",
+              "equipment_name": "modbus_step",
+              "icon": "Tools",
+              "name": "modbus_step",
+              "params": {
+                "config": {
+                  "description": "modbus配置",
+                  "required": true,
+                  "type": "dict"
+                },
+                "params": {
+                  "description": "参数配置",
+                  "mock": "{}",
+                  "required": true,
+                  "type": "dict"
+                }
+              },
+              "result_return": {
+                "result": {
+                  "description": "步骤执行结果",
+                  "required": false,
+                  "type": "dict"
+                },
+                "status": {
+                  "description": "执行状态",
+                  "required": false,
+                  "type": "bool"
+                }
+              },
+              "type": "modbus_step"
+            },
+            "type": "modbus_step"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "targetX": 707.6216610610387,
+        "targetY": 322.35425055175386
+      },
+      {
+        "id": "edge-1756203688317",
+        "type": "smoothstep",
+        "source": "node-1756194887365",
+        "target": "node-1756203680647",
+        "sourceHandle": "node-1756194887365-false",
+        "targetHandle": null,
+        "data": {},
+        "events": {},
+        "label": "False",
+        "animated": false,
+        "labelBgStyle": {
+          "fill": "#ffffff",
+          "fillOpacity": 0.9
+        },
+        "labelStyle": {
+          "fill": "#f56c6c",
+          "fontSize": 12,
+          "fontWeight": 600
+        },
+        "selected": false,
+        "sourceNode": {
+          "id": "node-1756194887365",
+          "type": "condition",
+          "dimensions": {
+            "width": 474,
+            "height": 180
+          },
+          "computedPosition": {
+            "x": 151.10476160787005,
+            "y": 231.5950448905811,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": "node-1756194887365-true",
+                "type": "source",
+                "nodeId": "node-1756194887365",
+                "position": "right",
+                "x": 465.5391351053064,
+                "y": 84.0937982425566,
+                "width": 12,
+                "height": 12
+              },
+              {
+                "id": "node-1756194887365-false",
+                "type": "source",
+                "nodeId": "node-1756194887365",
+                "position": "bottom",
+                "x": 230.76570443118834,
+                "y": 172.18757461900626,
+                "width": 12,
+                "height": 12
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1756194887365",
+                "position": "left",
+                "x": -4.000045508754239,
+                "y": 84.0937982425566,
+                "width": 12,
+                "height": 12
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 151.10476160787005,
+            "y": 231.5950448905811
+          },
+          "data": {
+            "_clickTimestamp": 1756194894429,
+            "_updateTimestamp": 1756194911951,
+            "color": "#9C27B0",
+            "description": "根据条件判断执行不同的分支",
+            "equipment_name": "system",
+            "icon": "Switch",
+            "label": "判断节点",
+            "operator": "gt",
+            "params": {
+              "operator": "gt",
+              "sourceValue": "{{$f:node-1755773020238:inputs:param_1}}",
+              "targetValue": "3"
+            },
+            "result": false,
+            "skillInfo": {
+              "description": "根据条件判断执行不同的分支",
+              "equipment_name": "system",
+              "name": "判断节点",
+              "params": {
+                "operator": {
+                  "allowDynamicParam": false,
+                  "control": "select",
+                  "default": "gt",
+                  "description": "比较操作符",
+                  "options": [
+                    {
+                      "label": "等于",
+                      "value": "eq"
+                    },
+                    {
+                      "label": "不等于",
+                      "value": "ne"
+                    },
+                    {
+                      "label": "大于",
+                      "value": "gt"
+                    },
+                    {
+                      "label": "大于等于",
+                      "value": "gte"
+                    },
+                    {
+                      "label": "小于",
+                      "value": "lt"
+                    },
+                    {
+                      "label": "小于等于",
+                      "value": "lte"
+                    },
+                    {
+                      "label": "包含",
+                      "value": "contains"
+                    },
+                    {
+                      "label": "不包含",
+                      "value": "not_contains"
+                    },
+                    {
+                      "label": "开头是",
+                      "value": "starts_with"
+                    },
+                    {
+                      "label": "结尾是",
+                      "value": "ends_with"
+                    },
+                    {
+                      "label": "在列表中",
+                      "value": "in"
+                    },
+                    {
+                      "label": "不在列表中",
+                      "value": "not_in"
+                    }
+                  ],
+                  "order": 2,
+                  "required": true,
+                  "type": "str"
+                },
+                "sourceValue": {
+                  "default": "1",
+                  "description": "原始值，可以是固定值或动态参数",
+                  "order": 1,
+                  "required": true,
+                  "type": "str"
+                },
+                "targetValue": {
+                  "default": "0",
+                  "description": "目标值，可以是固定值或动态参数",
+                  "order": 3,
+                  "required": true,
+                  "type": "str"
+                }
+              },
+              "result_return": {
+                "result": {
+                  "description": "判断结果，true或false",
+                  "required": false,
+                  "type": "bool"
+                }
+              },
+              "type": "condition"
+            },
+            "sourceValue": "1",
+            "targetValue": "0",
+            "type": "condition"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "sourceX": 387.8704660390584,
+        "sourceY": 415.78261950958733,
+        "style": {
+          "stroke": "#909399",
+          "strokeWidth": 2
+        },
+        "targetNode": {
+          "id": "node-1756203680647",
+          "type": "custom",
+          "dimensions": {
+            "width": 200,
+            "height": 180
+          },
+          "computedPosition": {
+            "x": 78.12078940876114,
+            "y": 485.0426008655676,
+            "z": 1000
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1756203680647",
+                "position": "right",
+                "x": 192.00009579950662,
+                "y": 83.7499843259123,
+                "width": 12,
+                "height": 12
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1756203680647",
+                "position": "left",
+                "x": -3.9999781338930505,
+                "y": 83.7499843259123,
+                "width": 12,
+                "height": 12
+              }
+            ]
+          },
+          "selected": true,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 78.12078940876114,
+            "y": 485.0426008655676
+          },
+          "data": {
+            "color": "#909399",
+            "description": "启动流程",
+            "equipment_name": "flow",
+            "icon": "Tools",
+            "label": "flow_start",
+            "params": {
+              "flow_name": "a1",
+              "flow_params": {}
+            },
+            "skillInfo": {
+              "category": "skill",
+              "color": "#909399",
+              "description": "启动流程",
+              "equipment_name": "flow",
+              "icon": "Tools",
+              "name": "flow_start",
+              "params": {
+                "flow_name": {
+                  "description": "流程名称",
+                  "type": "str"
+                },
+                "flow_params": {
+                  "default": "{}",
+                  "description": "流程参数",
+                  "type": "dict"
+                }
+              },
+              "result_return": {
+                "flow_name": {
+                  "description": "流程名称",
+                  "type": "str"
+                },
+                "flow_params": {
+                  "description": "流程参数",
+                  "type": "dict"
+                }
+              },
+              "type": "flow_start"
+            },
+            "type": "flow_start",
+            "_clickTimestamp": 1756205051878,
+            "_updateTimestamp": 1756205058007
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "targetX": 74.12081127486809,
+        "targetY": 574.7925851914799
+      },
+      {
+        "id": "edge-1756203691987",
+        "type": "smoothstep",
+        "source": "node-1756203680647",
+        "target": "node-1756194942345",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "events": {},
+        "label": "",
+        "animated": false,
+        "labelBgStyle": {
+          "fill": "#ffffff",
+          "fillOpacity": 0.9
+        },
+        "labelStyle": {
+          "fill": "#2d3748",
+          "fontSize": 12,
+          "fontWeight": 600
+        },
+        "selected": false,
+        "sourceNode": {
+          "id": "node-1756203680647",
+          "type": "custom",
+          "dimensions": {
+            "width": 200,
+            "height": 180
+          },
+          "computedPosition": {
+            "x": 78.12078940876114,
+            "y": 485.0426008655676,
+            "z": 1000
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1756203680647",
+                "position": "right",
+                "x": 192.00009579950662,
+                "y": 83.7499843259123,
+                "width": 12,
+                "height": 12
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1756203680647",
+                "position": "left",
+                "x": -3.9999781338930505,
+                "y": 83.7499843259123,
+                "width": 12,
+                "height": 12
+              }
+            ]
+          },
+          "selected": true,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 78.12078940876114,
+            "y": 485.0426008655676
+          },
+          "data": {
+            "color": "#909399",
+            "description": "启动流程",
+            "equipment_name": "flow",
+            "icon": "Tools",
+            "label": "flow_start",
+            "params": {
+              "flow_name": "a1",
+              "flow_params": {}
+            },
+            "skillInfo": {
+              "category": "skill",
+              "color": "#909399",
+              "description": "启动流程",
+              "equipment_name": "flow",
+              "icon": "Tools",
+              "name": "flow_start",
+              "params": {
+                "flow_name": {
+                  "description": "流程名称",
+                  "type": "str"
+                },
+                "flow_params": {
+                  "default": "{}",
+                  "description": "流程参数",
+                  "type": "dict"
+                }
+              },
+              "result_return": {
+                "flow_name": {
+                  "description": "流程名称",
+                  "type": "str"
+                },
+                "flow_params": {
+                  "description": "流程参数",
+                  "type": "dict"
+                }
+              },
+              "type": "flow_start"
+            },
+            "type": "flow_start",
+            "_clickTimestamp": 1756205051878,
+            "_updateTimestamp": 1756205058007
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "sourceX": 282.12088520826774,
+        "sourceY": 574.7925851914799,
+        "style": {
+          "stroke": "#909399",
+          "strokeWidth": 2
+        },
+        "targetNode": {
+          "id": "node-1756194942345",
+          "type": "end",
+          "dimensions": {
+            "width": 200,
+            "height": 75
+          },
+          "computedPosition": {
+            "x": 375.00385756859623,
+            "y": 526.3458170846419,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": null,
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1756194942345",
+                "position": "left",
+                "x": -4.000045508754239,
+                "y": 31.593756782762025,
+                "width": 12,
+                "height": 12
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 375.00385756859623,
+            "y": 526.3458170846419
+          },
+          "data": {
+            "color": "#F56C6C",
+            "description": "流程的结束节点",
+            "icon": "Close",
+            "label": "结束",
+            "type": "end"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "targetX": 371.003812059842,
+        "targetY": 563.939573867404
+      }
+    ],
+    "timestamp": 1756205062790
+  },
+  "remark": "",
+  "pid": "c4"
+}

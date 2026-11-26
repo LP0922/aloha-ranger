@@ -1,0 +1,591 @@
+========================================================
+ 一键启动说明（Python 侧 / ROS 侧彻底分开）
+ 2026-11-23
+========================================================
+
+【为什么拆成两半】
+  roslaunch 有个坏毛病：里面任何一个节点起不来（rviz 没 DISPLAY、底盘没
+  CAN、地图路径写错），整个 launch 会退出，把它带起来的节点一起干掉。
+  以前"导航莫名全挂"基本都是这个。
+  现在分成两半，各跑各的：
+    · ROS 侧   ros_1_core_lidar.sh / ros_2_nav.sh   —— 只有 ros* 命令
+    · Python 侧 start_all.sh（调 start_all.py）      —— 只有 python3
+  谁崩崩谁，互不牵连。ROS 侧崩了，Python 四个节点照常活着，重跑那一份就行。
+
+--------------------------------------------------------
+ 一、开机三步（就这三条，按顺序）
+--------------------------------------------------------
+ 第 1 步（ROS 上半场：roscore + 雷达组，约 20s）
+     bash ~/iqr/ros_1_core_lidar.sh
+
+ 第 2 步（Python 侧全部，约 5s）—— 就是那个"一键"
+     bash ~/iqr/start_all.sh
+
+ 第 3 步（ROS 下半场，三选一，约 12~18s）
+     bash ~/iqr/ros_2_nav.sh       # move_base 导航 + rviz（当前默认用这套）
+     bash ~/iqr/ros_2_static.sh    # 静态导航：地图 + 底盘（不用 move_base）
+     bash ~/iqr/ros_3_map.sh       # 建图：gmapping + 底盘 + rviz（要换图时才用）
+
+ ⚠ 选哪套，只影响 ① A->B 那一段的走法 —— ② 倒车、③ 横移 永远是自研控制器：
+
+     ros_2_nav.sh     ① A->B 交给 move_base（能绕障）。
+                      网页右上角显示 "① move_base · ②③ 自研"。
+
+     ros_2_static.sh  ①②③ 全自研，右上角显示 "①②③ 全自研"。
+                      ① 被挡会用地形让障（L1），绕不过就停。
+
+     为什么必须混着来：move_base 的 costmap/DWA 参数里 max_vel_y=0
+     （横移自由度关死）、min_vel_x=-0.025（几乎不能倒车），所以 ② 倒车和
+     ③ 横移它做不了，只能自己发 /cmd_vel。① 是纯前进，交给它正好。
+
+     网页自动识别（每 2 秒探一次 /move_base 的 action server，光有节点名
+     不算 —— 那种情况会 wait_for_server 卡 20 秒），不用手切开关。
+
+     防抢控：任何一段开始前，网页都会先 cancel 掉 move_base 的旧目标 ——
+     否则 rviz 里手点的目标会和网页同时写 /cmd_vel，车一顿一顿地抖。
+     急停也是先 cancel 再发零速（只发零速没用，move_base 10Hz 下一帧盖回来）。
+
+ 完成后：浏览器打开  http://192.168.32.218:8080
+
+ 顺序不能换。第 2 步的 scan_loc 要最后才有 /map（第 3 步的 map_server 提供），
+ 所以它在第 2 步里只是待命；等第 3 步地图一上来，它会自动全局定位（约 3s）。
+ 反过来先起导航，move_base 会刷 "target_frame map does not exist"。
+
+ 建图那一路的第 2 步不一样：bash ~/iqr/start_all.sh --map
+ （只起滤波 + odom 融合，不起 scan_loc —— 它和 gmapping 抢 map->odom）。
+ 详见第七节。
+
+--------------------------------------------------------
+ 二、ROS 侧到底跑了什么（命令就在这两个文件里）
+--------------------------------------------------------
+ ros_1_core_lidar.sh
+   1) roscore
+   2) roslaunch ranger_bringup open_lidar.launch \
+        scan_topic:=/scan_filtered \
+        rf2o_odom_topic:=/odom_rf2o \
+        rf2o_publish_tf:=false
+      （Livox 驱动 + 点云转 2D + rf2o。rf2o 不发 TF，odom->base_link
+        交给 Python 侧的 odom_fusion.py，避免两个发布者抢同一个 TF）
+
+ ros_2_nav.sh
+   roslaunch ranger_bringup navigation_4wd.launch \
+       scan_topic:=/scan_filtered use_amcl:=false
+      （map_server 发 /map、move_base、ranger_base_node 底盘、rviz。
+        use_amcl:=false 是因为定位改用 scan_loc.py，amcl 一起跑会抢
+        map->odom）
+
+ 想手动敲也行，等价命令（每个开一个终端）：
+   终端1:  source /opt/ros/noetic/setup.bash && source ~/agilex_ws/devel/setup.bash && roscore
+   终端2:  source /opt/ros/noetic/setup.bash && source ~/agilex_ws/devel/setup.bash && roslaunch ranger_bringup open_lidar.launch scan_topic:=/scan_filtered rf2o_odom_topic:=/odom_rf2o rf2o_publish_tf:=false
+   终端3:  export DISPLAY=:0 && source /opt/ros/noetic/setup.bash && source ~/agilex_ws/devel/setup.bash && roslaunch ranger_bringup navigation_4wd.launch scan_topic:=/scan_filtered use_amcl:=false
+
+--------------------------------------------------------
+ 三、Python 侧跑了什么（start_all.sh / start_all.py）
+--------------------------------------------------------
+ start_all.py 里没有一行 roscore / roslaunch / rosrun / rosnode / rostopic，
+ 只有 python3 进程 + tmux + ip + 套接字探测。它按顺序起 4 个：
+   filt   scan_median_filter.py _window:=3   -> /scan_filtered
+   fuse   odom_fusion.py                     -> /odom, odom->base_link
+   loc    scan_loc.py                        -> map->odom（替代 amcl）
+   ui     webui.py --port 8080 --name loop1  -> 网页标点/单步执行/急停
+ 每个节点一个 tmux 会话（filt / fuse / loc / ui），起来后可以随时看日志：
+   tmux attach -t loc      （Ctrl+B 再按 D 退出来，不会杀进程）
+
+ start_all.sh 里有几行 source setup.bash —— 那不是"启动 ROS"，只是把 ROS 的
+ Python 包路径塞进环境变量，让 python3 能 import rospy；它不拉起任何节点。
+
+ 常用：
+   bash ~/iqr/start_all.sh              # 启动（已在跑的自动跳过）
+   bash ~/iqr/start_all.sh status       # 只看状态，不动进程
+   bash ~/iqr/start_all.sh stop         # 停这 4 个（ROS 侧不动）
+   bash ~/iqr/start_all.sh restart      # 4 个全重启
+   bash ~/iqr/start_all.sh --port 8088 --name loop2
+   bash ~/iqr/start_all.sh --no-fuse    # 不用融合（rf2o 自己发 TF 时）
+
+ 单独重启一个（比如改了 scan_loc 参数）：
+   tmux kill-session -t loc && bash ~/iqr/start_all.sh
+   （start_all 会补上缺的那个，已在跑的不动）
+
+--------------------------------------------------------
+ 四、status 怎么读
+--------------------------------------------------------
+ 四段：
+   tmux 会话          —— 看进程还活着没
+   CAN 总线           —— can0 必须 UP，否则底盘没轮速、车不动
+   "本脚本管的 4 个节点" —— 节点是否已在 master 注册 + 进程在 + tmux 在
+   ROS 那一半          —— 雷达/投影/rf2o/map_server/move_base/底盘/rviz，
+                         以及 /scan_filtered、/map 的发布者
+ 最后一行结论：
+   "链路完整"                       → 可以开网页标点跑
+   "地图还没上，跑 ros_2_nav.sh"    → 缺第 3 步
+   "scan_loc 还没发 map->odom"      → 看 tmux attach -t loc，多半是地图不对
+   "master 不在"                    → 缺第 1 步
+
+--------------------------------------------------------
+ 五、出问题看哪里
+--------------------------------------------------------
+ 某个 Python 节点没起来：
+   start_all.py 会直接把 tmux 里最后的报错打出来（8 行），照着改就行；
+   也可以 tmux attach -t filt / fuse / loc / ui 自己翻。
+
+ ROS 侧没起来：
+   tmux attach -t core / lidar / nav
+   最常见三个原因：
+     · rviz：DISPLAY 打不开，ros_2_nav.sh 会先检测再起，报错就别硬起
+     · 底盘：can0 没 UP，先 sudo bash ~/iqr/can_setup_once.sh（只需一次）
+     · 地图：ros_2_nav.sh 里 map 路径不对，map_server 起不来 → /map 没有
+
+ 网页打不开：
+   curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:8080   # 要 200
+   200 但浏览器打不开 → 防火墙或不在同一网段
+   非 200            → tmux attach -t ui 看报错，多半是端口被占
+
+ 急停：
+   网页上那个红色 STOP（置位 mission.STOP，一个控制周期内停）
+   或者 bash ~/iqr/start_all.sh stop —— 注意它只停 python 侧，
+   move_base 还在跑（如果你在用导航的话）
+
+--------------------------------------------------------
+ 六、关机 / 全部停
+--------------------------------------------------------
+ 全停： bash ~/iqr/robot_down.sh
+ 只停 ROS 侧（保留网页和定位）： tmux kill-session -t nav lidar core
+ 只停 Python 侧：              bash ~/iqr/start_all.sh stop
+
+--------------------------------------------------------
+ 七、重新建图（要换地图时看这一节）
+--------------------------------------------------------
+ 先回答一句：**不是原来的命令了**。
+ 原厂 gmapping.launch 里没有底盘节点，而且它假设 odom->base_link 由底盘
+ 自己发（ranger_mini_v2.launch 里 publish_odom_tf 默认 false）。现在这条
+ TF 由 odom_fusion.py 发，所以直接跑原厂 launch 会一直停在
+ "Timed out waiting for transform from base_link to odom"。
+
+ 现在分三步，和第 1~3 节的开机三步一一对应：
+
+   [1] bash ~/iqr/ros_1_core_lidar.sh    # roscore + 雷达 + rf2o
+   [2] bash ~/iqr/start_all.sh --map     # 只起 滤波 + odom 融合
+   [3] bash ~/iqr/ros_3_map.sh           # gmapping + 底盘 + rviz
+
+ --map 就是"建图模式"：只起滤波和 odom 融合，**不起 scan_loc、不起网页**。
+ 这一条最关键 —— scan_loc 和 gmapping 都发 map->odom，两个发布者会让地图
+ 坐标系每帧跳一次，建出来的图是歪的、还会错层。ros_3_map.sh 开跑前会先查
+ scan_loc 在不在，在就直接拒绝并告诉你怎么停。
+
+ 第 3 步还会拒绝 move_base / map_server（导航那一套）：两个 map_server
+ 抢同一个 /map，后来者把前一个顶掉，状态就乱了。
+
+ !! 一个最容易误会的点：ros_3_map.sh 跑完就**返回 shell 了**，
+    这时候按 Ctrl+C 什么都不会发生（脚本早就退出了）。
+    gmapping / 底盘 / rviz 都在 tmux 会话 nav 里后台跑着：
+      看它们的输出   tmux attach -t nav     （Ctrl+B 然后 D 退出查看，不杀进程）
+      停掉建图       tmux kill-session -t nav
+    Ctrl+C 只能杀"跑在你当前终端里的那个脚本"，杀不掉 tmux 里的后台节点。
+    同理 start_all.sh 起的 4 个 python 节点也是 tmux 会话，要停用
+      bash ~/iqr/start_all.sh stop
+
+ 让车走起来（车上没装 teleop_twist_keyboard，用我写的这个）：
+   source /opt/ros/noetic/setup.bash && source ~/agilex_ws/devel/setup.bash
+   python3 ~/iqr/map_teleop.py
+
+     w / s     前进 / 后退（0.15 m/s）
+     a / d     左转 / 右转（0.25 rad/s）
+     q / e     左横移 / 右横移（四轮四转 PARALLEL）
+     空格      立刻停
+     + / -     前进速度 0.05 ~ 0.40 之间调
+     x         退出
+   每按一次走 0.5 秒就自动停（约 7cm），松手不会一直冲；
+   0.6 秒没按键也会自动归零，ssh 断了车不会一直跑。
+
+   注意这个脚本必须在**能读键盘的终端**里跑（ssh 上去可以，
+   别丢进 tmux 后台，后台读不到键盘）。
+   有原厂遥控器的话更省事 —— 遥控接管时 /cmd_vel 被忽略，但
+   轮速 + rf2o 的 odom 照常更新，gmapping 一样能建图。
+
+ 走完一圈存图：
+   bash ~/iqr/save_map.sh            # 覆盖 test（导航读的就是 test.yaml）
+   bash ~/iqr/save_map.sh mymap      # 另存一份，不动 test
+
+ save_map.sh 会做四件事：
+   · 先确认 /map 真有数据（空图直接拒绝，免得把好图覆盖成空白）
+   · 同名旧图先备份成 test.pgm.bak.<月日-时分秒>
+   · 调 map_saver 写 pgm + yaml
+   · 存完提醒你重启定位（scan_loc 只在启动时读一次地图）
+
+ 建完切回导航：
+   tmux kill-session -t nav          # 停掉 gmapping
+   bash ~/iqr/start_all.sh restart   # 重建 滤波/融合/定位/网页
+   bash ~/iqr/ros_2_static.sh        # 静态导航；或 ros_2_nav.sh 用 move_base
+
+ 建图的几条实测经验：
+   · 慢走，0.15m/s 上下。gmapping 的 linearUpdate 是 0.3m，走快了相邻两帧
+     位移过大、匹配不上，墙会错层（表现为"两道墙"或者地图整体旋转）。
+   · 转弯也慢，angularUpdate 0.5rad ≈ 28° 才更新一次。
+   · 四轮四转可以横移建图：轮速 odom 测不到横移，但 rf2o 是激光里程计，
+     融合之后 odom 里就有横移分量了，gmapping 能跟上。
+   · 玻璃、镜面、楼梯口那类表面 MID360 回波很差，地图上会留空或糊成一团，
+     不用纠结，走完手工补或者绕开。
+   · rviz 里盯着 /map：如果地图突然整体挪位/旋转，是匹配失败，
+     退回去重走那一段，别硬往前开。
+
+ 想改参数：编辑 ~/iqr/mapping_4wd.launch 里的 <rosparam>。
+ particles 100（再多很吃 CPU）、linearUpdate 0.3、map_update_interval 0.5
+ 都是原厂值，能用就别动。**delta 必须保持 0.05** —— 你的 scan_loc、
+ static_nav、网页画图全都按 5cm/格 算的。
+
+--------------------------------------------------------
+ 八、静态导航（不用 move_base / rviz 的那套）
+--------------------------------------------------------
+ ※ 2026-11-23 起默认先跑 move_base（ros_2_nav.sh）。这套留作备用：
+   要"厘米级的直行 + 横移"、或者 move_base 在窄通道里绕不出来时切回来。
+
+ ※ 切换（两套不能同时开）：
+     tmux kill-session -t nav        # 先停当前那套
+     bash ~/iqr/ros_2_static.sh      # 再起另一套
+     # 或者反过来 bash ~/iqr/ros_2_nav.sh
+   网页不需要重启，2 秒内会自己识别并按新模式放开 / 锁定执行按钮。
+
+ move_base + costmap + rviz 是为"未知环境、要绕障"准备的。我们的活是在已知道
+ 通道里"直线前进 + 换车道横移"，用不上规划器，还多三样麻烦：代价地图 tf
+ 超时、膨胀层把窄通道堵死、重规划导致车一顿一顿。
+ 静态导航把目标点直接拆成两个基本动作，用已验证过的控制律：
+
+     目标点 = 沿车头走 u（mission.Straight，map 反馈双闭环）
+            + 侧向平移 v（mission.Shifter，四轮四转 PARALLEL 舵角 89°）
+
+ 三步里把第 3 步换成：
+     bash ~/iqr/ros_2_static.sh
+
+ 它只起 map_server + 底盘（ranger_base_node），没有 move_base / amcl / rviz。
+ ⚠ 千万别和 ros_2_nav.sh 同时跑：两个 map_server 同名会互相顶掉，move_base
+    还会和静态导航抢 /cmd_vel。脚本里已经做了拦截。
+
+ 两种用法：
+
+ (1) 网页「直达模式」
+     点右上角 [直达模式] → 在地图上点一下目标 → 确认 → 车沿"直行 + 横移"过去。
+     不经过 A/B/C 三段式，也不绕障。
+
+ (2) 命令行
+     python3 ~/iqr/static_nav.py --dry -p 1.20,0.40      # 只算计划，不动车
+     python3 ~/iqr/static_nav.py -p 1.20,0.40           # 真走
+     python3 ~/iqr/static_nav.py -p 1.2,0.4 -p 1.2,1.0  # 依次到点
+     python3 ~/iqr/static_nav.py -m loop1 --dry         # 按任务文件落点走
+     python3 ~/iqr/static_nav.py -p 1.2,0.4 --shift-first   # 先横移再直行
+     python3 ~/iqr/static_nav.py -p 1.2,0.4 --max 3     # 改单次距离上限
+
+     坐标是负的照写：-p -1.2,0.4 或 --pts=-1.2,0.4 都行。
+     （argparse 会把 "-1.2,0.4" 当成选项名，脚本里已经把这种写法救回来了）
+
+ 不动车之前会做这些检查（任何一条不过就拒绝）：
+   · 单次距离 > --max（默认 6m）        → 拒绝，防止手滑点太远
+   · 目标格是障碍（地图值 >50）          → 拒绝
+   · 折线（先直行后横移）穿过障碍        → 拒绝
+   · 折线出地图 / 过未知区              → 拒绝 / 警告
+   · 车头与轴向差 >10°                  → Straight 拒绝起步，先摆正车
+ 行进中还叠了激光保险：运动方向净距 < 0.75m 就停车。
+
+--------------------------------------------------------
+ 九、让障（L1，已实现，默认开）
+--------------------------------------------------------
+ 直行段被挡时不再只是停下，而是"挑空的一侧让开一点，接着走"：
+
+   直行 → 被挡（前方净距 < 0.75m）
+        → 量左右两侧 55°/75°/95°/115° 的净距，取每侧最大值
+        → 哪边空往哪边横移 0.35m（最多两次，累计不超过 1.0m）
+        → 回到沿轴方向继续走，剩余距离按 map 位姿重新算
+
+ 参数（命令行可调，网页「直达」用默认值）：
+   --side-step 0.35   单次让开多少 m
+   --side-need 0.90   该侧至少多空才敢让（比这窄就宁可停）
+   --tries 2          一段内最多让几次
+   --no-avoid         关掉，回到"被挡就停"
+
+ 几条边界，都是故意这么设计的：
+   · 只在"确实被挡"时让。超时、tf 断、冲过头这类失败不让 —— 让了也没用。
+   · 横移本身还有一道保险（Shifter 内部：运动方向净距 < 0.75m 就中止），
+     所以不会横着撞上去。
+   · 两侧都没回波时不动。可能是真空旷，也可能是贴到 0.6m 盲区里了，
+     这两种在数据上分不出来，宁可等人来看。
+   · 倒车（沿轴负方向）也能让，但**正后方 180° 被车体挡死**，激光量不到，
+     实际上等于没有保险。别指望倒车避障。
+   · 让完之后会有横向偏移，收尾的补位会试着拉回目标点（如果 ≤0.5m）。
+
+ 逻辑验证：`python3 ~/iqr/t_avoid.py`（假激光 + 假横移，车不动），
+ 覆盖 7 个场景：往空的一侧让 / 两侧太窄拒绝 / 让步受净距限制 /
+ 非阻挡失败不乱让 / 让一次就够 / 累计上限 / 横移失败不记入。
+
+ 要更强的绕障（不规则障碍、需要"从哪边绕更短"）就得 L2：
+ 车体系 ±3m / 5cm 局部栅格 + 车宽膨胀 + A*，再把折线拆成
+直行/横移/小角度转。那才叫"动态地图"，但可以自己在内存里维护，
+不需要 costmap_2d 和 move_base。
+
+--------------------------------------------------------
+ 十、走不直 / 到点不准 / 横移歪 怎么调
+--------------------------------------------------------
+ ※ 这一节讲的是**静态导航**（ros_2_static.sh）那套的控制器参数。
+
+ ※ 跑 move_base（ros_2_nav.sh）时下面全不生效，得从 move_base 的参数看。
+   四条硬限制在 ranger_bringup/param/4wd/base_local_planner_params.yaml：
+
+      max_vel_y: 0.0             DWA 的横移自由度是关死的 —— 四轮四转的
+      vy_samples: 0              横移能力完全用不上，只能前进 + 原地转
+      min_vel_x: -0.025          几乎不能倒车（2.5cm/s），遇障只能转
+      xy_goal_tolerance: 0.25    允许差 25cm 就报"到了"
+      yaw_goal_tolerance: 0.1    朝向差 5.7° 就报"到了"
+
+   后两条就是"没完全抵达"的直接原因。想更准就调小：
+      xy_goal_tolerance: 0.10    # 代价：末端会多扭几下，窄处可能反复
+      yaw_goal_tolerance: 0.06   # ≈3.4°
+   改完重起导航：tmux kill-session -t nav && bash ~/iqr/ros_2_nav.sh
+
+   ⚠ max_vel_y 别动。DWA 的 holonomic 假设和这台车的 PARALLEL 模式不兼容
+     （驱动里 PARALLEL 分支完全忽略 angular.z），开了只会失控。详见
+     nav_lateral_guard.py 开头那段"为什么不是改 DWA"。
+
+ ※ 静态那套的三个现象、三处改动：数值都在 mission.py 开头常量区，
+   只有 ALIGN_DEG 在 static_nav.py。
+
+ ① "沿着线走有点小歪"
+    根因不在控制，在**轴向取错了**。以前轴向固定取"当前车头"，目标点
+    就被拆成"沿车头直行 + 横移"的 L 形；车头与 A→B 差 5° 时，这条
+    L 形离直线最远 16cm。前端画的是直线，走的却是 L 形，看着就歪。
+    现在（static_nav.decompose）：车头与「车头→目标」夹角 ≤ ALIGN_DEG
+    (8°) 时轴向直接取那个方向，真的沿 A→B 走；夹角更大才退回 L 形
+    （换车道那种 90° 横移属于这种）。起步前还会先把车头摆正到轴向。
+
+ ② "快到终点没完全抵达、来回扭"
+      · 收尾 taper 原来把纠偏量衰减到 0（最后 25cm 完全不修），横偏就
+        冻在那儿，到点一量差 2~3cm，于是补位；补位又用"当前车头"
+        重新分解，轴向每补一次换一次，车在目标点周围画小折线。
+    现在：
+      · taper 只衰到 40%（STRAIGHT_TAPER_FLOOR），最后几厘米还在修
+      · 到点容差 0.12m → 0.03m
+      · 补位换成 _trim()：沿用本段轴向，残差拆成"沿轴 / 侧向"，
+        侧向用一次短横移、沿轴用一次短直行，走完收工，不递归
+
+ ③ "横移时 y 方向偏一点"
+    根因：PARALLEL 模式下驱动**完全忽略 angular.z**
+    （ranger_messenger.cpp 的 TwistCmdCallback 只调
+    SetMotionCommand(vel, steer)），所以没法边平移边转。而指令方向
+    是写死的 theta，车头歪多少轨迹就斜多少 —— 歪 3° 走 1.8m 带出 9cm。
+    现在：
+      · 指令方向减掉当前车头偏差（alpha 补偿）：位置按起始车头系走，
+        车头歪了也不影响轨迹。光这一条 9.2cm → 6.1cm
+      · 垂直偏差反馈进指令方向（perp 闭环，增益 0.85，上限 12°）：
+        再压到 2.5cm
+      · 横移前后各摆正一次（偏差 >1.2° 才动）
+    物理极限：纯侧移（theta=90°）时舵角卡在 max_steer_angle_parallel
+    (89.97°)，"往远离车头那一侧"的修正没有自由度，那侧残差由收尾的
+    短横移吃掉。别指望横移中把车头转正 —— 底盘做不到。
+    ⚠ alpha 补偿这一条在**正侧移时会失效**：车头歪了 dyaw，要补就得发
+    theta-dyaw，而 |theta-dyaw| 已经越过 89.95° 被截断，补偿量全被吃掉。
+    这是 ⑤ 那个 0.3m 偏差的直接推手。
+
+ ④ "起步不在 A 上，整段就带着固定偏差走"
+    根因是两件事叠在一起：
+      a) A→B 的 u 只取 B 在轴上的投影，(B - 车) 的横向分量被丢掉了。
+         车在 A 旁边 20cm 起步，走完 u 就停在"偏 20cm 的 B"，一路偏。
+      b) 横向闭环原来相对"进入时的位置"量（走的是平行线），
+         所以车自己觉得走得很正，相对真正的 A→B 一直是偏的。
+    现在：
+      · Straight.along(..., line=(Ax, Ay))：横偏按 A→B 那条固定线量，
+        颠簸/绕障带出去的偏差会一路往线上收（不再沿平行线走到底）
+      · 起步前先 _return_to(A)：量出"沿轴 / 侧向"偏差，侧向一次短横移、
+        沿轴一次短直行，再摆正车头。实测 15cm 侧偏 + 8° 歪头，
+        搬完剩 4mm（仿真，见 t_return.py）
+      · 倒车回 A 之后也校一次 A：③ 的横移是从这里起算的，
+        偏 5cm 换道就偏 5cm
+      · 偏差 > START_FIX_MAX(0.5m) 不自动搬 —— 那基本是"车还停在 B/C
+        没回 A"，或者点位标错了，硬搬会跑出计划外一大段，报错让人确认
+      · 网页「段 N」多了一个「回 A」按钮：显式把车搬到该段的 A 点并摆正，
+        不管它现在停在哪（上限单次 6m）。车做完一段停在 C、想从头再来
+        就点这个，别指望按①自动倒回去。
+
+ ⑤ "横移冲过头 0.3m"（2026-11-23 实车 A->C，1.198m 走了 1.509m）
+    日志（~/.ros/log/webui.log 14:36:42~14:37:02）：
+      指令 1.198m / 0.16m/s，本该 7.5s；实际跑了 20.0s
+      14:36:49 "横移中车头歪了 3.0°"
+      14:37:02 "平移完成：沿目标方向 1.421/1.198m"
+      落点偏差 0.32m（scan_loc 实测位移 1.509m）
+    三条原因叠在一起，缺一条都不会偏 0.3m：
+      a) 车头歪 2~3° 后，alpha 补偿想发 -92.3°，被 89.95° 截到 -89.5°，
+         世界系方向就偏了 2.8°。每米横移带出 5cm 纵向漂移。
+      b) 到位判据是 `remain<=3cm AND |perp|<=1.5cm`。perp 被 (a) 单向
+         推着长到 6cm，这个 AND 永远不成立 —— remain 早到 0 了循环还在跑。
+      c) 于是 `progress > d+0.30` 的兜底线成了真正的停车条件，
+         以 CREEP 0.04m/s 又蹭 6 秒 → 多走 30cm。
+    现在：
+      · 判据改成 `remain<=3cm` 就停，perp 只当诊断量打日志（不再参与
+        是否继续走）。兜底线从 +0.30 收到 +0.08。
+      · 正侧移（theta≈±90°）不再尝试修 perp：那一侧没自由度，算了
+        只会把 theta_cmd 推离 90°，反而制造漂移。
+      · 舵角上限从 89.5° 放宽到 89.90°：89.5° 时 vx=1.4mm/s 是恒定的
+        纵向漂移，十几秒累积 2~3cm，正是把 perp 单向推走的力。
+      · 停车后用 map 复测一次（_shift_fix）：odom 侧移方向有 5~6% 比例
+        误差（实测 odom 1.421 / map 1.509），残差 >2.5cm 就补一小步，
+        沿轴用直行、侧向用横移，单次 ≤12cm、只补 1 轮。
+    离线复现：python3 t_shift_bug.py（不动车、不启节点）
+      旧代码 19.6s / 落点差 0.40m  ≈ 实车 20.0s / 0.32m
+      新代码 10.9s / 落点差 0.06m，复测补位后 0.003m
+    还能改进的地方：横移中途 |dyaw| 超过 1.5° 时停下摆正再续（现在是
+    歪着走完，靠复测补）。要改就在 Shifter.run 的循环里加一次
+    _square_up 回调 —— 底盘不能边移边转，只能分段。
+
+ ⑥ "横移时好时坏"（2026-11-23 14:54 复测，3 次里败 2 次）
+    后来发现真凶不是判据，是**反馈源选错了**：
+      14:54:43  odom: (-1.06, 4.12, 179°)
+      14:54:45  odom: (-1.00, 3.78, 143°)  ← yaw 一秒掉了 36°
+      同一时刻 scan_loc 一直报 -144.0°，车一动没动
+    PARALLEL 侧移是四轮横滚，底盘差速模型算不出 yaw，位置也跟着失真。
+    拿它闭环就两种死法：
+      · 误判"车头歪 8°"→ 起步 1 秒就中止（车其实没转）
+      · 进度被方向误差吃掉 → 走 0.56m 才认为走了 0.26m → 冲过头
+    现在（Shifter.run）：
+      · 反馈源改成 map 优先（scan_loc 的激光配准，侧移全程分数 0.99，
+        map->odom 由 tf 以 30Hz 插值发布）。拿不到 map 才退回 odom 并告警
+      · 位姿单帧跳 >15cm 丢帧（30Hz 下每帧才 5mm，15cm 必是配准跳变）
+      · map 位姿 3 秒不更新（stamp 冻结）判定 scan_loc 挂了，中止
+      · 开跑前先停稳 0.35s 再取起点（原来是边滑边取 p0）
+      · 收尾打 "yaw 对照：map +x° / odom +y°"，两者差 >3° 就告警
+        —— 以后看日志能直接分清"车真歪"还是"odom 崩了"
+
+ ⑦ 长距离横移（2m 以上）：分段 + 中途修正（2026-11-23 15:05 实车）
+    2.35m 那次走到一半车头歪到 -8° 直接中止，y 已经漂了 20cm。原因：
+    PARALLEL 是四轮横滚，四组轮子不可能完全同步，走得越远车头越歪。
+    而歪了以后，"把 dyaw 从指令方向里减掉"这件事在正侧移时会撞上
+    89.90° 的舵角上限（theta=90°，dyaw=-8° → 想要 98°），补偿失效，
+    世界系方向就偏 8°，每米带出 14cm 的纵向漂移。一路歪着走完再补已经
+    来不及（Rotator 上限才 12°，补位单次才 12cm）。
+
+    所以像你现场手动做的那样，现在自动分段：
+      每走 0.70m（或车头歪到 2°、或 y 偏到 3cm）就停一次 →
+        ① 原地摆正车头（Rotator，用 odom 相对角闭环，转 1~8° 这段准）
+        ② 前后挪一小步把 y 拉回线上（Straight，≤12cm，一轮不够再来一轮）
+        ③ 接着横移
+    关键点：y 的修正**不是**只往车头正前方挪。需要的位移是沿"目标方向
+    的法向"，而车体只有"前后 + 左右"两个自由度，代码里解个 2x2 把残差
+    拆成 (S 前后, L 侧向) 各走一步（Shifter._mid_perp）。纯 90° 侧移时
+    L 会解到 0，退化成"只前后挪"，就是你说的那个动作。
+
+    离线验证：python3 t_shift_mid.py（不动车）
+      一口气走完        14.6s  末尾 y 偏 13cm、车头 -6.1°
+      分段 + 中途修正    20.0s  末尾 y 偏 0.1cm、过程最大 1.2cm、车头 -0.9°
+      代价：多 5.4s / 3 次停车。想更省时间就把 SHIFT_SEG 调大，
+      想更准就把 SHIFT_MID_YAW 调小（1.2° → 5 次停车，最大 y 偏 0.6cm）。
+
+    日志会打这几行（看到就说明生效了）：
+      平移 2.350m，方向 90.0°（反馈 map）
+      ↻ 中途修正（分段，已走 0.69m）：车头 -1.8°，y 偏 -1cm
+          车头转正
+          微调：前后 -1cm / 侧向 +0cm
+      ↻ 修正完毕：已走 0.69m，y 偏 +0.2cm，车头 -0.2°
+
+    没有 straight / rot 的场合（老脚本只 new 一个 Shifter()）会自动退化成
+    "只报告不修正"，不会报错。
+
+ ⑧ 绕障升级：栅格 A* 规划层（2026-11-23 加，默认开）
+    L1 反应式（第九节那条）只会"被挡了往空的一边让 0.35m"，碰到两个左右
+    交错的障碍、或者要绕过一整排货架就不行了 —— 它让 2 次共 1m 就到上限，
+    然后停。所以加了一层真正的路径规划：grid_planner.py。
+
+    它只干一件事：算出"从这到那该怎么拐"。执行还是原来那两条控制律
+    （Straight 直行 / Shifter 横移），一行没改。规划和执行分开的好处是
+    规划出问题最坏就是"路径绕远了"，不会把车开歪。
+
+    【用在哪】
+      · 网页「直达」按钮、static_nav.py —— 有 A*（先规划再走）
+      · 网页「① 直行到 B」「整段」—— 没有 A*，只有 L1 让障
+    为什么 ① 段不给它：往返换道的 ① 走完要**沿原路倒车回 A**，A* 绕出去
+    的路径倒不回来（倒车时横移方向是反的）。所以那一段保持"直行 + L1"，
+    L1 绕不过就停，等人来处理。
+
+    【怎么算的】
+      1. 每次规划开一个 16x16m 的窗口，**x' 轴对准车头**
+         —— 这样格子的"前一格 / 左一格"就是直行 / 横移，不用二次换算。
+         现场车头是 -149°，要是按世界 x/y 走，算出来的路一条都执行不了
+         （这个坑真踩过：世界系规划出来的路径，to_actions 全部返回"拆不开"）。
+      2. 窗口里跑 4 邻域 A*，拐弯额外加代价（不让它走成"走一步横一步"的碎步）
+      3. 出来的折线按"沿车头 / 垂直车头"拆成动作，喂给 Straight / Shifter
+      4. 障碍膨胀 0.42m（≈半车宽 0.355 + 6cm 余量）。第一档不通退到 0.34m，
+         然后按「路程 + 膨胀代价」挑最优 —— 不是"第一档能通就用"。否则会
+         出现"1.5m 的直线它绕 7.2m"（0.42 时直线差一点不通、绕行通）。
+
+    【激光也进来了】
+      静态图上没有的东西（临时堆的货、手推车）靠激光补：每帧把激光命中点
+      打进一张"覆盖层"，2 秒没再被照到就自动失效（东西搬走了路自己就通）。
+      注意激光近处有 0.6m 盲区，比这更近的东西看不见，靠走慢点兜。
+
+    【日志怎么看】
+      A* 4 段 / 共 7.60m（膨胀 0.42m，窗口 20ms，规划 42ms）
+          ↑几个动作  ↑总共要走  ↑用哪档   ↑建窗口 ↑搜索
+      绕得比较远：直线 1.5m，实际要走 7.6m（4.9 倍）
+          ↑出现这条说明目标点被货架挡住，能接受就让它走，不能就重新点
+
+    【不想用它】
+      python3 ~/iqr/static_nav.py --no-plan -p 1.2,0.4    # 退回纯 L 形 + L1
+
+    【离线验证（不动车）】
+      python3 ~/iqr/t_plan.py
+        → 空场 / 1.2m 缺口 / 0.9m 缺口 / 0.5m 缺口 / 死胡同 / 交错障碍
+          / 车头 0°/10°/30°/90° / 激光临时障碍，十来个场景
+      每条都打"重放残差"，正常应该全是 0.000m —— 不为 0 就是动作分解丢了
+      东西（踩过：车头歪 10° 时每 2m 丢 0.35m 横向量，终点差 36cm，
+      而日志一切正常）。
+
+    【已知边界】
+      · 目标在车后 100° 以外不用 A*（倒车该直着倒，车尾 180° 是盲区）
+      · 目标超过 32m 不规划，退回 L 形
+      · 比车窄的缝（0.5m 以下）一定报无解，不会"觉得能过"
+      · 规划耗时：正常 20~60ms，无解时最多 ~100ms（两档各搜一遍）
+
+ 现场微调（mission.py 顶部）：
+   STRAIGHT_W_MAX        0.20  直行纠偏最大角速度；跟得肉就加到 0.25
+   STRAIGHT_HEAD_MAX     6°    纠偏时车头最多偏多少；加到 8° 收敛更快但看着歪
+   STRAIGHT_V_REF        0.12  纠偏角的分母（固定值，千万别改回"当前速度"）
+   STRAIGHT_HEAD_TAPER   0.30  收尾松手距离（越短，最后一段修得越久）
+   SHIFT_SEG             0.70  长横移每段长度（厘米级精度要求高就调小）
+   SHIFT_MID_YAW         2.0   中途车头歪多少度就停（1.2 更准但停车多）
+   SHIFT_MID_PERP        0.03  中途 y 偏多少米就停
+   STRAIGHT_TAPER_FLOOR  0.00  收尾最少保留多少纠偏（0 = 最后 30cm 只保航向）
+   STRAIGHT_W_END        0.10  末端角速度上限，越小越不摆
+   SHIFT_PERP_K          0.85  横移垂直偏差的修正力度
+   ALIGN_DEG             8°    static_nav.py 里，超过这个夹角改走 L 形
+   START_FIX_TOL         0.04  离 A 多近就不搬（m）
+   START_FIX_MAX         0.50  超过这个不自动搬（m）
+
+ 离线验证（不连 ROS、不动车）：
+   python3 ~/iqr/t_track.py     直行带宽 / 轴向 / 横移补偿 三张对比表
+   python3 ~/iqr/t_avoid.py     让障决策 7 个场景
+   python3 ~/iqr/t_line.py      起步 15cm 偏 A：平行线 vs 沿线收敛
+   python3 ~/iqr/t_return.py    回 A 的几何/符号 13 个场景（假底盘）
+   python3 ~/iqr/t_shift_bug.py 横移 0.3m 偏差的复现（日志实测参数）
+   python3 ~/iqr/t_shift_mid.py 长横移分段修正的对比（一口气 vs 分段）
+   python3 ~/iqr/t_plan.py      栅格 A* 的 12 个场景（含重放残差校验）
+
+--------------------------------------------------------
+ 十一、和旧脚本的关系
+--------------------------------------------------------
+ robot_up.sh 是老的一键（它自己会用 roslaunch 一次把所有东西拉起来）。
+ 现在推荐上面三步走。robot_up.sh 还留着，两个别同时用 —— 会重复起节点。
+ robot_down.sh 两边都管，正常用。
+
+ 文件清单（都在 ~/iqr/）：
+   ros_1_core_lidar.sh   ROS 上半场（roscore + 雷达）
+   ros_2_nav.sh          ROS 下半场 A：地图 + move_base + 底盘 + rviz
+   ros_2_static.sh       ROS 下半场 B：地图 + 底盘（静态导航用，无 move_base）
+   ros_3_map.sh          ROS 下半场 C：建图（gmapping + 底盘 + rviz）
+   save_map.sh           存图（map_saver + 备份旧图 + 空图检查）
+   map_teleop.py         建图用键盘遥控（w/s/a/d + q/e 横移，带看门狗）
+   mapping_4wd.launch    建图的 launch（gmapping + 底盘 + rviz）
+   static_bringup.launch 静态导航的 launch（map_server + 底盘）
+   static_nav.py         静态导航本体（目标点 → 直行 + 横移 + 让障）
+   grid_planner.py       栅格 A* 规划层（车头对齐窗口，纯 Python 零依赖）
+   t_plan.py             栅格 A* 的离线测试（合成地图，车不动）
+   t_avoid.py            让障判断的离线测试（假激光/假横移，车不动）
+   t_track.py            跟踪精度仿真（直行带宽/轴向/横移补偿，车不动）
+   t_line.py             起步偏 A 的仿真（平行线 vs 沿线收敛，车不动）
+   t_return.py           回 A 的几何/符号测试（假底盘，车不动）
+   start_all.sh          Python 侧一键（薄壳，只做环境变量 + 转调 py）
+   start_all.py          Python 侧真正逻辑（启动/状态/停止/重启）
+   启动步骤_手动版.txt    纯手工一步步的老文档，要手敲时看这个

@@ -1,0 +1,985 @@
+{
+  "name": "流程启动测试",
+  "description": "a",
+  "created_at": "2025-09-09T10:37:41.714635",
+  "updated_at": "2025-09-11T11:08:41.916789",
+  "flow": {
+    "elements": [
+      {
+        "id": "start-node",
+        "type": "start",
+        "dimensions": {
+          "width": 200,
+          "height": 75
+        },
+        "computedPosition": {
+          "x": -6.861400835107368,
+          "y": 237.93499006943748,
+          "z": 0
+        },
+        "handleBounds": {
+          "source": [
+            {
+              "id": null,
+              "type": "source",
+              "nodeId": "start-node",
+              "position": "right",
+              "x": 191.99976517060603,
+              "y": 26.593715180877208,
+              "width": 12,
+              "height": 22
+            }
+          ],
+          "target": null
+        },
+        "selected": false,
+        "dragging": false,
+        "resizing": false,
+        "initialized": false,
+        "isParent": false,
+        "position": {
+          "x": -6.861400835107368,
+          "y": 237.93499006943748
+        },
+        "data": {
+          "color": "#67C23A",
+          "description": "流程的起始节点",
+          "icon": "CaretRight",
+          "label": "开始",
+          "skillInfo": {
+            "description": "流程的起始节点",
+            "equipment_name": "system",
+            "params": {},
+            "result_return": {},
+            "type": "start"
+          },
+          "type": "start"
+        },
+        "events": {},
+        "elementType": "node"
+      },
+      {
+        "id": "end-node",
+        "type": "end",
+        "dimensions": {
+          "width": 200,
+          "height": 75
+        },
+        "computedPosition": {
+          "x": 567.1990977261363,
+          "y": 238.90474078881567,
+          "z": 0
+        },
+        "handleBounds": {
+          "source": null,
+          "target": [
+            {
+              "id": null,
+              "type": "target",
+              "nodeId": "end-node",
+              "position": "left",
+              "x": -3.9999835518842204,
+              "y": 26.59373367021599,
+              "width": 12,
+              "height": 22
+            }
+          ]
+        },
+        "selected": false,
+        "dragging": false,
+        "resizing": false,
+        "initialized": false,
+        "isParent": false,
+        "position": {
+          "x": 567.1990977261363,
+          "y": 238.90474078881567
+        },
+        "data": {
+          "color": "#F56C6C",
+          "description": "流程的结束节点",
+          "icon": "Close",
+          "label": "结束",
+          "type": "end"
+        },
+        "events": {},
+        "elementType": "node"
+      },
+      {
+        "id": "node-1757385468160",
+        "type": "custom",
+        "dimensions": {
+          "width": 200,
+          "height": 180
+        },
+        "computedPosition": {
+          "x": 250,
+          "y": 343,
+          "z": 0
+        },
+        "handleBounds": {
+          "source": [
+            {
+              "id": null,
+              "type": "source",
+              "nodeId": "node-1757385468160",
+              "position": "right",
+              "x": 191.99972819192845,
+              "y": 78.74990267212065,
+              "width": 12,
+              "height": 22
+            }
+          ],
+          "target": [
+            {
+              "id": null,
+              "type": "target",
+              "nodeId": "node-1757385468160",
+              "position": "left",
+              "x": -3.9999835518842204,
+              "y": 78.74990267212065,
+              "width": 12,
+              "height": 22
+            }
+          ]
+        },
+        "selected": false,
+        "dragging": false,
+        "resizing": false,
+        "initialized": false,
+        "isParent": false,
+        "position": {
+          "x": 250,
+          "y": 343
+        },
+        "data": {
+          "color": "#909399",
+          "description": "启动流程",
+          "equipment_name": "flow",
+          "icon": "Tools",
+          "label": "flow_start",
+          "params": {
+            "flow_name": "c4",
+            "flow_params": {}
+          },
+          "skillInfo": {
+            "category": "skill",
+            "color": "#909399",
+            "description": "启动流程",
+            "equipment_name": "flow",
+            "icon": "Tools",
+            "name": "flow_start",
+            "params": {
+              "flow_name": {
+                "description": "流程名称",
+                "type": "str"
+              },
+              "flow_params": {
+                "default": "{}",
+                "description": "流程参数",
+                "type": "dict"
+              }
+            },
+            "result_return": {
+              "flow_name": {
+                "description": "流程名称",
+                "type": "str"
+              },
+              "flow_params": {
+                "description": "流程参数",
+                "type": "dict"
+              }
+            },
+            "type": "flow_start"
+          },
+          "type": "flow_start"
+        },
+        "events": {},
+        "elementType": "node"
+      },
+      {
+        "id": "node-1757560074493",
+        "type": "custom",
+        "dimensions": {
+          "width": 200,
+          "height": 180
+        },
+        "computedPosition": {
+          "x": 249.95773969410357,
+          "y": 76.84424222757218,
+          "z": 0
+        },
+        "handleBounds": {
+          "source": [
+            {
+              "id": null,
+              "type": "source",
+              "nodeId": "node-1757560074493",
+              "position": "right",
+              "x": 191.99995117567428,
+              "y": 78.7499593994094,
+              "width": 12,
+              "height": 22
+            }
+          ],
+          "target": [
+            {
+              "id": null,
+              "type": "target",
+              "nodeId": "node-1757560074493",
+              "position": "left",
+              "x": -3.9999612057989262,
+              "y": 78.7499593994094,
+              "width": 12,
+              "height": 22
+            }
+          ]
+        },
+        "selected": false,
+        "dragging": false,
+        "resizing": false,
+        "initialized": false,
+        "isParent": false,
+        "position": {
+          "x": 249.95773969410357,
+          "y": 76.84424222757218
+        },
+        "data": {
+          "label": "flow_start",
+          "type": "flow_start",
+          "params": {
+            "flow_name": "你好",
+            "flow_params": {}
+          },
+          "equipment_name": "flow",
+          "description": "启动流程",
+          "skillInfo": {
+            "type": "flow_start",
+            "name": "flow_start",
+            "description": "启动流程",
+            "icon": "Tools",
+            "color": "#909399",
+            "params": {
+              "flow_name": {
+                "description": "流程名称",
+                "type": "str"
+              },
+              "flow_params": {
+                "default": "{}",
+                "description": "流程参数",
+                "type": "dict"
+              }
+            },
+            "equipment_name": "flow",
+            "category": "skill",
+            "result_return": {
+              "flow_name": {
+                "description": "流程名称",
+                "type": "str"
+              },
+              "flow_params": {
+                "description": "流程参数",
+                "type": "dict"
+              }
+            }
+          },
+          "icon": "Tools",
+          "color": "#909399"
+        },
+        "events": {},
+        "elementType": "node"
+      },
+      {
+        "id": "edge-1757385473139",
+        "type": "smoothstep",
+        "source": "start-node",
+        "target": "node-1757385468160",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "events": {},
+        "label": "",
+        "animated": false,
+        "labelBgStyle": {
+          "fill": "#ffffff",
+          "fillOpacity": 0.9
+        },
+        "labelStyle": {
+          "fill": "#2d3748",
+          "fontSize": 12,
+          "fontWeight": 600
+        },
+        "selected": false,
+        "sourceNode": {
+          "id": "start-node",
+          "type": "start",
+          "dimensions": {
+            "width": 200,
+            "height": 75
+          },
+          "computedPosition": {
+            "x": -6.861400835107368,
+            "y": 237.93499006943748,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "start-node",
+                "position": "right",
+                "x": 191.99976517060603,
+                "y": 26.593715180877208,
+                "width": 12,
+                "height": 22
+              }
+            ],
+            "target": null
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": -6.861400835107368,
+            "y": 237.93499006943748
+          },
+          "data": {
+            "color": "#67C23A",
+            "description": "流程的起始节点",
+            "icon": "CaretRight",
+            "label": "开始",
+            "skillInfo": {
+              "description": "流程的起始节点",
+              "equipment_name": "system",
+              "params": {},
+              "result_return": {},
+              "type": "start"
+            },
+            "type": "start"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "sourceX": 197.13836433549866,
+        "sourceY": 275.52870525031466,
+        "style": {
+          "stroke": "#909399",
+          "strokeWidth": 2,
+          "strokeDasharray": "none"
+        },
+        "targetNode": {
+          "id": "node-1757385468160",
+          "type": "custom",
+          "dimensions": {
+            "width": 200,
+            "height": 180
+          },
+          "computedPosition": {
+            "x": 250,
+            "y": 343,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1757385468160",
+                "position": "right",
+                "x": 191.99972819192845,
+                "y": 78.74990267212065,
+                "width": 12,
+                "height": 22
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1757385468160",
+                "position": "left",
+                "x": -3.9999835518842204,
+                "y": 78.74990267212065,
+                "width": 12,
+                "height": 22
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 250,
+            "y": 343
+          },
+          "data": {
+            "color": "#909399",
+            "description": "启动流程",
+            "equipment_name": "flow",
+            "icon": "Tools",
+            "label": "flow_start",
+            "params": {
+              "flow_name": "c4",
+              "flow_params": {}
+            },
+            "skillInfo": {
+              "category": "skill",
+              "color": "#909399",
+              "description": "启动流程",
+              "equipment_name": "flow",
+              "icon": "Tools",
+              "name": "flow_start",
+              "params": {
+                "flow_name": {
+                  "description": "流程名称",
+                  "type": "str"
+                },
+                "flow_params": {
+                  "default": "{}",
+                  "description": "流程参数",
+                  "type": "dict"
+                }
+              },
+              "result_return": {
+                "flow_name": {
+                  "description": "流程名称",
+                  "type": "str"
+                },
+                "flow_params": {
+                  "description": "流程参数",
+                  "type": "dict"
+                }
+              },
+              "type": "flow_start"
+            },
+            "type": "flow_start"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "targetX": 246.0000164481158,
+        "targetY": 432.74990267212064
+      },
+      {
+        "id": "edge-1757385477937",
+        "type": "smoothstep",
+        "source": "node-1757385468160",
+        "target": "end-node",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "events": {},
+        "label": "",
+        "animated": false,
+        "labelBgStyle": {
+          "fill": "#ffffff",
+          "fillOpacity": 0.9
+        },
+        "labelStyle": {
+          "fill": "#2d3748",
+          "fontSize": 12,
+          "fontWeight": 600
+        },
+        "selected": false,
+        "sourceNode": {
+          "id": "node-1757385468160",
+          "type": "custom",
+          "dimensions": {
+            "width": 200,
+            "height": 180
+          },
+          "computedPosition": {
+            "x": 250,
+            "y": 343,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1757385468160",
+                "position": "right",
+                "x": 191.99972819192845,
+                "y": 78.74990267212065,
+                "width": 12,
+                "height": 22
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1757385468160",
+                "position": "left",
+                "x": -3.9999835518842204,
+                "y": 78.74990267212065,
+                "width": 12,
+                "height": 22
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 250,
+            "y": 343
+          },
+          "data": {
+            "color": "#909399",
+            "description": "启动流程",
+            "equipment_name": "flow",
+            "icon": "Tools",
+            "label": "flow_start",
+            "params": {
+              "flow_name": "c4",
+              "flow_params": {}
+            },
+            "skillInfo": {
+              "category": "skill",
+              "color": "#909399",
+              "description": "启动流程",
+              "equipment_name": "flow",
+              "icon": "Tools",
+              "name": "flow_start",
+              "params": {
+                "flow_name": {
+                  "description": "流程名称",
+                  "type": "str"
+                },
+                "flow_params": {
+                  "default": "{}",
+                  "description": "流程参数",
+                  "type": "dict"
+                }
+              },
+              "result_return": {
+                "flow_name": {
+                  "description": "流程名称",
+                  "type": "str"
+                },
+                "flow_params": {
+                  "description": "流程参数",
+                  "type": "dict"
+                }
+              },
+              "type": "flow_start"
+            },
+            "type": "flow_start"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "sourceX": 453.99972819192845,
+        "sourceY": 432.74990267212064,
+        "style": {
+          "stroke": "#909399",
+          "strokeWidth": 2,
+          "strokeDasharray": "none"
+        },
+        "targetNode": {
+          "id": "end-node",
+          "type": "end",
+          "dimensions": {
+            "width": 200,
+            "height": 75
+          },
+          "computedPosition": {
+            "x": 567.1990977261363,
+            "y": 238.90474078881567,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": null,
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "end-node",
+                "position": "left",
+                "x": -3.9999835518842204,
+                "y": 26.59373367021599,
+                "width": 12,
+                "height": 22
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 567.1990977261363,
+            "y": 238.90474078881567
+          },
+          "data": {
+            "color": "#F56C6C",
+            "description": "流程的结束节点",
+            "icon": "Close",
+            "label": "结束",
+            "type": "end"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "targetX": 563.199114174252,
+        "targetY": 276.4984744590317
+      },
+      {
+        "id": "edge-1757560081932",
+        "type": "smoothstep",
+        "source": "start-node",
+        "target": "node-1757560074493",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "events": {},
+        "label": "",
+        "animated": false,
+        "style": {
+          "stroke": "#909399",
+          "strokeWidth": 2,
+          "strokeDasharray": "none"
+        },
+        "selected": false,
+        "labelStyle": {
+          "fill": "#2d3748",
+          "fontWeight": 600,
+          "fontSize": 12
+        },
+        "labelBgStyle": {
+          "fill": "#ffffff",
+          "fillOpacity": 0.9
+        },
+        "sourceNode": {
+          "id": "start-node",
+          "type": "start",
+          "dimensions": {
+            "width": 200,
+            "height": 75
+          },
+          "computedPosition": {
+            "x": -6.861400835107368,
+            "y": 237.93499006943748,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "start-node",
+                "position": "right",
+                "x": 191.99976517060603,
+                "y": 26.593715180877208,
+                "width": 12,
+                "height": 22
+              }
+            ],
+            "target": null
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": -6.861400835107368,
+            "y": 237.93499006943748
+          },
+          "data": {
+            "color": "#67C23A",
+            "description": "流程的起始节点",
+            "icon": "CaretRight",
+            "label": "开始",
+            "skillInfo": {
+              "description": "流程的起始节点",
+              "equipment_name": "system",
+              "params": {},
+              "result_return": {},
+              "type": "start"
+            },
+            "type": "start"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "targetNode": {
+          "id": "node-1757560074493",
+          "type": "custom",
+          "dimensions": {
+            "width": 200,
+            "height": 180
+          },
+          "computedPosition": {
+            "x": 249.95773969410357,
+            "y": 76.84424222757218,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1757560074493",
+                "position": "right",
+                "x": 191.99995117567428,
+                "y": 78.7499593994094,
+                "width": 12,
+                "height": 22
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1757560074493",
+                "position": "left",
+                "x": -3.9999612057989262,
+                "y": 78.7499593994094,
+                "width": 12,
+                "height": 22
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 249.95773969410357,
+            "y": 76.84424222757218
+          },
+          "data": {
+            "label": "flow_start",
+            "type": "flow_start",
+            "params": {
+              "flow_name": "你好",
+              "flow_params": {}
+            },
+            "equipment_name": "flow",
+            "description": "启动流程",
+            "skillInfo": {
+              "type": "flow_start",
+              "name": "flow_start",
+              "description": "启动流程",
+              "icon": "Tools",
+              "color": "#909399",
+              "params": {
+                "flow_name": {
+                  "description": "流程名称",
+                  "type": "str"
+                },
+                "flow_params": {
+                  "default": "{}",
+                  "description": "流程参数",
+                  "type": "dict"
+                }
+              },
+              "equipment_name": "flow",
+              "category": "skill",
+              "result_return": {
+                "flow_name": {
+                  "description": "流程名称",
+                  "type": "str"
+                },
+                "flow_params": {
+                  "description": "流程参数",
+                  "type": "dict"
+                }
+              }
+            },
+            "icon": "Tools",
+            "color": "#909399"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "sourceX": 197.13836433549866,
+        "sourceY": 275.52870525031466,
+        "targetX": 245.95777848830463,
+        "targetY": 166.5942016269816
+      },
+      {
+        "id": "edge-1757560084458",
+        "type": "smoothstep",
+        "source": "node-1757560074493",
+        "target": "end-node",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "events": {},
+        "label": "",
+        "animated": false,
+        "style": {
+          "stroke": "#909399",
+          "strokeWidth": 2,
+          "strokeDasharray": "none"
+        },
+        "selected": false,
+        "labelStyle": {
+          "fill": "#2d3748",
+          "fontWeight": 600,
+          "fontSize": 12
+        },
+        "labelBgStyle": {
+          "fill": "#ffffff",
+          "fillOpacity": 0.9
+        },
+        "sourceNode": {
+          "id": "node-1757560074493",
+          "type": "custom",
+          "dimensions": {
+            "width": 200,
+            "height": 180
+          },
+          "computedPosition": {
+            "x": 249.95773969410357,
+            "y": 76.84424222757218,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1757560074493",
+                "position": "right",
+                "x": 191.99995117567428,
+                "y": 78.7499593994094,
+                "width": 12,
+                "height": 22
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1757560074493",
+                "position": "left",
+                "x": -3.9999612057989262,
+                "y": 78.7499593994094,
+                "width": 12,
+                "height": 22
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 249.95773969410357,
+            "y": 76.84424222757218
+          },
+          "data": {
+            "label": "flow_start",
+            "type": "flow_start",
+            "params": {
+              "flow_name": "你好",
+              "flow_params": {}
+            },
+            "equipment_name": "flow",
+            "description": "启动流程",
+            "skillInfo": {
+              "type": "flow_start",
+              "name": "flow_start",
+              "description": "启动流程",
+              "icon": "Tools",
+              "color": "#909399",
+              "params": {
+                "flow_name": {
+                  "description": "流程名称",
+                  "type": "str"
+                },
+                "flow_params": {
+                  "default": "{}",
+                  "description": "流程参数",
+                  "type": "dict"
+                }
+              },
+              "equipment_name": "flow",
+              "category": "skill",
+              "result_return": {
+                "flow_name": {
+                  "description": "流程名称",
+                  "type": "str"
+                },
+                "flow_params": {
+                  "description": "流程参数",
+                  "type": "dict"
+                }
+              }
+            },
+            "icon": "Tools",
+            "color": "#909399"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "targetNode": {
+          "id": "end-node",
+          "type": "end",
+          "dimensions": {
+            "width": 200,
+            "height": 75
+          },
+          "computedPosition": {
+            "x": 567.1990977261363,
+            "y": 238.90474078881567,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": null,
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "end-node",
+                "position": "left",
+                "x": -3.9999835518842204,
+                "y": 26.59373367021599,
+                "width": 12,
+                "height": 22
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 567.1990977261363,
+            "y": 238.90474078881567
+          },
+          "data": {
+            "color": "#F56C6C",
+            "description": "流程的结束节点",
+            "icon": "Close",
+            "label": "结束",
+            "type": "end"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "sourceX": 453.9576908697778,
+        "sourceY": 166.5942016269816,
+        "targetX": 563.199114174252,
+        "targetY": 276.4984744590317
+      }
+    ],
+    "timestamp": 1757560121905
+  },
+  "remark": ""
+}

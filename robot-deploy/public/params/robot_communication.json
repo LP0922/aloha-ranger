@@ -1,0 +1,75 @@
+{
+  "topic": [
+    {
+      "remark": "地图数据",
+      "topic_key": "map",
+      "topic_name": "/iqr/web_map",
+      "topic_type": "nav_msgs/OccupancyGrid"
+    },
+    {
+      "remark": "雷达数据",
+      "topic_key": "scan",
+      "topic_name": "/scan",
+      "topic_type": "sensor_msgs/LaserScan"
+    },
+    {
+      "remark": "速度指令",
+      "topic_key": "cmd_vel",
+      "topic_name": "/cmd_vel",
+      "topic_type": "geometry_msgs/Twist"
+    },
+    {
+      "remark": "机器人位置估算",
+      "topic_key": "amcl_pose",
+      "topic_name": "/amcl_pose",
+      "topic_type": "geometry_msgs/PoseWithCovarianceStamped"
+    },
+    {
+      "remark": "导航路径绘制",
+      "topic_key": "plan",
+      "topic_name": "/move_base/NavfnROS/plan",
+      "topic_type": "nav_msgs/Path"
+    },
+    {
+      "remark": "初始点位置设置",
+      "topic_key": "initialpose",
+      "topic_name": "/initialpose",
+      "topic_type": "geometry_msgs/PoseWithCovarianceStamped"
+    },
+    {
+      "remark": "导航目的地位置设置",
+      "topic_key": "goal_pose",
+      "topic_name": "/move_base_simple/goal",
+      "topic_type": "geometry_msgs/PoseStamped"
+    },
+    {
+      "remark": "导航状态",
+      "topic_key": "goal_status",
+      "topic_name": "/move_base/status",
+      "topic_type": "actionlib_msgs/GoalStatusArray"
+    },
+    {
+      "remark": "节点日志消息",
+      "topic_key": "rosout",
+      "topic_name": "/rosout",
+      "topic_type": "rosgraph_msgs/Log"
+    },
+    {
+      "remark": "结束导航任务",
+      "topic_key": "nav_cancel",
+      "topic_name": "/move_base/cancel",
+      "topic_type": "actionlib_msgs/GoalID"
+    },
+    {
+      "remark": "姿态传感器",
+      "topic_key": "imu",
+      "topic_name": "/imu",
+      "topic_type": "sensor_msgs/Imu"
+    }
+  ],
+  "tf_config": {
+    "fixed_frame": "map",
+    "robot_frame": "base_link",
+    "laser_frame": "base_scan"
+  }
+}

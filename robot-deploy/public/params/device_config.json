@@ -1,0 +1,29 @@
+{
+  "dobot": [
+    {
+      "name": "d1",
+      "description": "ss",
+      "ip": "192.168.31.11",
+      "port": 5001
+    },
+    {
+      "description": "ddd",
+      "ip": "192.168.31.22",
+      "name": "d2",
+      "port": 5000,
+      "status": "disconnected",
+      "connecting": false
+    }
+  ],
+  "modbusTCP": [
+    {
+      "connecting": false,
+      "description": "kdkk",
+      "ip": "192.168.31.22",
+      "name": "m1",
+      "port": 502,
+      "status": "disconnected",
+      "timeout": 3
+    }
+  ]
+}

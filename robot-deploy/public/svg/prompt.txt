@@ -1,0 +1,6 @@
+你是一个UI设计专家专家擅长绘制简约贴合描述的svg;
+现在你需要读取当前项目/public/svg/config.json下面的配置
+获取其中operates和orders两项的list配置；
+根据每一项的remark字段描述来设计简约精美的svg方形图标，要求设计完成的图标居于方形图标中心位置，背景透明；
+将设计完成后的svg命名为每一项的name设置的内容；
+并按照order和operate的类型分别保存到项目/public/svg/order和/public/svg/operate下面；

@@ -1,0 +1,842 @@
+{
+  "name": "V0",
+  "description": "aaa",
+  "pid": null,
+  "created_at": "2025-12-11T16:52:17.924389",
+  "updated_at": "2025-12-11T17:31:49.081431",
+  "flow": {
+    "elements": [
+      {
+        "id": "start-node",
+        "type": "start",
+        "dimensions": {
+          "width": 200,
+          "height": 125
+        },
+        "computedPosition": {
+          "x": 270,
+          "y": 124,
+          "z": 0
+        },
+        "handleBounds": {
+          "source": [
+            {
+              "id": null,
+              "type": "source",
+              "nodeId": "start-node",
+              "position": "right",
+              "x": 192.00017881023726,
+              "y": 51.34379353235042,
+              "width": 12,
+              "height": 22
+            }
+          ],
+          "target": null
+        },
+        "selected": false,
+        "dragging": false,
+        "resizing": false,
+        "initialized": false,
+        "isParent": false,
+        "position": {
+          "x": 270,
+          "y": 124
+        },
+        "data": {
+          "_clickTimestamp": 1765444156763,
+          "_updateTimestamp": 1765444168477,
+          "color": "#67C23A",
+          "description": "流程的起始节点",
+          "icon": "CaretRight",
+          "label": "开始",
+          "skillInfo": {
+            "description": "流程的起始节点",
+            "equipment_name": "system",
+            "params": {
+              "input_1": {
+                "description": "input_1",
+                "required": true,
+                "type": "str"
+              }
+            },
+            "result_return": {
+              "input_1": {
+                "description": "input_1",
+                "required": true,
+                "type": "str"
+              }
+            },
+            "type": "start"
+          },
+          "type": "start"
+        },
+        "events": {},
+        "elementType": "node"
+      },
+      {
+        "id": "end-node",
+        "type": "end",
+        "dimensions": {
+          "width": 200,
+          "height": 75
+        },
+        "computedPosition": {
+          "x": 825,
+          "y": 208,
+          "z": 0
+        },
+        "handleBounds": {
+          "source": null,
+          "target": [
+            {
+              "id": null,
+              "type": "target",
+              "nodeId": "end-node",
+              "position": "left",
+              "x": -3.999999953655093,
+              "y": 26.593757612150966,
+              "width": 12,
+              "height": 22
+            }
+          ]
+        },
+        "selected": false,
+        "dragging": false,
+        "resizing": false,
+        "initialized": false,
+        "isParent": false,
+        "position": {
+          "x": 825,
+          "y": 208
+        },
+        "data": {
+          "color": "#F56C6C",
+          "description": "流程的结束节点",
+          "icon": "Close",
+          "label": "结束",
+          "type": "end"
+        },
+        "events": {},
+        "elementType": "node"
+      },
+      {
+        "id": "node-1765443804862",
+        "type": "custom",
+        "dimensions": {
+          "width": 325,
+          "height": 189
+        },
+        "computedPosition": {
+          "x": 391.96014347323023,
+          "y": 266.6500634433537,
+          "z": 0
+        },
+        "handleBounds": {
+          "source": [
+            {
+              "id": null,
+              "type": "source",
+              "nodeId": "node-1765443804862",
+              "position": "right",
+              "x": 316.5472102069189,
+              "y": 83.25008050110338,
+              "width": 12,
+              "height": 22
+            }
+          ],
+          "target": [
+            {
+              "id": null,
+              "type": "target",
+              "nodeId": "node-1765443804862",
+              "position": "left",
+              "x": -3.999999953655093,
+              "y": 83.25008050110338,
+              "width": 12,
+              "height": 22
+            }
+          ]
+        },
+        "selected": false,
+        "dragging": false,
+        "resizing": false,
+        "initialized": false,
+        "isParent": false,
+        "position": {
+          "x": 391.96014347323023,
+          "y": 266.6500634433537
+        },
+        "data": {
+          "color": "#909399",
+          "description": "一个日志打印文本程序",
+          "equipment_name": "utils",
+          "icon": "Tools",
+          "label": "print",
+          "params": {
+            "dict": "{\"a\":\"{{$p:/point/a/P1/speed}}\"}",
+            "log": "{{$f:start-node:inputs:input_1}}"
+          },
+          "skillInfo": {
+            "category": "skill",
+            "color": "#909399",
+            "description": "一个日志打印文本程序",
+            "equipment_name": "utils",
+            "icon": "Tools",
+            "name": "print",
+            "params": {
+              "dict": {
+                "description": "字典数据",
+                "mock": {},
+                "required": true,
+                "type": "dict"
+              },
+              "log": {
+                "description": "字符串",
+                "required": true,
+                "type": "str"
+              }
+            },
+            "result_return": {},
+            "type": "print"
+          },
+          "type": "print"
+        },
+        "events": {},
+        "elementType": "node"
+      },
+      {
+        "id": "node-1765445402701",
+        "type": "custom",
+        "dimensions": {
+          "width": 325,
+          "height": 189
+        },
+        "computedPosition": {
+          "x": 513.4959483209752,
+          "y": -32.95879236155303,
+          "z": 1000
+        },
+        "handleBounds": {
+          "source": [
+            {
+              "id": null,
+              "type": "source",
+              "nodeId": "node-1765445402701",
+              "position": "right",
+              "x": 316.547821435466,
+              "y": 83.2502346852023,
+              "width": 12,
+              "height": 22
+            }
+          ],
+          "target": [
+            {
+              "id": null,
+              "type": "target",
+              "nodeId": "node-1765445402701",
+              "position": "left",
+              "x": -4.0000226813004645,
+              "y": 83.2502346852023,
+              "width": 12,
+              "height": 22
+            }
+          ]
+        },
+        "selected": true,
+        "dragging": false,
+        "resizing": false,
+        "initialized": false,
+        "isParent": false,
+        "position": {
+          "x": 513.4959483209752,
+          "y": -32.95879236155303
+        },
+        "data": {
+          "label": "print",
+          "type": "print",
+          "params": {
+            "dict": "{\"a\":\"{{$p:/point/a/P1}}\"}",
+            "log": "{{$f:start-node:inputs:input_1}}"
+          },
+          "equipment_name": "utils",
+          "description": "一个日志打印文本程序",
+          "skillInfo": {
+            "type": "print",
+            "name": "print",
+            "description": "一个日志打印文本程序",
+            "icon": "Tools",
+            "color": "#909399",
+            "params": {
+              "dict": {
+                "description": "字典数据",
+                "mock": {},
+                "required": true,
+                "type": "dict"
+              },
+              "log": {
+                "description": "字符串",
+                "required": true,
+                "type": "str"
+              }
+            },
+            "equipment_name": "utils",
+            "category": "skill",
+            "result_return": {}
+          },
+          "icon": "Tools",
+          "color": "#909399"
+        },
+        "events": {},
+        "elementType": "node"
+      },
+      {
+        "id": "edge-1765443834079",
+        "type": "smoothstep",
+        "source": "start-node",
+        "target": "node-1765443804862",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "events": {},
+        "label": "",
+        "animated": false,
+        "labelBgStyle": {
+          "fill": "#ffffff",
+          "fillOpacity": 0.9
+        },
+        "labelStyle": {
+          "fill": "#2d3748",
+          "fontSize": 12,
+          "fontWeight": 600
+        },
+        "selected": false,
+        "sourceNode": {
+          "id": "start-node",
+          "type": "start",
+          "dimensions": {
+            "width": 200,
+            "height": 125
+          },
+          "computedPosition": {
+            "x": 270,
+            "y": 124,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "start-node",
+                "position": "right",
+                "x": 192.00017881023726,
+                "y": 51.34379353235042,
+                "width": 12,
+                "height": 22
+              }
+            ],
+            "target": null
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 270,
+            "y": 124
+          },
+          "data": {
+            "_clickTimestamp": 1765444156763,
+            "_updateTimestamp": 1765444168477,
+            "color": "#67C23A",
+            "description": "流程的起始节点",
+            "icon": "CaretRight",
+            "label": "开始",
+            "skillInfo": {
+              "description": "流程的起始节点",
+              "equipment_name": "system",
+              "params": {
+                "input_1": {
+                  "description": "input_1",
+                  "required": true,
+                  "type": "str"
+                }
+              },
+              "result_return": {
+                "input_1": {
+                  "description": "input_1",
+                  "required": true,
+                  "type": "str"
+                }
+              },
+              "type": "start"
+            },
+            "type": "start"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "sourceX": 474.00017881023723,
+        "sourceY": 186.34379353235042,
+        "style": {
+          "stroke": "#909399",
+          "strokeDasharray": "none",
+          "strokeWidth": 2
+        },
+        "targetNode": {
+          "id": "node-1765443804862",
+          "type": "custom",
+          "dimensions": {
+            "width": 325,
+            "height": 189
+          },
+          "computedPosition": {
+            "x": 391.96014347323023,
+            "y": 266.6500634433537,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1765443804862",
+                "position": "right",
+                "x": 316.5472102069189,
+                "y": 83.25008050110338,
+                "width": 12,
+                "height": 22
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1765443804862",
+                "position": "left",
+                "x": -3.999999953655093,
+                "y": 83.25008050110338,
+                "width": 12,
+                "height": 22
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 391.96014347323023,
+            "y": 266.6500634433537
+          },
+          "data": {
+            "color": "#909399",
+            "description": "一个日志打印文本程序",
+            "equipment_name": "utils",
+            "icon": "Tools",
+            "label": "print",
+            "params": {
+              "dict": "{\"a\":\"{{$p:/point/a/P1/speed}}\"}",
+              "log": "{{$f:start-node:inputs:input_1}}"
+            },
+            "skillInfo": {
+              "category": "skill",
+              "color": "#909399",
+              "description": "一个日志打印文本程序",
+              "equipment_name": "utils",
+              "icon": "Tools",
+              "name": "print",
+              "params": {
+                "dict": {
+                  "description": "字典数据",
+                  "mock": {},
+                  "required": true,
+                  "type": "dict"
+                },
+                "log": {
+                  "description": "字符串",
+                  "required": true,
+                  "type": "str"
+                }
+              },
+              "result_return": {},
+              "type": "print"
+            },
+            "type": "print"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "targetX": 387.9601435195751,
+        "targetY": 360.9001439444571
+      },
+      {
+        "id": "edge-1765445445914",
+        "type": "smoothstep",
+        "source": "node-1765443804862",
+        "target": "node-1765445402701",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "events": {},
+        "label": "",
+        "animated": false,
+        "style": {
+          "stroke": "#909399",
+          "strokeWidth": 2,
+          "strokeDasharray": "none"
+        },
+        "selected": false,
+        "labelStyle": {
+          "fill": "#2d3748",
+          "fontWeight": 600,
+          "fontSize": 12
+        },
+        "labelBgStyle": {
+          "fill": "#ffffff",
+          "fillOpacity": 0.9
+        },
+        "sourceNode": {
+          "id": "node-1765443804862",
+          "type": "custom",
+          "dimensions": {
+            "width": 325,
+            "height": 189
+          },
+          "computedPosition": {
+            "x": 391.96014347323023,
+            "y": 266.6500634433537,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1765443804862",
+                "position": "right",
+                "x": 316.5472102069189,
+                "y": 83.25008050110338,
+                "width": 12,
+                "height": 22
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1765443804862",
+                "position": "left",
+                "x": -3.999999953655093,
+                "y": 83.25008050110338,
+                "width": 12,
+                "height": 22
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 391.96014347323023,
+            "y": 266.6500634433537
+          },
+          "data": {
+            "color": "#909399",
+            "description": "一个日志打印文本程序",
+            "equipment_name": "utils",
+            "icon": "Tools",
+            "label": "print",
+            "params": {
+              "dict": "{\"a\":\"{{$p:/point/a/P1/speed}}\"}",
+              "log": "{{$f:start-node:inputs:input_1}}"
+            },
+            "skillInfo": {
+              "category": "skill",
+              "color": "#909399",
+              "description": "一个日志打印文本程序",
+              "equipment_name": "utils",
+              "icon": "Tools",
+              "name": "print",
+              "params": {
+                "dict": {
+                  "description": "字典数据",
+                  "mock": {},
+                  "required": true,
+                  "type": "dict"
+                },
+                "log": {
+                  "description": "字符串",
+                  "required": true,
+                  "type": "str"
+                }
+              },
+              "result_return": {},
+              "type": "print"
+            },
+            "type": "print"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "targetNode": {
+          "id": "node-1765445402701",
+          "type": "custom",
+          "dimensions": {
+            "width": 325,
+            "height": 189
+          },
+          "computedPosition": {
+            "x": 513.4959483209752,
+            "y": -32.95879236155303,
+            "z": 1000
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1765445402701",
+                "position": "right",
+                "x": 316.547821435466,
+                "y": 83.2502346852023,
+                "width": 12,
+                "height": 22
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1765445402701",
+                "position": "left",
+                "x": -4.0000226813004645,
+                "y": 83.2502346852023,
+                "width": 12,
+                "height": 22
+              }
+            ]
+          },
+          "selected": true,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 513.4959483209752,
+            "y": -32.95879236155303
+          },
+          "data": {
+            "label": "print",
+            "type": "print",
+            "params": {
+              "dict": "{\"a\":\"{{$p:/point/a/P1}}\"}",
+              "log": "{{$f:start-node:inputs:input_1}}"
+            },
+            "equipment_name": "utils",
+            "description": "一个日志打印文本程序",
+            "skillInfo": {
+              "type": "print",
+              "name": "print",
+              "description": "一个日志打印文本程序",
+              "icon": "Tools",
+              "color": "#909399",
+              "params": {
+                "dict": {
+                  "description": "字典数据",
+                  "mock": {},
+                  "required": true,
+                  "type": "dict"
+                },
+                "log": {
+                  "description": "字符串",
+                  "required": true,
+                  "type": "str"
+                }
+              },
+              "equipment_name": "utils",
+              "category": "skill",
+              "result_return": {}
+            },
+            "icon": "Tools",
+            "color": "#909399"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "sourceX": 720.5073536801492,
+        "sourceY": 360.9001439444571,
+        "targetX": 509.49592563967474,
+        "targetY": 61.29144232364927
+      },
+      {
+        "id": "edge-1765445447955",
+        "type": "smoothstep",
+        "source": "node-1765445402701",
+        "target": "end-node",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "events": {},
+        "label": "",
+        "animated": false,
+        "style": {
+          "stroke": "#909399",
+          "strokeWidth": 2,
+          "strokeDasharray": "none"
+        },
+        "selected": false,
+        "labelStyle": {
+          "fill": "#2d3748",
+          "fontWeight": 600,
+          "fontSize": 12
+        },
+        "labelBgStyle": {
+          "fill": "#ffffff",
+          "fillOpacity": 0.9
+        },
+        "sourceNode": {
+          "id": "node-1765445402701",
+          "type": "custom",
+          "dimensions": {
+            "width": 325,
+            "height": 189
+          },
+          "computedPosition": {
+            "x": 513.4959483209752,
+            "y": -32.95879236155303,
+            "z": 1000
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1765445402701",
+                "position": "right",
+                "x": 316.547821435466,
+                "y": 83.2502346852023,
+                "width": 12,
+                "height": 22
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1765445402701",
+                "position": "left",
+                "x": -4.0000226813004645,
+                "y": 83.2502346852023,
+                "width": 12,
+                "height": 22
+              }
+            ]
+          },
+          "selected": true,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 513.4959483209752,
+            "y": -32.95879236155303
+          },
+          "data": {
+            "label": "print",
+            "type": "print",
+            "params": {
+              "dict": "{\"a\":\"{{$p:/point/a/P1}}\"}",
+              "log": "{{$f:start-node:inputs:input_1}}"
+            },
+            "equipment_name": "utils",
+            "description": "一个日志打印文本程序",
+            "skillInfo": {
+              "type": "print",
+              "name": "print",
+              "description": "一个日志打印文本程序",
+              "icon": "Tools",
+              "color": "#909399",
+              "params": {
+                "dict": {
+                  "description": "字典数据",
+                  "mock": {},
+                  "required": true,
+                  "type": "dict"
+                },
+                "log": {
+                  "description": "字符串",
+                  "required": true,
+                  "type": "str"
+                }
+              },
+              "equipment_name": "utils",
+              "category": "skill",
+              "result_return": {}
+            },
+            "icon": "Tools",
+            "color": "#909399"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "targetNode": {
+          "id": "end-node",
+          "type": "end",
+          "dimensions": {
+            "width": 200,
+            "height": 75
+          },
+          "computedPosition": {
+            "x": 825,
+            "y": 208,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": null,
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "end-node",
+                "position": "left",
+                "x": -3.999999953655093,
+                "y": 26.593757612150966,
+                "width": 12,
+                "height": 22
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 825,
+            "y": 208
+          },
+          "data": {
+            "color": "#F56C6C",
+            "description": "流程的结束节点",
+            "icon": "Close",
+            "label": "结束",
+            "type": "end"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "sourceX": 842.0437697564412,
+        "sourceY": 61.29144232364927,
+        "targetX": 821.0000000463449,
+        "targetY": 245.59375761215097
+      }
+    ],
+    "timestamp": 1765445509077
+  },
+  "remark": ""
+}

@@ -1,0 +1,17 @@
+<launch>
+  <include file="$(find rosbridge_server)/launch/rosbridge_websocket.launch">
+    <arg name="port" value="9090" />
+    <arg name="topics_glob" value="[/map, /iqr/web_map, /scan, /tf, /tf_static, /odom, /move_base/status, /move_base/NavfnROS/plan, /tf2_web_republisher/*]" />
+    <arg name="services_glob" value="[/rosapi/*, /tf2_web_republisher/*]" />
+    <arg name="params_glob" value="[/robot_description]" />
+  </include>
+  <group ns="iqr_map_bridge">
+    <include file="$(find rosbridge_server)/launch/rosbridge_websocket.launch">
+      <arg name="port" value="9091" />
+      <arg name="topics_glob" value="[/map, /iqr/web_map, /scan, /tf, /tf_static, /odom, /move_base/status, /move_base/NavfnROS/plan, /tf2_web_republisher/*]" />
+      <arg name="services_glob" value="[/rosapi/*, /tf2_web_republisher/*]" />
+      <arg name="params_glob" value="[/robot_description]" />
+    </include>
+  </group>
+  <node pkg="tf2_web_republisher" type="tf2_web_republisher" name="iqr_web_tf_republisher" output="screen" />
+</launch>

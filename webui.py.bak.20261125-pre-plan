@@ -1,0 +1,1071 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""webui.py —— 网页版点位编辑 + 单步执行台（只用 Python 标准库 + rospy）。
+
+为什么不装 flask / rosbridge：车上没有这些东西，装包要联网还要 sudo。
+一个 stdlib 的 ThreadingHTTPServer 足够撑起这个界面。
+
+功能：
+  · 地图渲染（订阅 /map，裁到障碍包围盒再传，省得搬 1600 万格）
+  · 实时位姿（map -> base_link，画成箭头）
+  · 点图加点：A -> B -> C 自动成一段，落点自动成为下一段的 A
+  · 点错了能撤销、清空
+  · 单步执行：① 直行到 B  ② 倒车回 A  ③ 横移到 C，也可以整段 / 全部
+  · 急停：置位 mission.STOP，运动循环一个控制周期内就停
+
+用法：
+    python3 ~/iqr/webui.py                     # 默认 8080
+    python3 ~/iqr/webui.py --port 8088 --name loop1
+浏览器打开 http://<车IP>:8080
+
+没有任何认证，只在可信局域网里用。
+"""
+import argparse
+import base64
+import json
+import logging
+import math
+import os
+import sys
+import threading
+import time
+from collections import deque
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import urlparse
+
+import numpy as np
+import rospy
+from geometry_msgs.msg import Twist
+from nav_msgs.msg import OccupancyGrid
+from tf2_ros import Buffer, TransformListener
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import mission as M
+import static_nav as SN
+
+
+# ------------------------------------------------------------------ 全局状态
+LOG = deque(maxlen=300)
+BUSY = None            # 正在执行的动作名，None = 空闲
+PENDING = []           # 还没凑成一段的点 [(x, y), ...]
+MISSION = None
+RUNNER = None
+SNAV = None            # static_nav.StaticNav 实例（网页「直达」用）
+PUB_CMD = None
+MAP_BLOB = None        # base64 后的栅格
+MAP_INFO = None        # {ox, oy, res, w, h}
+TFB = None
+LOCK = threading.Lock()
+MB_CLIENT = None       # move_base 的 action client（只在急停时 cancel 用）
+MB_PROBE = {'alive': False, 'ts': 0.0}
+
+
+def mb_alive():
+    """move_base 节点在不在 —— 决定 ① A->B 走哪种走法。
+
+    在：① 交给 move_base（能绕障），②③ 仍然由网页自己发 /cmd_vel。
+    不在：①②③ 全用自研控制器（闭环直行 + 倒车 + PARALLEL 横移）。
+
+    move_base 和网页都会往 /cmd_vel 写，所以**任何一段开始前**都要先把
+    move_base 的旧目标 cancel 掉（mb_cancel），否则 rviz 里手点的目标会
+    和网页抢方向盘。① 段则是在 cancel 之后重新 send_goal，走的是同一条
+    action 链路，不冲突。
+
+    缓存 2 秒：/api/state 是 400ms 轮询，每次都查 master 会把 roscore 打满。
+    """
+    now = time.time()
+    if now - MB_PROBE['ts'] < 2.0:
+        return MB_PROBE['alive']
+    MB_PROBE['ts'] = now
+    try:
+        import rosgraph
+        pubs, subs, _ = rosgraph.Master('/iqr_webui_probe').getSystemState()
+        names = set()
+        topics = set()
+        for t, who in pubs:
+            topics.add(t)
+            names.update(who)
+        for _, who in subs:
+            names.update(who)
+        # 光有 /move_base 这个节点不够：进程在、但 action server 还没起
+        # （正在加载地图）或者已经僵死时，Navigator() 会 wait_for_server
+        # 卡满 20 秒，用户点了按钮以为死机。action server 一定会发
+        # /move_base/status，拿它当"真的能用"的判据。
+        MB_PROBE['alive'] = ('/move_base' in names
+                             and '/move_base/status' in topics)
+    except Exception:
+        MB_PROBE['alive'] = False
+    return MB_PROBE['alive']
+
+
+def mb_client():
+    """拿（或懒建）move_base 的 action client。失败返回 None。"""
+    global MB_CLIENT
+    if MB_CLIENT is not None:
+        return MB_CLIENT
+    try:
+        from actionlib import SimpleActionClient
+        from move_base_msgs.msg import MoveBaseAction
+        c = SimpleActionClient('move_base', MoveBaseAction)
+        if not c.wait_for_server(rospy.Duration(2.0)):
+            return None
+        MB_CLIENT = c
+    except Exception:
+        return None
+    return MB_CLIENT
+
+
+def mb_cancel(tag=''):
+    """把 move_base 当前的活跃目标取消掉。
+
+    网页要动车之前必须调一次：rviz 里点过目标、然后来网页点按钮，两边
+    同时发 /cmd_vel 就是互相盖指令，车一顿一顿地抖。
+    """
+    if not mb_alive():
+        return False
+    c = mb_client()
+    if c is None:
+        LOG.append('%smove_base 有节点但 action 连不上' % (tag or ''))
+        return False
+    try:
+        c.cancel_all_goals()
+        if tag:
+            LOG.append('%s已取消 move_base 原有目标' % tag)
+        return True
+    except Exception as e:
+        LOG.append('取消失败：%s' % e)
+        return False
+
+
+class BufHandler(logging.Handler):
+    """把 rospy 的日志顺手收一份给网页显示。"""
+
+    def emit(self, record):
+        try:
+            LOG.append('%s %s' % (time.strftime('%H:%M:%S'), record.getMessage()))
+        except Exception:
+            pass
+
+
+def attach_log_hook():
+    """rospy.init_node 会重配日志、把之前挂的 handler 清掉，
+    所以必须在 init 之后挂，否则一条 rospy.loginfo 都收不到。"""
+    # 只挂 rosout：rospy 的日志会继续往 root 传，两边都挂就会打印两遍
+    lg = logging.getLogger('rosout')
+    lg.addHandler(BufHandler())
+    lg.setLevel(logging.INFO)
+
+
+# ------------------------------------------------------------------ 地图
+def encode_map(msg):
+    """裁到障碍包围盒 + 3m 边距，编码成 1 字节/格：
+       0 = 未知（透明）  128 = 可通行  255 = 障碍
+    """
+    res = msg.info.resolution
+    w0, h0 = msg.info.width, msg.info.height
+    d = np.array(msg.data, dtype=np.int16).reshape(h0, w0)
+
+    occ = d > 50
+    ys, xs = np.where(occ)
+    if len(xs) == 0:
+        raise RuntimeError('地图里没有任何障碍格')
+    m = int(3.0 / res)
+    x0 = max(int(xs.min()) - m, 0)
+    x1 = min(int(xs.max()) + m + 1, w0)
+    y0 = max(int(ys.min()) - m, 0)
+    y1 = min(int(ys.max()) + m + 1, h0)
+
+    sub = d[y0:y1, x0:x1]
+    out = np.zeros(sub.shape, dtype=np.uint8)
+    out[sub == 0] = 128
+    out[sub > 50] = 255
+
+    info = {
+        'ox': msg.info.origin.position.x + x0 * res,
+        'oy': msg.info.origin.position.y + y0 * res,
+        'res': res,
+        'w': int(sub.shape[1]),
+        'h': int(sub.shape[0]),
+    }
+    return info, base64.b64encode(out.tobytes()).decode('ascii')
+
+
+# ------------------------------------------------------------------ 任务数据
+def axis_rad():
+    ax = MISSION.data.get('axis')
+    if not ax:
+        return None
+    return math.radians(ax['deg'])
+
+
+def seg_view():
+    """把 steps 摊平成前端好画的结构。"""
+    ax = axis_rad()
+    out = []
+    for i, s in enumerate(MISSION.steps):
+        if s.get('type') != 'rect_round':
+            continue
+        a, b = s['start'], s['end']
+        c = s.get('to', s['end'])
+        u = v = None
+        if ax is not None:
+            u = math.cos(ax) * (b[0] - a[0]) + math.sin(ax) * (b[1] - a[1])
+            v = -math.sin(ax) * (c[0] - a[0]) + math.cos(ax) * (c[1] - a[1])
+        out.append({'i': i + 1, 'a': a[:2], 'b': b[:2], 'c': c[:2],
+                    'u': u, 'v': v, 'stop': MISSION.rect_stop(s)})
+    return out
+
+
+def add_point(x, y):
+    """凑够 3 个点成一段。第 3 点是 C，它的落点自动成为下一段的 A。"""
+    PENDING.append((float(x), float(y)))
+    if len(PENDING) < 3:
+        return None
+
+    A, B, C = PENDING[0], PENDING[1], PENDING[2]
+
+    # 没定过轴向就拿第一段的 A->B 当轴向 —— B 本来就要求在同一条通道上
+    if not MISSION.data.get('axis'):
+        yaw = math.atan2(B[1] - A[1], B[0] - A[0])
+        MISSION.data['axis'] = {
+            'deg': round(math.degrees(yaw), 2),
+            'a': [round(A[0], 3), round(A[1], 3)],
+            'b': [round(B[0], 3), round(B[1], 3)],
+            'auto': True,
+        }
+        LOG.append('轴向自动取第一段 A->B：%.2f°' % MISSION.data['axis']['deg'])
+
+    r = math.radians(MISSION.data['axis']['deg'])
+    v = -math.sin(r) * (C[0] - A[0]) + math.cos(r) * (C[1] - A[1])
+    step = {
+        'type': 'rect_round',
+        'start': [round(A[0], 3), round(A[1], 3)],
+        'end': [round(B[0], 3), round(B[1], 3)],
+        'to': [round(C[0], 3), round(C[1], 3)],
+        'stop': [round(A[0] - math.sin(r) * v, 3),
+                 round(A[1] + math.cos(r) * v, 3)],
+    }
+    MISSION.append(step)
+    PENDING[:] = [tuple(step['stop'])]
+    LOG.append('加了一段：A(%.2f,%.2f) -> B(%.2f,%.2f) -> C(%.2f,%.2f)'
+               % (A + B + C))
+    return step
+
+
+# ------------------------------------------------------------------ 执行
+def ensure_runner():
+    global RUNNER
+    want_nav = mb_alive()
+
+    if RUNNER is not None:
+        # move_base 起停之后要跟着切 ① 的走法，否则要重启网页才生效
+        if bool(RUNNER.nav_default) != want_nav:
+            RUNNER.use_nav = want_nav
+            RUNNER.nav_default = want_nav
+            if want_nav and RUNNER.nav is None:
+                try:
+                    RUNNER.nav = M.Navigator()
+                except Exception as e:
+                    LOG.append('① 想交给 move_base，但它没响应（%s），'
+                               '这个段还是闭环直行' % e)
+                    RUNNER.use_nav = RUNNER.nav_default = False
+            LOG.append('① 走法切换为：%s'
+                       % ('move_base 导航（能绕障）'
+                          if RUNNER.nav_default else '闭环直行'))
+        return RUNNER
+
+    r = M.Runner(MISSION, dry_run=False, no_delay=True, use_nav=want_nav)
+    if not r.setup():
+        LOG.append('定位没就绪（拿不到 map->base_link），任务没开始')
+        return None
+    RUNNER = r
+    if want_nav and r.nav is None:
+        LOG.append('① 想要 move_base 但没连上 action，这段退回闭环直行')
+    LOG.append('① %s  ②③ 自研（倒车 / PARALLEL 横移）'
+               % ('move_base 导航（能绕障）' if (want_nav and r.nav)
+                  else '闭环直行，被挡会横移绕开'))
+    # 把直行的几个关键参数打进日志：改了 mission.py 之后，刷新页面看这一行
+    # 就知道新参数有没有生效（webui 是启动时 import 的，改完必须重启）。
+    LOG.append('直行参数：v_ref=%.2f taper=%.2f w_max=%.2f→%.2f '
+               'w_dead=%.3f 低通=%.2f 横偏滤波=%.2f 起步软放=%.2fm 舵角上限=%.0f° '
+               '（改 mission.py 后要重启 webui）'
+               % (M.STRAIGHT_V_REF, M.STRAIGHT_HEAD_TAPER,
+                  M.STRAIGHT_W_MAX, M.STRAIGHT_W_END,
+                  M.STRAIGHT_W_DEAD, M.STRAIGHT_W_FILTER,
+                  M.STRAIGHT_LAT_FILTER, M.STRAIGHT_SOFT_DIST,
+                  math.degrees(M.STRAIGHT_STEER_MAX)))
+    return r
+
+
+def run_bg(label, fn):
+    """把一个**无参**动作丢到后台线程，同一时间只允许一个。
+
+    和 run_task 的区别：run_task 会先把 M.Runner 建出来（那是往返换道那套），
+    而「直达」用的是 static_nav.StaticNav，不需要 Runner —— 所以把公共的
+    排队/急停/异常处理抽出来，两边共用。
+    """
+    global BUSY
+    with LOCK:
+        if BUSY:
+            return False, '正在执行「%s」，先等它结束或按急停' % BUSY
+        BUSY = label
+    M.STOP.clear()
+
+    def _w():
+        global BUSY
+        try:
+            fn()
+        except Exception as e:
+            LOG.append('执行出错：%s' % e)
+        finally:
+            BUSY = None
+
+    threading.Thread(target=_w, daemon=True).start()
+    return True, '已开始：%s' % label
+
+
+def run_task(label, fn):
+    """把一个动作丢到后台线程，同一时间只允许一个。"""
+    def _w():
+        r = ensure_runner()
+        if r is not None:
+            fn(r)
+    return run_bg(label, _w)
+
+
+def ensure_snav():
+    """静态导航实例（懒建）。建的时候要等 tf、拉地图，几秒。"""
+    global SNAV
+    if SNAV is not None:
+        return SNAV
+    n = SN.StaticNav()
+    if not n.setup():
+        LOG.append('静态导航没就绪：拿不到 map->base_link 或 /map')
+        return None
+    SNAV = n
+    LOG.append('静态导航就绪（直线 + 横移，不用 move_base）')
+    return n
+
+
+def do_stop():
+    M.STOP.set()
+    # move_base 在跑的话，光发零速没用 —— 它下一帧（10Hz）就盖回来了。
+    # 必须先把目标 cancel 掉，它才会停手。
+    mb_cancel('急停：')
+    t = Twist()
+    try:
+        for _ in range(20):
+            PUB_CMD.publish(t)
+            time.sleep(0.02)
+    except Exception:
+        pass
+    LOG.append('急停：已置位并连发 20 帧零速')
+
+
+# ------------------------------------------------------------------ HTTP
+class Handler(BaseHTTPRequestHandler):
+    protocol_version = 'HTTP/1.1'
+
+    def log_message(self, *a):
+        pass
+
+    def _send(self, code, body, ctype='application/json; charset=utf-8'):
+        if isinstance(body, str):
+            body = body.encode('utf-8')
+        self.send_response(code)
+        self.send_header('Content-Type', ctype)
+        self.send_header('Content-Length', str(len(body)))
+        self.send_header('Cache-Control', 'no-store')
+        self.end_headers()
+        try:
+            self.wfile.write(body)
+        except Exception:
+            pass
+
+    def _json(self, obj, code=200):
+        self._send(code, json.dumps(obj, ensure_ascii=False))
+
+    def do_GET(self):
+        p = urlparse(self.path).path
+        if p == '/':
+            return self._send(200, HTML, 'text/html; charset=utf-8')
+        if p == '/api/map':
+            if MAP_BLOB is None:
+                return self._json({'ok': False, 'why': '地图还没收到'}, 503)
+            d = dict(MAP_INFO)
+            d['data'] = MAP_BLOB
+            return self._json(d)
+        if p == '/api/state':
+            pose = None
+            try:
+                t = TFB.lookup_transform('map', 'base_link', rospy.Time(0),
+                                         rospy.Duration(0.05))
+                q = t.transform.rotation
+                yaw = math.atan2(2 * (q.w * q.z + q.x * q.y),
+                                 1 - 2 * (q.y * q.y + q.z * q.z))
+                pose = [round(t.transform.translation.x, 3),
+                        round(t.transform.translation.y, 3),
+                        round(math.degrees(yaw), 1)]
+            except Exception:
+                pose = None
+            ax = MISSION.data.get('axis')
+            n = len(PENDING)
+            mb = mb_alive()
+            return self._json({
+                'pose': pose,
+                'axis': None if not ax else ax['deg'],
+                'axis_auto': bool(ax and ax.get('auto')),
+                'pending': [[round(p[0], 3), round(p[1], 3)] for p in PENDING],
+                'segments': seg_view(),
+                'busy': BUSY,
+                'nav_mode': 'move_base' if mb else 'static',
+                'fwd_mode': 'move_base' if mb else 'static',
+                'mode_hint': ('① A→B 走 move_base（能绕障）'
+                              '· ② 倒车 / ③ 横移 用自研控制器'
+                              if mb else
+                              '①②③ 全自研：闭环直行 + 倒车 + 横移（① 被挡会横移绕开）'),
+                'expect': ['A', 'B', 'C'][min(n, 2)],
+                'name': MISSION.name,
+                'log': list(LOG)[-60:],
+            })
+        return self._send(404, 'not found', 'text/plain')
+
+    def do_POST(self):
+        p = urlparse(self.path).path
+        n = int(self.headers.get('Content-Length') or 0)
+        try:
+            body = json.loads(self.rfile.read(n) or b'{}')
+        except Exception:
+            body = {}
+
+        if p == '/api/point':
+            add_point(body.get('x', 0), body.get('y', 0))
+            return self._json({'ok': True})
+        if p == '/api/axis':
+            a, b = body.get('a'), body.get('b')
+            if a and b:
+                yaw = math.atan2(b[1] - a[1], b[0] - a[0])
+                MISSION.data['axis'] = {
+                    'deg': round(math.degrees(yaw), 2),
+                    'a': [round(a[0], 3), round(a[1], 3)],
+                    'b': [round(b[0], 3), round(b[1], 3)],
+                }
+                MISSION.save()
+                LOG.append('轴向重定为 %.2f°' % MISSION.data['axis']['deg'])
+            return self._json({'ok': True})
+        if p == '/api/undo':
+            if MISSION.steps:
+                MISSION.steps.pop()
+                MISSION.save()
+                LOG.append('撤销了最后一段，剩 %d 段' % len(MISSION.steps))
+                PENDING[:] = []
+                if MISSION.steps:
+                    PENDING.append(tuple(MISSION.rect_stop(MISSION.steps[-1])))
+            return self._json({'ok': True})
+        if p == '/api/clear':
+            MISSION.clear()
+            PENDING[:] = []
+            LOG.append('已清空（轴向保留）')
+            return self._json({'ok': True})
+        if p == '/api/stop':
+            do_stop()
+            return self._json({'ok': True})
+        if p == '/api/goto':
+            # 静态导航：把目标点拆成「沿车头直行 + 侧向横移」，不经过 move_base。
+            # go=false 只算计划（给界面预览/调试用），不动车。
+            try:
+                gx, gy = float(body['x']), float(body['y'])
+            except Exception:
+                return self._json({'ok': False, 'why': '缺 x / y'}, 400)
+            want_go = bool(body.get('go', True))
+            # go=false 只是算计划、不动车。
+            if want_go:
+                # 直达是纯自研（直行 + 横移），move_base 要是有目标得先让位，
+                # 否则两边同时写 /cmd_vel，车会一顿一顿地抖。
+                mb_cancel('直达前：')
+            nav = ensure_snav()
+            if nav is None:
+                return self._json({'ok': False,
+                                   'why': '静态导航没就绪（缺 /map 或 map->base_link）'},
+                                  503)
+            if not want_go:
+                try:
+                    return self._json({'ok': True, 'plan': nav.plan([(gx, gy)])})
+                except Exception as e:
+                    return self._json({'ok': False, 'why': str(e)}, 400)
+
+            def _go():
+                if not nav.go([(gx, gy)]):
+                    LOG.append('直达未完成')
+
+            ok, msg = run_bg('直达 (%.2f, %.2f)' % (gx, gy), _go)
+            return self._json({'ok': ok, 'msg': msg})
+        if p == '/api/run':
+            # 先清掉 rviz 里手点的目标。① 段自己会给 move_base 发新目标，
+            # 所以清完不影响；②③ 段则是纯自研，清掉才不会打架。
+            mb_cancel('段执行前：')
+            i = int(body.get('i', 1)) - 1
+            phase = body.get('phase') or None
+            if i < 0 or i >= len(MISSION.steps):
+                return self._json({'ok': False, 'why': '段号不对'}, 400)
+            step = dict(MISSION.steps[i])
+            idx = i + 1
+            want = step.get('type')
+            if want != 'rect_round':
+                return self._json({'ok': False, 'why': '这段不是往返换道'}, 400)
+
+            label = {None: '段 %d 整段' % idx, 'fwd': '段 %d 直行' % idx,
+                     'back': '段 %d 倒车' % idx,
+                     'shift': '段 %d 横移' % idx,
+                     'home': '段 %d 回 A' % idx}[phase]
+
+            def _go(r, step=step, idx=idx, phase=phase):
+                ok = r.do_rect_round(idx, step, phase=phase)
+                LOG.append('%s %s' % (label, '完成' if ok else '失败'))
+
+            ok, msg = run_task(label, _go)
+            return self._json({'ok': ok, 'msg': msg})
+        if p == '/api/runall':
+            mb_cancel('全部执行前：')
+            steps = [(i + 1, dict(s)) for i, s in enumerate(MISSION.steps)
+                     if s.get('type') == 'rect_round']
+
+            def _all(r, steps=steps):
+                for idx, st in steps:
+                    if M.STOP.is_set():
+                        LOG.append('急停，中止后续')
+                        return
+                    ok = r.do_rect_round(idx, st)
+                    LOG.append('段 %d %s' % (idx, '完成' if ok else '失败'))
+
+            ok, msg = run_task('全部执行（%d 段）' % len(steps), _all)
+            return self._json({'ok': ok, 'msg': msg})
+        return self._json({'ok': False, 'why': 'unknown'}, 404)
+
+
+# ------------------------------------------------------------------ 页面
+HTML = r"""<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>点位 / 执行台</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { font: 13px/1.5 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+         color: #1d1d1f; background: #f2f2ef; }
+  #app { display: flex; flex-direction: column; height: 100%; }
+  header { display: flex; align-items: center; gap: 10px; padding: 8px 12px;
+           background: #fff; border-bottom: 1px solid #dcdcd6; }
+  .title { font-weight: 600; font-size: 14px; margin-right: 4px; }
+  .chip { padding: 3px 9px; border-radius: 999px; background: #f0efeb;
+          color: #55554f; font-variant-numeric: tabular-nums; }
+  .chip.ok { background: #e5f3e9; color: #1f6b3a; }
+  .chip.wait { background: #fdf0d8; color: #8a5a00; }
+  .chip.run { background: #e3edfa; color: #1b4f8f; }
+  .spacer { flex: 1; }
+  button { font: inherit; padding: 5px 10px; border-radius: 6px;
+           border: 1px solid #cfcfc8; background: #fff; cursor: pointer; }
+  button:hover:not(:disabled) { border-color: #9d9d94; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  button.primary { background: #1b4f8f; border-color: #1b4f8f; color: #fff; }
+  button.danger { background: #c0392b; border-color: #c0392b; color: #fff;
+                  font-weight: 600; }
+  main { flex: 1; display: flex; min-height: 0; }
+  #view { position: relative; flex: 1; background: #e7e7e2; overflow: hidden; }
+  #cv { position: absolute; inset: 0; display: block; cursor: crosshair; }
+  #hint { position: absolute; left: 10px; bottom: 8px; color: #6b6b64;
+          background: rgba(255,255,255,.82); padding: 3px 8px; border-radius: 6px;
+          font-size: 12px; pointer-events: none; }
+  aside { width: 330px; border-left: 1px solid #dcdcd6; background: #fff;
+          display: flex; flex-direction: column; min-height: 0; }
+  aside section { padding: 10px 12px; border-bottom: 1px solid #eeeeea; }
+  aside h3 { margin: 0 0 8px; font-size: 12px; font-weight: 600; color: #6b6b64;
+             letter-spacing: .04em; }
+  .expect { padding: 8px 10px; border-radius: 8px; background: #eef4fd;
+            color: #1b4f8f; margin-bottom: 8px; }
+  .expect b { font-size: 15px; }
+  .row { display: flex; gap: 6px; }
+  .row > * { flex: 1; }
+  #segs { overflow-y: auto; }
+  .seg { border: 1px solid #e4e4de; border-radius: 8px; padding: 8px;
+         margin-bottom: 8px; }
+  .seg .hd { display: flex; justify-content: space-between; font-weight: 600;
+             margin-bottom: 3px; }
+  .seg .meta { color: #6b6b64; font-size: 12px; margin-bottom: 6px;
+               font-variant-numeric: tabular-nums; }
+  .seg .ops { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+  .seg .ops button { padding: 4px 2px; font-size: 12px; }
+  nav.tabs { display: flex; gap: 4px; margin-bottom: 8px; }
+  pre#log { margin: 0; height: 150px; overflow-y: auto; font-size: 11.5px;
+            line-height: 1.45; color: #55554f; background: #fafaf7;
+            border: 1px solid #eeeeea; border-radius: 8px; padding: 8px;
+            white-space: pre-wrap; word-break: break-all; }
+  .grow { overflow-y: auto; min-height: 0; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <span class="title">点位 / 执行台</span>
+    <span class="chip" id="cname">--</span>
+    <span class="chip" id="cpose">位姿 --</span>
+    <span class="chip" id="caxis">轴向 --</span>
+    <span class="chip" id="cbusy">空闲</span>
+    <span class="chip" id="cmode">模式 --</span>
+    <span class="spacer"></span>
+    <button id="btnAxis">重定轴向</button>
+    <button id="btnGoto" title="不绕障：把目标点拆成直行 + 横移">直达模式</button>
+    <button id="btnFit">缩放到点位</button>
+    <button id="btnMap">全图</button>
+    <button id="btnStop" class="danger">急停</button>
+  </header>
+  <main>
+    <div id="view">
+      <canvas id="cv"></canvas>
+      <div id="hint">点一下加点位（A→B→C 自动成段） · 滚轮缩放 · 按住拖动平移</div>
+    </div>
+    <aside>
+      <section>
+        <div class="expect" id="expect">下一点：<b>A</b></div>
+        <div class="row">
+          <button id="btnUndo">撤销一段</button>
+          <button id="btnClear">清空</button>
+        </div>
+      </section>
+      <section class="grow" style="padding-bottom:0">
+        <h3>段列表</h3>
+        <div id="segs"></div>
+      </section>
+      <section>
+        <div class="row" style="margin-bottom:8px">
+          <button id="btnAll" class="primary">全部执行</button>
+        </div>
+        <h3>日志</h3>
+        <pre id="log"></pre>
+      </section>
+    </aside>
+  </main>
+</div>
+<script>
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+const S = { map: null, img: null, st: null, W: 0, H: 0,
+            view: { cx: 0, cy: 0, s: 45 }, axisMode: 0, axisA: null, fits: true,
+            gotoMode: 0 };
+
+function resize(){
+  const r = cv.parentElement.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = Math.max(1, Math.round(r.width * dpr));
+  cv.height = Math.max(1, Math.round(r.height * dpr));
+  cv.style.width = r.width + 'px';
+  cv.style.height = r.height + 'px';
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  S.W = r.width; S.H = r.height;
+  draw();
+}
+window.addEventListener('resize', resize);
+
+function w2s(x, y){ return [ (x - S.view.cx) * S.view.s + S.W / 2,
+                             S.H / 2 - (y - S.view.cy) * S.view.s ]; }
+function s2w(px, py){ return [ S.view.cx + (px - S.W / 2) / S.view.s,
+                               S.view.cy - (py - S.H / 2) / S.view.s ]; }
+
+function fitMap(){
+  if (!S.map) return;
+  const m = S.map;
+  const wm = m.w * m.res, hm = m.h * m.res;
+  S.view.cx = m.ox + wm / 2;
+  S.view.cy = m.oy + hm / 2;
+  S.view.s = Math.min((S.W - 40) / Math.max(wm, .1), (S.H - 40) / Math.max(hm, .1));
+  S.fits = true;
+  draw();
+}
+
+/* 缩放到点位范围：整张图 27x23m 铺满屏幕时，1.8m 的段只有 50 像素，
+   点位全挤在一起。有段的时候默认按段的范围取景。 */
+function fitPoints(){
+  const pts = [];
+  const st = S.st;
+  if (st){
+    (st.segments || []).forEach(s => { pts.push(s.a, s.b, s.c, s.stop); });
+    (st.pending || []).forEach(p => pts.push(p));
+    if (st.pose) pts.push([st.pose[0], st.pose[1]]);
+  }
+  if (pts.length < 2) return fitMap();
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  pts.forEach(p => { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]);
+                     y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); });
+  const mgn = 2.5;
+  const wm = Math.max(x1 - x0, 1) + mgn * 2, hm = Math.max(y1 - y0, 1) + mgn * 2;
+  S.view.cx = (x0 + x1) / 2;
+  S.view.cy = (y0 + y1) / 2;
+  S.view.s = Math.min((S.W - 60) / wm, (S.H - 60) / hm, 120);
+  S.fits = false;
+  draw();
+}
+
+function dot(x, y, r, fill, stroke){
+  const p = w2s(x, y);
+  ctx.beginPath();
+  ctx.arc(p[0], p[1], r, 0, Math.PI * 2);
+  ctx.fillStyle = fill; ctx.fill();
+  if (stroke){ ctx.lineWidth = 1.5; ctx.strokeStyle = stroke; ctx.stroke(); }
+}
+function line(p, q, color, w, dash){
+  const a = w2s(p[0], p[1]), b = w2s(q[0], q[1]);
+  ctx.save();
+  ctx.setLineDash(dash || []);
+  ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
+  ctx.strokeStyle = color; ctx.lineWidth = w; ctx.stroke();
+  ctx.restore();
+}
+function label(text, x, y, color){
+  const p = w2s(x, y);
+  ctx.font = '600 12px -apple-system, "Segoe UI", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = 'rgba(255,255,255,.92)';   // 描边，压在墙上也看得清
+  ctx.strokeText(text, p[0], p[1]);
+  ctx.fillStyle = color;
+  ctx.fillText(text, p[0], p[1]);
+}
+
+function draw(){
+  ctx.clearRect(0, 0, S.W, S.H);
+  if (!S.W) return;
+
+  if (S.img && S.map){
+    const m = S.map;
+    const bl = w2s(m.ox, m.oy);
+    const wpx = m.w * m.res * S.view.s, hpx = m.h * m.res * S.view.s;
+    ctx.save();
+    ctx.translate(bl[0], bl[1]);
+    ctx.scale(1, -1);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(S.img, 0, 0, wpx, hpx);
+    ctx.restore();
+  }
+
+  const st = S.st;
+  if (st){
+    (st.segments || []).forEach(sg => {
+      line(sg.a, sg.b, 'rgba(24,95,165,.85)', 2);
+      line(sg.b, sg.a, 'rgba(133,79,11,.6)', 2, [6, 5]);
+      line(sg.a, sg.stop, 'rgba(15,110,86,.85)', 2, [2, 4]);
+      dot(sg.a[0], sg.a[1], 4, '#185fa5');
+      dot(sg.b[0], sg.b[1], 4, '#854f0b');
+      dot(sg.c[0], sg.c[1], 3.2, '#0f6e56');
+      label('A' + sg.i, sg.a[0], sg.a[1] + 0.28, '#185fa5');
+      label('B' + sg.i, sg.b[0], sg.b[1] + 0.28, '#854f0b');
+      label('C' + sg.i, sg.c[0], sg.c[1] + 0.5, '#0f6e56');
+    });
+    /* 下一段的起点就是上一段的落点，和 C 完全重合 —— 这时候只画个环，
+       别再压一个 "A" 上去，否则和 C 的标签糊成一团。 */
+    const nseg = (st.segments || []).length + 1;
+    (st.pending || []).forEach((p, i) => {
+      dot(p[0], p[1], 6, 'rgba(255,255,255,.9)', '#c0392b');
+      if (i === 0 && (st.segments || []).length > 0) return;
+      label(['A', 'B'][i] + nseg, p[0], p[1] - 0.5, '#c0392b');
+    });
+    if (S.axisA){
+      dot(S.axisA[0], S.axisA[1], 5, '#7a3ea8');
+      label('轴1', S.axisA[0], S.axisA[1] + 0.3, '#7a3ea8');
+    }
+    if (st.pose){
+      const p = st.pose, q = w2s(p[0], p[1]);
+      const yaw = p[2] * Math.PI / 180;
+      ctx.save();
+      ctx.translate(q[0], q[1]);
+      ctx.rotate(-yaw);
+      ctx.beginPath();
+      ctx.moveTo(13, 0); ctx.lineTo(-8, 7); ctx.lineTo(-4, 0); ctx.lineTo(-8, -7);
+      ctx.closePath();
+      ctx.fillStyle = '#d35400'; ctx.fill();
+      ctx.lineWidth = 1.2; ctx.strokeStyle = '#fff'; ctx.stroke();
+      ctx.restore();
+    }
+  }
+}
+
+/* ---- 交互 ---- */
+let drag = null;
+cv.addEventListener('mousedown', e => { drag = { x: e.clientX, y: e.clientY, moved: 0 }; });
+window.addEventListener('mouseup', e => {
+  if (!drag) return;
+  const moved = drag.moved;
+  drag = null;
+  if (moved > 4) return;
+  const r = cv.getBoundingClientRect();
+  const w = s2w(e.clientX - r.left, e.clientY - r.top);
+  if (S.axisMode){
+    if (!S.axisA){ S.axisA = w; }
+    else {
+      post('/api/axis', { a: S.axisA, b: w }).then(() => {
+        S.axisMode = 0; S.axisA = null; S.fits = false; refresh();
+      });
+      S.axisA = null;
+    }
+    draw();
+  } else if (S.gotoMode){
+    /* 静态导航：不绕障，直接拆成直行 + 横移。落点先给一次确认，
+       免得在画布上随手一扫就把车开出去。 */
+    const ok = confirm('直达 (' + w[0].toFixed(2) + ', ' + w[1].toFixed(2) + ') ？\n'
+                     + '只走「直线前进 + 横移」，不绕障。');
+    if (!ok) return;
+    S.gotoMode = 0;
+    post('/api/goto', { x: w[0], y: w[1], go: true }).then(r => {
+      if (!r.ok) alert(r.msg || r.why || '没开始');
+      refresh();
+    });
+  } else {
+    post('/api/point', { x: w[0], y: w[1] }).then(refresh);
+  }
+});
+window.addEventListener('mousemove', e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  drag.moved += Math.abs(dx) + Math.abs(dy);
+  S.view.cx -= dx / S.view.s;
+  S.view.cy += dy / S.view.s;
+  drag.x = e.clientX; drag.y = e.clientY;
+  S.fits = false;
+  draw();
+});
+cv.addEventListener('wheel', e => {
+  e.preventDefault();
+  const r = cv.getBoundingClientRect();
+  const before = s2w(e.clientX - r.left, e.clientY - r.top);
+  const k = e.deltaY < 0 ? 1.15 : 1 / 1.15;
+  S.view.s = Math.max(4, Math.min(400, S.view.s * k));
+  const after = s2w(e.clientX - r.left, e.clientY - r.top);
+  S.view.cx += before[0] - after[0];
+  S.view.cy += before[1] - after[1];
+  S.fits = false;
+  draw();
+}, { passive: false });
+
+/* ---- 网络 ---- */
+async function post(url, body){
+  return fetch(url, { method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify(body || {}) }).then(r => r.json());
+}
+async function loadMap(){
+  const m = await fetch('/api/map').then(r => r.json());
+  if (m.ok === false){ setTimeout(loadMap, 1000); return; }
+  S.map = m;
+  const bin = atob(m.data), n = m.w * m.h;
+  const img = document.createElement('canvas');
+  img.width = m.w; img.height = m.h;
+  const ic = img.getContext('2d');
+  const id = ic.createImageData(m.w, m.h);
+  for (let i = 0; i < n; i++){
+    const v = bin.charCodeAt(i), p = i * 4;
+    if (v === 0){ id.data[p + 3] = 0; }
+    else if (v === 255){ id.data[p] = 45; id.data[p + 1] = 45; id.data[p + 2] = 45; id.data[p + 3] = 255; }
+    else { id.data[p] = 247; id.data[p + 1] = 246; id.data[p + 2] = 241; id.data[p + 3] = 255; }
+  }
+  ic.putImageData(id, 0, 0);
+  S.img = img;
+  if (S.fits) fitMap(); else draw();
+}
+
+let lastBusy = null;
+async function refresh(){
+  const st = await fetch('/api/state').then(r => r.json());
+  S.st = st;
+  if (st.segments.length === 0 && st.pending.length > 1){ /* 保持视图 */ }
+
+  document.getElementById('cname').textContent = st.name;
+  document.getElementById('cpose').textContent = st.pose
+      ? `(${st.pose[0].toFixed(2)}, ${st.pose[1].toFixed(2)}) ${st.pose[2].toFixed(0)}°`
+      : '位姿 丢失';
+  document.getElementById('caxis').textContent = st.axis === null
+      ? '轴向 未定' : `轴向 ${st.axis.toFixed(1)}°` + (st.axis_auto ? '（自动）' : '');
+  const cb = document.getElementById('cbusy');
+  cb.textContent = st.busy ? st.busy : '空闲';
+  cb.className = 'chip ' + (st.busy ? 'run' : 'ok');
+
+  // ① 的走法：有 move_base 就交给它（能绕障），②③ 永远是自研控制器。
+  // 两套不会同时发速度 —— 网页每次动手前都会先 cancel move_base 的旧目标。
+  const nav = st.fwd_mode === 'move_base';
+  const cm = document.getElementById('cmode');
+  cm.textContent = nav ? '① move_base · ②③ 自研' : '①②③ 全自研';
+  cm.className = 'chip ' + (nav ? 'wait' : 'ok');
+  cm.title = st.mode_hint || '';
+
+  document.getElementById('expect').innerHTML = S.gotoMode
+      ? '直达模式：<b>点地图选目标</b>'
+      : (S.axisMode
+         ? (S.axisA ? '定轴向：再点第二个点' : '定轴向：点第一个点')
+         : `下一点：<b>${st.expect}</b>`);
+
+  const hint = document.getElementById('hint');
+  hint.textContent = S.gotoMode
+      ? '直达模式：点一下地图 → 沿「直线 + 横移」过去（不绕障）'
+      : (st.mode_hint
+         || '点一下加点位（A→B→C 自动成段） · 滚轮缩放 · 按住拖动平移');
+  const bg = document.getElementById('btnGoto');
+  bg.className = S.gotoMode ? 'primary' : '';
+
+  const box = document.getElementById('segs');
+  box.innerHTML = '';
+  st.segments.slice().reverse().forEach(sg => {
+    const d = document.createElement('div');
+    d.className = 'seg';
+    const u = sg.u === null ? '?' : sg.u.toFixed(2);
+    const v = sg.v === null ? '?' : sg.v.toFixed(2);
+    d.innerHTML = `<div class="hd"><span>段 ${sg.i}</span>
+        <span style="color:#6b6b64;font-weight:400">直行 ${u} / 横移 ${v}</span></div>
+      <div class="meta">A(${sg.a[0].toFixed(2)}, ${sg.a[1].toFixed(2)}) → B(${sg.b[0].toFixed(2)}, ${sg.b[1].toFixed(2)}) → C(${sg.c[0].toFixed(2)}, ${sg.c[1].toFixed(2)})</div>
+      <div class="ops">
+        <button data-i="${sg.i}" data-p="home" title="把车搬回这段的 A 点（含摆正车头）">回 A</button>
+        <button data-i="${sg.i}" data-p="fwd">直行</button>
+        <button data-i="${sg.i}" data-p="back">倒车</button>
+        <button data-i="${sg.i}" data-p="shift">横移</button>
+        <button data-i="${sg.i}" data-p="full">整段</button>
+      </div>`;
+    box.appendChild(d);
+  });
+  box.querySelectorAll('button').forEach(b => {
+    b.disabled = !!st.busy;
+    b.onclick = () => {
+      const i = b.dataset.i, p = b.dataset.p;
+      post('/api/run', { i: Number(i), phase: p === 'full' ? null : p })
+        .then(r => { if (!r.ok) alert(r.msg || r.why || '没开始'); refresh(); });
+    };
+  });
+
+  if (!S.didFit && (st.segments.length || st.pending.length)){
+    S.didFit = true;
+    fitPoints();
+  }
+
+  const lg = document.getElementById('log');
+  lg.textContent = st.log.join('\n');
+  lg.scrollTop = lg.scrollHeight;
+
+  draw();
+}
+
+document.getElementById('btnStop').onclick = () => post('/api/stop').then(refresh);
+document.getElementById('btnUndo').onclick = () => post('/api/undo').then(refresh);
+document.getElementById('btnClear').onclick = () => {
+  if (confirm('清空所有段？轴向会保留')) post('/api/clear').then(refresh);
+};
+document.getElementById('btnAll').onclick = () => {
+  if (confirm('按顺序执行全部段？')) post('/api/runall').then(r => {
+    if (!r.ok) alert(r.msg || '没开始');
+    refresh();
+  });
+};
+document.getElementById('btnFit').onclick = () => fitPoints();
+document.getElementById('btnMap').onclick = () => fitMap();
+document.getElementById('btnAxis').onclick = () => {
+  S.axisMode = S.axisMode ? 0 : 1;
+  S.axisA = null;
+  S.gotoMode = 0;
+  refresh();
+};
+document.getElementById('btnGoto').onclick = () => {
+  S.gotoMode = S.gotoMode ? 0 : 1;
+  S.axisMode = 0;
+  S.axisA = null;
+  refresh();
+};
+
+resize();
+loadMap();
+refresh();
+setInterval(refresh, 400);
+</script>
+</body>
+</html>
+"""
+
+
+# ------------------------------------------------------------------ main
+class Server(ThreadingHTTPServer):
+    daemon_threads = True
+
+    def handle_error(self, request, client_address):
+        """浏览器刷新/切页会把连接直接掐了，这是常态，别打一屏 traceback。"""
+        et = sys.exc_info()[0]
+        if et in (ConnectionResetError, BrokenPipeError, ConnectionAbortedError):
+            return
+        ThreadingHTTPServer.handle_error(self, request, client_address)
+
+
+def main():
+    global MISSION, PUB_CMD, TFB, MAP_BLOB, MAP_INFO
+
+    ap = argparse.ArgumentParser(description='网页版点位/执行台')
+    ap.add_argument('--name', default='loop1', help='任务名，读写 mission_<name>.json')
+    ap.add_argument('--port', type=int, default=8080)
+    ap.add_argument('--host', default='0.0.0.0')
+    a = ap.parse_args()
+
+    rospy.init_node('webui', anonymous=False)
+    attach_log_hook()
+    MISSION = M.Mission(a.name)
+    PUB_CMD = rospy.Publisher('/cmd_vel', Twist, queue_size=1)
+    TFB = Buffer()
+    TransformListener(TFB)
+
+    def on_map(msg):
+        global MAP_BLOB, MAP_INFO
+        try:
+            MAP_INFO, MAP_BLOB = encode_map(msg)
+            LOG.append('地图就绪：%dx%d 格（%.1f x %.1f m）'
+                       % (MAP_INFO['w'], MAP_INFO['h'],
+                          MAP_INFO['w'] * MAP_INFO['res'],
+                          MAP_INFO['h'] * MAP_INFO['res']))
+        except Exception as e:
+            LOG.append('地图解析失败：%s' % e)
+
+    # map_server 是 latched 发布，订阅上来自动收到最后一帧（latch 是发布端
+    # 的属性，rospy.Subscriber 没有这个参数）
+    rospy.Subscriber('/map', OccupancyGrid, on_map, queue_size=1)
+
+    if MISSION.steps:
+        PENDING[:] = [tuple(MISSION.rect_stop(MISSION.steps[-1]))]
+
+    srv = Server((a.host, a.port), Handler)
+    # Ctrl+C 走 rospy 的信号处理，serve_forever 不认；挂到 on_shutdown 上
+    # 才能真的退出来，否则端口一直被占着，下次启动报 Address already in use
+    rospy.on_shutdown(srv.shutdown)
+    print('=' * 56)
+    print('地图点位 / 执行台已启动')
+    print('  任务文件：%s' % MISSION.path)
+    print('  已有 %d 段' % len(MISSION.steps))
+    for ip in _ips():
+        print('  打开：http://%s:%d' % (ip, a.port))
+    print('  Ctrl+C 结束')
+    print('=' * 56)
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        rospy.signal_shutdown('webui exit')
+        srv.server_close()
+
+
+def _ips():
+    out = []
+    try:
+        import socket
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s.connect(('8.8.8.8', 80))
+        out.append(s.getsockname()[0])
+        s.close()
+    except Exception:
+        pass
+    return out or ['localhost']
+
+
+if __name__ == '__main__':
+    main()

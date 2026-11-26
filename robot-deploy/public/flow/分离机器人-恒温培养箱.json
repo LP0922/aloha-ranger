@@ -1,0 +1,5914 @@
+{
+  "name": "分离机器人-恒温培养箱",
+  "description": "转移培养皿",
+  "pid": "",
+  "created_at": "2025-12-11T16:27:32.120669",
+  "updated_at": "2025-12-11T16:37:16.648928",
+  "flow": {
+    "elements": [
+      {
+        "id": "start-node",
+        "type": "start",
+        "dimensions": {
+          "width": 204,
+          "height": 124
+        },
+        "computedPosition": {
+          "x": -799.4229277090943,
+          "y": 300.9854371963602,
+          "z": 0
+        },
+        "handleBounds": {
+          "source": [
+            {
+              "id": null,
+              "type": "source",
+              "nodeId": "start-node",
+              "position": "right",
+              "x": 196.00010357614735,
+              "y": 50.843790495273964,
+              "width": 12,
+              "height": 22
+            }
+          ],
+          "target": null
+        },
+        "selected": false,
+        "dragging": false,
+        "resizing": false,
+        "initialized": false,
+        "isParent": false,
+        "position": {
+          "x": -799.4229277090943,
+          "y": 300.9854371963602
+        },
+        "data": {
+          "_clickTimestamp": 1762938407826,
+          "_updateTimestamp": 1762938462193,
+          "color": "#67C23A",
+          "description": "流程的起始节点",
+          "icon": "CaretRight",
+          "label": "开始",
+          "skillInfo": {
+            "description": "流程的起始节点",
+            "equipment_name": "system",
+            "params": {
+              "d_location": {
+                "description": "培养箱库位：d-1;d-2",
+                "required": true,
+                "type": "str"
+              }
+            },
+            "result_return": {
+              "d_location": {
+                "description": "培养箱库位：d-1;d-2",
+                "required": true,
+                "type": "str"
+              }
+            },
+            "type": "start"
+          },
+          "type": "start"
+        },
+        "events": {},
+        "elementType": "node"
+      },
+      {
+        "id": "end-node",
+        "type": "end",
+        "dimensions": {
+          "width": 200,
+          "height": 75
+        },
+        "computedPosition": {
+          "x": 1788.3333287634955,
+          "y": 282.07764345002585,
+          "z": 0
+        },
+        "handleBounds": {
+          "source": null,
+          "target": [
+            {
+              "id": null,
+              "type": "target",
+              "nodeId": "end-node",
+              "position": "left",
+              "x": -4.0000926285758895,
+              "y": 26.593783337541538,
+              "width": 12,
+              "height": 22
+            }
+          ]
+        },
+        "selected": false,
+        "dragging": false,
+        "resizing": false,
+        "initialized": false,
+        "isParent": false,
+        "position": {
+          "x": 1788.3333287634955,
+          "y": 282.07764345002585
+        },
+        "data": {
+          "color": "#F56C6C",
+          "description": "流程的结束节点",
+          "icon": "Close",
+          "label": "结束",
+          "type": "end"
+        },
+        "events": {},
+        "elementType": "node"
+      },
+      {
+        "id": "node-1762912431447",
+        "type": "custom",
+        "dimensions": {
+          "width": 229,
+          "height": 267
+        },
+        "computedPosition": {
+          "x": -527.0001952781816,
+          "y": -26.645058309234656,
+          "z": 0
+        },
+        "handleBounds": {
+          "source": [
+            {
+              "id": null,
+              "type": "source",
+              "nodeId": "node-1762912431447",
+              "position": "right",
+              "x": 220.92714169480865,
+              "y": 122.3333093003325,
+              "width": 12,
+              "height": 22
+            }
+          ],
+          "target": [
+            {
+              "id": null,
+              "type": "target",
+              "nodeId": "node-1762912431447",
+              "position": "left",
+              "x": -4.000002725385256,
+              "y": 122.3333093003325,
+              "width": 12,
+              "height": 22
+            }
+          ]
+        },
+        "selected": false,
+        "dragging": false,
+        "resizing": false,
+        "initialized": false,
+        "isParent": false,
+        "position": {
+          "x": -527.0001952781816,
+          "y": -26.645058309234656
+        },
+        "data": {
+          "_clickTimestamp": 1762914411451,
+          "_updateTimestamp": 1762914440877,
+          "color": "#909399",
+          "description": "执行远程设备技能",
+          "equipment_name": "remote",
+          "icon": "Tools",
+          "label": "AGV去往分离机器人",
+          "params": {
+            "equ_key": "Carry_robot",
+            "key": "agv_execute_task",
+            "params": {
+              "mark_no": "stationa",
+              "task_id": 666666
+            }
+          },
+          "skillInfo": {
+            "category": "skill",
+            "color": "#909399",
+            "description": "执行远程设备技能",
+            "equipment_name": "remote",
+            "icon": "Tools",
+            "name": "remote_skill",
+            "params": {
+              "equ_key": {
+                "description": "设备key",
+                "options": [
+                  {
+                    "label": "病原微生物分离培养机器人",
+                    "value": "Separation_robot"
+                  },
+                  {
+                    "label": "生物安全实验室移动协作机器人",
+                    "value": "Carry_robot"
+                  },
+                  {
+                    "label": "废弃物处置与消毒机器人",
+                    "value": "Disinfect_robot"
+                  },
+                  {
+                    "label": "核酸提取仪",
+                    "value": "Extract_acid_device"
+                  },
+                  {
+                    "label": "核酸检测仪",
+                    "value": "Detection_acid_device"
+                  },
+                  {
+                    "label": "孔板封模机",
+                    "value": "Sealing_mold_device"
+                  },
+                  {
+                    "label": "恒温培养箱",
+                    "value": "Constant_temperature_device"
+                  },
+                  {
+                    "label": "冰箱",
+                    "value": "Refrigerator_device"
+                  },
+                  {
+                    "label": "离心机",
+                    "value": "Centrifuge_device"
+                  },
+                  {
+                    "label": "灭菌器",
+                    "value": "Sterilization_device"
+                  },
+                  {
+                    "label": "环境中控系统",
+                    "value": "Env_system_device"
+                  },
+                  {
+                    "label": "核酸提取纯化机器人",
+                    "value": "Extract_purify_robot"
+                  },
+                  {
+                    "label": "液体配制与核酸检测机器人",
+                    "value": "Prep_detect_robot"
+                  }
+                ],
+                "required": true,
+                "type": "str"
+              },
+              "key": {
+                "description": "技能名称",
+                "required": true,
+                "type": "str"
+              },
+              "params": {
+                "description": "技能参数",
+                "required": true,
+                "type": "dict"
+              }
+            },
+            "result_return": {},
+            "type": "remote_skill"
+          },
+          "type": "remote_skill"
+        },
+        "events": {},
+        "elementType": "node"
+      },
+      {
+        "id": "node-1762913031610",
+        "type": "custom",
+        "dimensions": {
+          "width": 244,
+          "height": 267
+        },
+        "computedPosition": {
+          "x": -212.00815787010174,
+          "y": 187.05338262775405,
+          "z": 0
+        },
+        "handleBounds": {
+          "source": [
+            {
+              "id": null,
+              "type": "source",
+              "nodeId": "node-1762913031610",
+              "position": "right",
+              "x": 236.00001095907905,
+              "y": 122.3333093003325,
+              "width": 12,
+              "height": 22
+            }
+          ],
+          "target": [
+            {
+              "id": null,
+              "type": "target",
+              "nodeId": "node-1762913031610",
+              "position": "left",
+              "x": -4.000032693115467,
+              "y": 122.3333093003325,
+              "width": 12,
+              "height": 22
+            }
+          ]
+        },
+        "selected": false,
+        "dragging": false,
+        "resizing": false,
+        "initialized": false,
+        "isParent": false,
+        "position": {
+          "x": -212.00815787010174,
+          "y": 187.05338262775405
+        },
+        "data": {
+          "_clickTimestamp": 1762913241287,
+          "_updateTimestamp": 1762913255303,
+          "color": "#909399",
+          "description": "执行远程设备技能",
+          "equipment_name": "remote",
+          "icon": "Tools",
+          "label": "取物料",
+          "params": {
+            "equ_key": "Carry_robot",
+            "key": "flow_start",
+            "params": {
+              "flow_name": "滑台取出培养皿",
+              "flow_params": {}
+            }
+          },
+          "skillInfo": {
+            "category": "skill",
+            "color": "#909399",
+            "description": "执行远程设备技能",
+            "equipment_name": "remote",
+            "icon": "Tools",
+            "name": "remote_skill",
+            "params": {
+              "equ_key": {
+                "description": "设备key",
+                "options": [
+                  {
+                    "label": "病原微生物分离培养机器人",
+                    "value": "Separation_robot"
+                  },
+                  {
+                    "label": "生物安全实验室移动协作机器人",
+                    "value": "Carry_robot"
+                  },
+                  {
+                    "label": "废弃物处置与消毒机器人",
+                    "value": "Disinfect_robot"
+                  },
+                  {
+                    "label": "核酸提取仪",
+                    "value": "Extract_acid_device"
+                  },
+                  {
+                    "label": "核酸检测仪",
+                    "value": "Detection_acid_device"
+                  },
+                  {
+                    "label": "孔板封模机",
+                    "value": "Sealing_mold_device"
+                  },
+                  {
+                    "label": "恒温培养箱",
+                    "value": "Constant_temperature_device"
+                  },
+                  {
+                    "label": "冰箱",
+                    "value": "Refrigerator_device"
+                  },
+                  {
+                    "label": "离心机",
+                    "value": "Centrifuge_device"
+                  },
+                  {
+                    "label": "灭菌器",
+                    "value": "Sterilization_device"
+                  },
+                  {
+                    "label": "环境中控系统",
+                    "value": "Env_system_device"
+                  },
+                  {
+                    "label": "核酸提取纯化机器人",
+                    "value": "Extract_purify_robot"
+                  },
+                  {
+                    "label": "液体配制与核酸检测机器人",
+                    "value": "Prep_detect_robot"
+                  }
+                ],
+                "required": true,
+                "type": "str"
+              },
+              "key": {
+                "description": "技能名称",
+                "required": true,
+                "type": "str"
+              },
+              "params": {
+                "description": "技能参数",
+                "required": true,
+                "type": "dict"
+              }
+            },
+            "result_return": {},
+            "type": "remote_skill"
+          },
+          "type": "remote_skill"
+        },
+        "events": {},
+        "elementType": "node"
+      },
+      {
+        "id": "node-1762914473357",
+        "type": "custom",
+        "dimensions": {
+          "width": 233,
+          "height": 267
+        },
+        "computedPosition": {
+          "x": -506.51592294883926,
+          "y": 407.72210558675886,
+          "z": 0
+        },
+        "handleBounds": {
+          "source": [
+            {
+              "id": null,
+              "type": "source",
+              "nodeId": "node-1762914473357",
+              "position": "right",
+              "x": 225.33347687412603,
+              "y": 122.33342917125334,
+              "width": 12,
+              "height": 22
+            }
+          ],
+          "target": [
+            {
+              "id": null,
+              "type": "target",
+              "nodeId": "node-1762914473357",
+              "position": "left",
+              "x": -4.000002725385256,
+              "y": 122.33342917125334,
+              "width": 12,
+              "height": 22
+            }
+          ]
+        },
+        "selected": false,
+        "dragging": false,
+        "resizing": false,
+        "initialized": false,
+        "isParent": false,
+        "position": {
+          "x": -506.51592294883926,
+          "y": 407.72210558675886
+        },
+        "data": {
+          "_clickTimestamp": 1762916139641,
+          "_updateTimestamp": 1762916142622,
+          "color": "#909399",
+          "description": "执行远程设备技能",
+          "equipment_name": "remote",
+          "icon": "Tools",
+          "label": "培养皿移出_1",
+          "params": {
+            "equ_key": "Separation_robot",
+            "key": "flow_start",
+            "params": {
+              "flow_name": "培养皿移出_1",
+              "flow_params": {}
+            }
+          },
+          "skillInfo": {
+            "category": "skill",
+            "color": "#909399",
+            "description": "执行远程设备技能",
+            "equipment_name": "remote",
+            "icon": "Tools",
+            "name": "remote_skill",
+            "params": {
+              "equ_key": {
+                "description": "设备key",
+                "options": [
+                  {
+                    "label": "病原微生物分离培养机器人",
+                    "value": "Separation_robot"
+                  },
+                  {
+                    "label": "生物安全实验室移动协作机器人",
+                    "value": "Carry_robot"
+                  },
+                  {
+                    "label": "废弃物处置与消毒机器人",
+                    "value": "Disinfect_robot"
+                  },
+                  {
+                    "label": "核酸提取仪",
+                    "value": "Extract_acid_device"
+                  },
+                  {
+                    "label": "核酸检测仪",
+                    "value": "Detection_acid_device"
+                  },
+                  {
+                    "label": "孔板封模机",
+                    "value": "Sealing_mold_device"
+                  },
+                  {
+                    "label": "恒温培养箱",
+                    "value": "Constant_temperature_device"
+                  },
+                  {
+                    "label": "冰箱",
+                    "value": "Refrigerator_device"
+                  },
+                  {
+                    "label": "离心机",
+                    "value": "Centrifuge_device"
+                  },
+                  {
+                    "label": "灭菌器",
+                    "value": "Sterilization_device"
+                  },
+                  {
+                    "label": "环境中控系统",
+                    "value": "Env_system_device"
+                  },
+                  {
+                    "label": "核酸提取纯化机器人",
+                    "value": "Extract_purify_robot"
+                  },
+                  {
+                    "label": "液体配制与核酸检测机器人",
+                    "value": "Prep_detect_robot"
+                  }
+                ],
+                "required": true,
+                "type": "str"
+              },
+              "key": {
+                "description": "技能名称",
+                "required": true,
+                "type": "str"
+              },
+              "params": {
+                "description": "技能参数",
+                "required": true,
+                "type": "dict"
+              }
+            },
+            "result_return": {},
+            "type": "remote_skill"
+          },
+          "type": "remote_skill"
+        },
+        "events": {},
+        "elementType": "node"
+      },
+      {
+        "id": "node-1762916215467",
+        "type": "custom",
+        "dimensions": {
+          "width": 233,
+          "height": 267
+        },
+        "computedPosition": {
+          "x": 432.26200293430696,
+          "y": -158.4977959447845,
+          "z": 0
+        },
+        "handleBounds": {
+          "source": [
+            {
+              "id": null,
+              "type": "source",
+              "nodeId": "node-1762916215467",
+              "position": "right",
+              "x": 225.33347687412603,
+              "y": 122.33336923579292,
+              "width": 12,
+              "height": 22
+            }
+          ],
+          "target": [
+            {
+              "id": null,
+              "type": "target",
+              "nodeId": "node-1762916215467",
+              "position": "left",
+              "x": -3.999972757655045,
+              "y": 122.33336923579292,
+              "width": 12,
+              "height": 22
+            }
+          ]
+        },
+        "selected": false,
+        "dragging": false,
+        "resizing": false,
+        "initialized": false,
+        "isParent": false,
+        "position": {
+          "x": 432.26200293430696,
+          "y": -158.4977959447845
+        },
+        "data": {
+          "_clickTimestamp": 1762916225629,
+          "_updateTimestamp": 1762916247670,
+          "color": "#909399",
+          "description": "执行远程设备技能",
+          "equipment_name": "remote",
+          "icon": "Tools",
+          "label": "滑台空载移入",
+          "params": {
+            "equ_key": "Separation_robot",
+            "key": "flow_start",
+            "params": {
+              "flow_name": "滑台空载移入",
+              "flow_params": {}
+            }
+          },
+          "skillInfo": {
+            "category": "skill",
+            "color": "#909399",
+            "description": "执行远程设备技能",
+            "equipment_name": "remote",
+            "icon": "Tools",
+            "name": "remote_skill",
+            "params": {
+              "equ_key": {
+                "description": "设备key",
+                "options": [
+                  {
+                    "label": "病原微生物分离培养机器人",
+                    "value": "Separation_robot"
+                  },
+                  {
+                    "label": "生物安全实验室移动协作机器人",
+                    "value": "Carry_robot"
+                  },
+                  {
+                    "label": "废弃物处置与消毒机器人",
+                    "value": "Disinfect_robot"
+                  },
+                  {
+                    "label": "核酸提取仪",
+                    "value": "Extract_acid_device"
+                  },
+                  {
+                    "label": "核酸检测仪",
+                    "value": "Detection_acid_device"
+                  },
+                  {
+                    "label": "孔板封模机",
+                    "value": "Sealing_mold_device"
+                  },
+                  {
+                    "label": "恒温培养箱",
+                    "value": "Constant_temperature_device"
+                  },
+                  {
+                    "label": "冰箱",
+                    "value": "Refrigerator_device"
+                  },
+                  {
+                    "label": "离心机",
+                    "value": "Centrifuge_device"
+                  },
+                  {
+                    "label": "灭菌器",
+                    "value": "Sterilization_device"
+                  },
+                  {
+                    "label": "环境中控系统",
+                    "value": "Env_system_device"
+                  },
+                  {
+                    "label": "核酸提取纯化机器人",
+                    "value": "Extract_purify_robot"
+                  },
+                  {
+                    "label": "液体配制与核酸检测机器人",
+                    "value": "Prep_detect_robot"
+                  }
+                ],
+                "required": true,
+                "type": "str"
+              },
+              "key": {
+                "description": "技能名称",
+                "required": true,
+                "type": "str"
+              },
+              "params": {
+                "description": "技能参数",
+                "required": true,
+                "type": "dict"
+              }
+            },
+            "result_return": {},
+            "type": "remote_skill"
+          },
+          "type": "remote_skill"
+        },
+        "events": {},
+        "elementType": "node"
+      },
+      {
+        "id": "node-1762916294176",
+        "type": "custom",
+        "dimensions": {
+          "width": 275,
+          "height": 225
+        },
+        "computedPosition": {
+          "x": 424.98771514591067,
+          "y": 555.114356346439,
+          "z": 0
+        },
+        "handleBounds": {
+          "source": [
+            {
+              "id": null,
+              "type": "source",
+              "nodeId": "node-1762916294176",
+              "position": "right",
+              "x": 266.66676844506986,
+              "y": 101.33336241945288,
+              "width": 12,
+              "height": 22
+            }
+          ],
+          "target": [
+            {
+              "id": null,
+              "type": "target",
+              "nodeId": "node-1762916294176",
+              "position": "left",
+              "x": -3.999972757655045,
+              "y": 101.33336241945288,
+              "width": 12,
+              "height": 22
+            }
+          ]
+        },
+        "selected": false,
+        "dragging": false,
+        "resizing": false,
+        "initialized": false,
+        "isParent": false,
+        "position": {
+          "x": 424.98771514591067,
+          "y": 555.114356346439
+        },
+        "data": {
+          "_clickTimestamp": 1762916295414,
+          "_updateTimestamp": 1762916306990,
+          "color": "#909399",
+          "description": "执行远程设备技能",
+          "equipment_name": "remote",
+          "icon": "Tools",
+          "label": "培养箱开门",
+          "params": {
+            "equ_key": "Constant_temperature_device",
+            "key": "door_on",
+            "params": {}
+          },
+          "skillInfo": {
+            "category": "skill",
+            "color": "#909399",
+            "description": "执行远程设备技能",
+            "equipment_name": "remote",
+            "icon": "Tools",
+            "name": "remote_skill",
+            "params": {
+              "equ_key": {
+                "description": "设备key",
+                "options": [
+                  {
+                    "label": "病原微生物分离培养机器人",
+                    "value": "Separation_robot"
+                  },
+                  {
+                    "label": "生物安全实验室移动协作机器人",
+                    "value": "Carry_robot"
+                  },
+                  {
+                    "label": "废弃物处置与消毒机器人",
+                    "value": "Disinfect_robot"
+                  },
+                  {
+                    "label": "核酸提取仪",
+                    "value": "Extract_acid_device"
+                  },
+                  {
+                    "label": "核酸检测仪",
+                    "value": "Detection_acid_device"
+                  },
+                  {
+                    "label": "孔板封模机",
+                    "value": "Sealing_mold_device"
+                  },
+                  {
+                    "label": "恒温培养箱",
+                    "value": "Constant_temperature_device"
+                  },
+                  {
+                    "label": "冰箱",
+                    "value": "Refrigerator_device"
+                  },
+                  {
+                    "label": "离心机",
+                    "value": "Centrifuge_device"
+                  },
+                  {
+                    "label": "灭菌器",
+                    "value": "Sterilization_device"
+                  },
+                  {
+                    "label": "环境中控系统",
+                    "value": "Env_system_device"
+                  },
+                  {
+                    "label": "核酸提取纯化机器人",
+                    "value": "Extract_purify_robot"
+                  },
+                  {
+                    "label": "液体配制与核酸检测机器人",
+                    "value": "Prep_detect_robot"
+                  }
+                ],
+                "required": true,
+                "type": "str"
+              },
+              "key": {
+                "description": "技能名称",
+                "required": true,
+                "type": "str"
+              },
+              "params": {
+                "description": "技能参数",
+                "required": true,
+                "type": "dict"
+              }
+            },
+            "result_return": {},
+            "type": "remote_skill"
+          },
+          "type": "remote_skill"
+        },
+        "events": {},
+        "elementType": "node"
+      },
+      {
+        "id": "node-1762916634457",
+        "type": "custom",
+        "dimensions": {
+          "width": 202,
+          "height": 328
+        },
+        "computedPosition": {
+          "x": 450.96595381565794,
+          "y": 157.96416188902165,
+          "z": 0
+        },
+        "handleBounds": {
+          "source": [
+            {
+              "id": null,
+              "type": "source",
+              "nodeId": "node-1762916634457",
+              "position": "right",
+              "x": 193.84386545199922,
+              "y": 153.16674730175734,
+              "width": 12,
+              "height": 22
+            }
+          ],
+          "target": [
+            {
+              "id": null,
+              "type": "target",
+              "nodeId": "node-1762916634457",
+              "position": "left",
+              "x": -3.999852886734201,
+              "y": 153.16674730175734,
+              "width": 12,
+              "height": 22
+            }
+          ]
+        },
+        "selected": false,
+        "dragging": false,
+        "resizing": false,
+        "initialized": false,
+        "isParent": false,
+        "position": {
+          "x": 450.96595381565794,
+          "y": 157.96416188902165
+        },
+        "data": {
+          "_clickTimestamp": 1762916917412,
+          "_updateTimestamp": 1762916925509,
+          "color": "#909399",
+          "delay_execution_time": 2,
+          "description": "执行远程设备技能",
+          "equipment_name": "remote",
+          "icon": "Tools",
+          "label": "AGV去往培养箱",
+          "params": {
+            "equ_key": "Carry_robot",
+            "key": "agv_execute_task",
+            "params": {
+              "mark_no": "stationd",
+              "task_id": 666666
+            }
+          },
+          "skillInfo": {
+            "category": "skill",
+            "color": "#909399",
+            "description": "执行远程设备技能",
+            "equipment_name": "remote",
+            "icon": "Tools",
+            "name": "remote_skill",
+            "params": {
+              "equ_key": {
+                "description": "设备key",
+                "options": [
+                  {
+                    "label": "病原微生物分离培养机器人",
+                    "value": "Separation_robot"
+                  },
+                  {
+                    "label": "生物安全实验室移动协作机器人",
+                    "value": "Carry_robot"
+                  },
+                  {
+                    "label": "废弃物处置与消毒机器人",
+                    "value": "Disinfect_robot"
+                  },
+                  {
+                    "label": "核酸提取仪",
+                    "value": "Extract_acid_device"
+                  },
+                  {
+                    "label": "核酸检测仪",
+                    "value": "Detection_acid_device"
+                  },
+                  {
+                    "label": "孔板封模机",
+                    "value": "Sealing_mold_device"
+                  },
+                  {
+                    "label": "恒温培养箱",
+                    "value": "Constant_temperature_device"
+                  },
+                  {
+                    "label": "冰箱",
+                    "value": "Refrigerator_device"
+                  },
+                  {
+                    "label": "离心机",
+                    "value": "Centrifuge_device"
+                  },
+                  {
+                    "label": "灭菌器",
+                    "value": "Sterilization_device"
+                  },
+                  {
+                    "label": "环境中控系统",
+                    "value": "Env_system_device"
+                  },
+                  {
+                    "label": "核酸提取纯化机器人",
+                    "value": "Extract_purify_robot"
+                  },
+                  {
+                    "label": "液体配制与核酸检测机器人",
+                    "value": "Prep_detect_robot"
+                  }
+                ],
+                "required": true,
+                "type": "str"
+              },
+              "key": {
+                "description": "技能名称",
+                "required": true,
+                "type": "str"
+              },
+              "params": {
+                "description": "技能参数",
+                "required": true,
+                "type": "dict"
+              }
+            },
+            "result_return": {},
+            "type": "remote_skill"
+          },
+          "timeout_time": null,
+          "type": "remote_skill"
+        },
+        "events": {},
+        "elementType": "node"
+      },
+      {
+        "id": "node-1762916983504",
+        "type": "custom",
+        "dimensions": {
+          "width": 365,
+          "height": 203
+        },
+        "computedPosition": {
+          "x": 763.3000331563551,
+          "y": 218.0401475945598,
+          "z": 0
+        },
+        "handleBounds": {
+          "source": [
+            {
+              "id": null,
+              "type": "source",
+              "nodeId": "node-1762916983504",
+              "position": "right",
+              "x": 356.50019420239937,
+              "y": 90.58333823813176,
+              "width": 12,
+              "height": 22
+            }
+          ],
+          "target": [
+            {
+              "id": null,
+              "type": "target",
+              "nodeId": "node-1762916983504",
+              "position": "left",
+              "x": -3.999852886734201,
+              "y": 90.58333823813176,
+              "width": 12,
+              "height": 22
+            }
+          ]
+        },
+        "selected": false,
+        "dragging": false,
+        "resizing": false,
+        "initialized": false,
+        "isParent": false,
+        "position": {
+          "x": 763.3000331563551,
+          "y": 218.0401475945598
+        },
+        "data": {
+          "_clickTimestamp": 1762917093823,
+          "_updateTimestamp": 1762917112973,
+          "color": "#909399",
+          "description": "执行远程设备技能",
+          "equipment_name": "remote",
+          "icon": "Tools",
+          "label": "放入培养皿",
+          "params": {
+            "equ_key": "Carry_robot",
+            "key": "flow_start",
+            "params": "{\"flow_name\":\"恒温培养箱放入\",\"flow_params\":{\"num\":\"{{$f:start-node:inputs:d_location}}\"}}"
+          },
+          "skillInfo": {
+            "category": "skill",
+            "color": "#909399",
+            "description": "执行远程设备技能",
+            "equipment_name": "remote",
+            "icon": "Tools",
+            "name": "remote_skill",
+            "params": {
+              "equ_key": {
+                "description": "设备key",
+                "options": [
+                  {
+                    "label": "病原微生物分离培养机器人",
+                    "value": "Separation_robot"
+                  },
+                  {
+                    "label": "生物安全实验室移动协作机器人",
+                    "value": "Carry_robot"
+                  },
+                  {
+                    "label": "废弃物处置与消毒机器人",
+                    "value": "Disinfect_robot"
+                  },
+                  {
+                    "label": "核酸提取仪",
+                    "value": "Extract_acid_device"
+                  },
+                  {
+                    "label": "核酸检测仪",
+                    "value": "Detection_acid_device"
+                  },
+                  {
+                    "label": "孔板封模机",
+                    "value": "Sealing_mold_device"
+                  },
+                  {
+                    "label": "恒温培养箱",
+                    "value": "Constant_temperature_device"
+                  },
+                  {
+                    "label": "冰箱",
+                    "value": "Refrigerator_device"
+                  },
+                  {
+                    "label": "离心机",
+                    "value": "Centrifuge_device"
+                  },
+                  {
+                    "label": "灭菌器",
+                    "value": "Sterilization_device"
+                  },
+                  {
+                    "label": "环境中控系统",
+                    "value": "Env_system_device"
+                  },
+                  {
+                    "label": "核酸提取纯化机器人",
+                    "value": "Extract_purify_robot"
+                  },
+                  {
+                    "label": "液体配制与核酸检测机器人",
+                    "value": "Prep_detect_robot"
+                  }
+                ],
+                "required": true,
+                "type": "str"
+              },
+              "key": {
+                "description": "技能名称",
+                "required": true,
+                "type": "str"
+              },
+              "params": {
+                "description": "技能参数",
+                "required": true,
+                "type": "dict"
+              }
+            },
+            "result_return": {},
+            "type": "remote_skill"
+          },
+          "type": "remote_skill"
+        },
+        "events": {},
+        "elementType": "node"
+      },
+      {
+        "id": "node-1762917204145",
+        "type": "custom",
+        "dimensions": {
+          "width": 202,
+          "height": 267
+        },
+        "computedPosition": {
+          "x": 1186.512034014613,
+          "y": 185.95775377764699,
+          "z": 0
+        },
+        "handleBounds": {
+          "source": [
+            {
+              "id": null,
+              "type": "source",
+              "nodeId": "node-1762917204145",
+              "position": "right",
+              "x": 193.8441051938409,
+              "y": 122.33342917125334,
+              "width": 12,
+              "height": 22
+            }
+          ],
+          "target": [
+            {
+              "id": null,
+              "type": "target",
+              "nodeId": "node-1762917204145",
+              "position": "left",
+              "x": -3.999852886734201,
+              "y": 122.33342917125334,
+              "width": 12,
+              "height": 22
+            }
+          ]
+        },
+        "selected": false,
+        "dragging": false,
+        "resizing": false,
+        "initialized": false,
+        "isParent": false,
+        "position": {
+          "x": 1186.512034014613,
+          "y": 185.95775377764699
+        },
+        "data": {
+          "_clickTimestamp": 1762917218418,
+          "_updateTimestamp": 1762917247639,
+          "color": "#909399",
+          "description": "执行远程设备技能",
+          "equipment_name": "remote",
+          "icon": "Tools",
+          "label": "AGV去往等待区",
+          "params": {
+            "equ_key": "Carry_robot",
+            "key": "agv_execute_task",
+            "params": {
+              "mark_no": "stationa",
+              "task_id": 666666
+            }
+          },
+          "skillInfo": {
+            "category": "skill",
+            "color": "#909399",
+            "description": "执行远程设备技能",
+            "equipment_name": "remote",
+            "icon": "Tools",
+            "name": "remote_skill",
+            "params": {
+              "equ_key": {
+                "description": "设备key",
+                "options": [
+                  {
+                    "label": "病原微生物分离培养机器人",
+                    "value": "Separation_robot"
+                  },
+                  {
+                    "label": "生物安全实验室移动协作机器人",
+                    "value": "Carry_robot"
+                  },
+                  {
+                    "label": "废弃物处置与消毒机器人",
+                    "value": "Disinfect_robot"
+                  },
+                  {
+                    "label": "核酸提取仪",
+                    "value": "Extract_acid_device"
+                  },
+                  {
+                    "label": "核酸检测仪",
+                    "value": "Detection_acid_device"
+                  },
+                  {
+                    "label": "孔板封模机",
+                    "value": "Sealing_mold_device"
+                  },
+                  {
+                    "label": "恒温培养箱",
+                    "value": "Constant_temperature_device"
+                  },
+                  {
+                    "label": "冰箱",
+                    "value": "Refrigerator_device"
+                  },
+                  {
+                    "label": "离心机",
+                    "value": "Centrifuge_device"
+                  },
+                  {
+                    "label": "灭菌器",
+                    "value": "Sterilization_device"
+                  },
+                  {
+                    "label": "环境中控系统",
+                    "value": "Env_system_device"
+                  },
+                  {
+                    "label": "核酸提取纯化机器人",
+                    "value": "Extract_purify_robot"
+                  },
+                  {
+                    "label": "液体配制与核酸检测机器人",
+                    "value": "Prep_detect_robot"
+                  }
+                ],
+                "required": true,
+                "type": "str"
+              },
+              "key": {
+                "description": "技能名称",
+                "required": true,
+                "type": "str"
+              },
+              "params": {
+                "description": "技能参数",
+                "required": true,
+                "type": "dict"
+              }
+            },
+            "result_return": {},
+            "type": "remote_skill"
+          },
+          "type": "remote_skill"
+        },
+        "events": {},
+        "elementType": "node"
+      },
+      {
+        "id": "node-1762917269578",
+        "type": "custom",
+        "dimensions": {
+          "width": 275,
+          "height": 225
+        },
+        "computedPosition": {
+          "x": 1457.1260791469495,
+          "y": 206.77913782780584,
+          "z": 0
+        },
+        "handleBounds": {
+          "source": [
+            {
+              "id": null,
+              "type": "source",
+              "nodeId": "node-1762917269578",
+              "position": "right",
+              "x": 266.66676844506986,
+              "y": 101.33336241945288,
+              "width": 12,
+              "height": 22
+            }
+          ],
+          "target": [
+            {
+              "id": null,
+              "type": "target",
+              "nodeId": "node-1762917269578",
+              "position": "left",
+              "x": -3.999852886734201,
+              "y": 101.33336241945288,
+              "width": 12,
+              "height": 22
+            }
+          ]
+        },
+        "selected": false,
+        "dragging": false,
+        "resizing": false,
+        "initialized": false,
+        "isParent": false,
+        "position": {
+          "x": 1457.1260791469495,
+          "y": 206.77913782780584
+        },
+        "data": {
+          "_clickTimestamp": 1765441309782,
+          "_updateTimestamp": 1765441321046,
+          "color": "#909399",
+          "description": "执行远程设备技能",
+          "equipment_name": "remote",
+          "icon": "Tools",
+          "label": "培养箱关门",
+          "params": {
+            "equ_key": "Constant_temperature_device",
+            "key": "door_off",
+            "params": {}
+          },
+          "skillInfo": {
+            "category": "skill",
+            "color": "#909399",
+            "description": "执行远程设备技能",
+            "equipment_name": "remote",
+            "icon": "Tools",
+            "name": "remote_skill",
+            "params": {
+              "equ_key": {
+                "description": "设备key",
+                "options": [
+                  {
+                    "label": "病原微生物分离培养机器人",
+                    "value": "Separation_robot"
+                  },
+                  {
+                    "label": "生物安全实验室移动协作机器人",
+                    "value": "Carry_robot"
+                  },
+                  {
+                    "label": "废弃物处置与消毒机器人",
+                    "value": "Disinfect_robot"
+                  },
+                  {
+                    "label": "核酸提取仪",
+                    "value": "Extract_acid_device"
+                  },
+                  {
+                    "label": "核酸检测仪",
+                    "value": "Detection_acid_device"
+                  },
+                  {
+                    "label": "孔板封模机",
+                    "value": "Sealing_mold_device"
+                  },
+                  {
+                    "label": "恒温培养箱",
+                    "value": "Constant_temperature_device"
+                  },
+                  {
+                    "label": "冰箱",
+                    "value": "Refrigerator_device"
+                  },
+                  {
+                    "label": "离心机",
+                    "value": "Centrifuge_device"
+                  },
+                  {
+                    "label": "灭菌器",
+                    "value": "Sterilization_device"
+                  },
+                  {
+                    "label": "环境中控系统",
+                    "value": "Env_system_device"
+                  },
+                  {
+                    "label": "核酸提取纯化机器人",
+                    "value": "Extract_purify_robot"
+                  },
+                  {
+                    "label": "液体配制与核酸检测机器人",
+                    "value": "Prep_detect_robot"
+                  }
+                ],
+                "required": true,
+                "type": "str"
+              },
+              "key": {
+                "description": "技能名称",
+                "required": true,
+                "type": "str"
+              },
+              "params": {
+                "description": "技能参数",
+                "required": true,
+                "type": "dict"
+              }
+            },
+            "result_return": {},
+            "type": "remote_skill"
+          },
+          "type": "remote_skill"
+        },
+        "events": {},
+        "elementType": "node"
+      },
+      {
+        "id": "node-1765442174029",
+        "type": "custom",
+        "dimensions": {
+          "width": 223,
+          "height": 267
+        },
+        "computedPosition": {
+          "x": 88.8458184089118,
+          "y": 188.55383905403727,
+          "z": 1000
+        },
+        "handleBounds": {
+          "source": [
+            {
+              "id": null,
+              "type": "source",
+              "nodeId": "node-1765442174029",
+              "position": "right",
+              "x": 214.66638754076936,
+              "y": 122.33319289775265,
+              "width": 12,
+              "height": 22
+            }
+          ],
+          "target": [
+            {
+              "id": null,
+              "type": "target",
+              "nodeId": "node-1765442174029",
+              "position": "left",
+              "x": -4.000048246855112,
+              "y": 122.33319289775265,
+              "width": 12,
+              "height": 22
+            }
+          ]
+        },
+        "selected": true,
+        "dragging": false,
+        "resizing": false,
+        "initialized": false,
+        "isParent": false,
+        "position": {
+          "x": 88.8458184089118,
+          "y": 188.55383905403727
+        },
+        "data": {
+          "label": "remote_skill",
+          "type": "remote_skill",
+          "params": {
+            "equ_key": "Carry_robot",
+            "key": "agv_execute_task",
+            "params": {
+              "mark_no": "station_wait",
+              "task_id": 666666
+            }
+          },
+          "equipment_name": "remote",
+          "description": "执行远程设备技能",
+          "skillInfo": {
+            "type": "remote_skill",
+            "name": "remote_skill",
+            "description": "执行远程设备技能",
+            "icon": "Tools",
+            "color": "#909399",
+            "params": {
+              "equ_key": {
+                "description": "设备key",
+                "options": [
+                  {
+                    "label": "病原微生物分离培养机器人",
+                    "value": "Separation_robot"
+                  },
+                  {
+                    "label": "生物安全实验室移动协作机器人",
+                    "value": "Carry_robot"
+                  },
+                  {
+                    "label": "废弃物处置与消毒机器人",
+                    "value": "Disinfect_robot"
+                  },
+                  {
+                    "label": "核酸提取仪",
+                    "value": "Extract_acid_device"
+                  },
+                  {
+                    "label": "核酸检测仪",
+                    "value": "Detection_acid_device"
+                  },
+                  {
+                    "label": "孔板封模机",
+                    "value": "Sealing_mold_device"
+                  },
+                  {
+                    "label": "恒温培养箱",
+                    "value": "Constant_temperature_device"
+                  },
+                  {
+                    "label": "冰箱",
+                    "value": "Refrigerator_device"
+                  },
+                  {
+                    "label": "离心机",
+                    "value": "Centrifuge_device"
+                  },
+                  {
+                    "label": "灭菌器",
+                    "value": "Sterilization_device"
+                  },
+                  {
+                    "label": "环境中控系统",
+                    "value": "Env_system_device"
+                  },
+                  {
+                    "label": "核酸提取纯化机器人",
+                    "value": "Extract_purify_robot"
+                  },
+                  {
+                    "label": "液体配制与核酸检测机器人",
+                    "value": "Prep_detect_robot"
+                  }
+                ],
+                "required": true,
+                "type": "str"
+              },
+              "key": {
+                "description": "技能名称",
+                "required": true,
+                "type": "str"
+              },
+              "params": {
+                "description": "技能参数",
+                "required": true,
+                "type": "dict"
+              }
+            },
+            "equipment_name": "remote",
+            "category": "skill",
+            "result_return": {}
+          },
+          "icon": "Tools",
+          "color": "#909399"
+        },
+        "events": {},
+        "elementType": "node"
+      },
+      {
+        "id": "edge-1762912461948",
+        "type": "smoothstep",
+        "source": "start-node",
+        "target": "node-1762912431447",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "events": {},
+        "label": "",
+        "animated": false,
+        "labelBgStyle": {
+          "fill": "#ffffff",
+          "fillOpacity": 0.9
+        },
+        "labelStyle": {
+          "fill": "#2d3748",
+          "fontSize": 12,
+          "fontWeight": 600
+        },
+        "selected": false,
+        "sourceNode": {
+          "id": "start-node",
+          "type": "start",
+          "dimensions": {
+            "width": 204,
+            "height": 124
+          },
+          "computedPosition": {
+            "x": -799.4229277090943,
+            "y": 300.9854371963602,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "start-node",
+                "position": "right",
+                "x": 196.00010357614735,
+                "y": 50.843790495273964,
+                "width": 12,
+                "height": 22
+              }
+            ],
+            "target": null
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": -799.4229277090943,
+            "y": 300.9854371963602
+          },
+          "data": {
+            "_clickTimestamp": 1762938407826,
+            "_updateTimestamp": 1762938462193,
+            "color": "#67C23A",
+            "description": "流程的起始节点",
+            "icon": "CaretRight",
+            "label": "开始",
+            "skillInfo": {
+              "description": "流程的起始节点",
+              "equipment_name": "system",
+              "params": {
+                "d_location": {
+                  "description": "培养箱库位：d-1;d-2",
+                  "required": true,
+                  "type": "str"
+                }
+              },
+              "result_return": {
+                "d_location": {
+                  "description": "培养箱库位：d-1;d-2",
+                  "required": true,
+                  "type": "str"
+                }
+              },
+              "type": "start"
+            },
+            "type": "start"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "sourceX": -591.422824132947,
+        "sourceY": 362.8292276916342,
+        "style": {
+          "stroke": "#909399",
+          "strokeDasharray": "none",
+          "strokeWidth": 2
+        },
+        "targetNode": {
+          "id": "node-1762912431447",
+          "type": "custom",
+          "dimensions": {
+            "width": 229,
+            "height": 267
+          },
+          "computedPosition": {
+            "x": -527.0001952781816,
+            "y": -26.645058309234656,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1762912431447",
+                "position": "right",
+                "x": 220.92714169480865,
+                "y": 122.3333093003325,
+                "width": 12,
+                "height": 22
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1762912431447",
+                "position": "left",
+                "x": -4.000002725385256,
+                "y": 122.3333093003325,
+                "width": 12,
+                "height": 22
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": -527.0001952781816,
+            "y": -26.645058309234656
+          },
+          "data": {
+            "_clickTimestamp": 1762914411451,
+            "_updateTimestamp": 1762914440877,
+            "color": "#909399",
+            "description": "执行远程设备技能",
+            "equipment_name": "remote",
+            "icon": "Tools",
+            "label": "AGV去往分离机器人",
+            "params": {
+              "equ_key": "Carry_robot",
+              "key": "agv_execute_task",
+              "params": {
+                "mark_no": "stationa",
+                "task_id": 666666
+              }
+            },
+            "skillInfo": {
+              "category": "skill",
+              "color": "#909399",
+              "description": "执行远程设备技能",
+              "equipment_name": "remote",
+              "icon": "Tools",
+              "name": "remote_skill",
+              "params": {
+                "equ_key": {
+                  "description": "设备key",
+                  "options": [
+                    {
+                      "label": "病原微生物分离培养机器人",
+                      "value": "Separation_robot"
+                    },
+                    {
+                      "label": "生物安全实验室移动协作机器人",
+                      "value": "Carry_robot"
+                    },
+                    {
+                      "label": "废弃物处置与消毒机器人",
+                      "value": "Disinfect_robot"
+                    },
+                    {
+                      "label": "核酸提取仪",
+                      "value": "Extract_acid_device"
+                    },
+                    {
+                      "label": "核酸检测仪",
+                      "value": "Detection_acid_device"
+                    },
+                    {
+                      "label": "孔板封模机",
+                      "value": "Sealing_mold_device"
+                    },
+                    {
+                      "label": "恒温培养箱",
+                      "value": "Constant_temperature_device"
+                    },
+                    {
+                      "label": "冰箱",
+                      "value": "Refrigerator_device"
+                    },
+                    {
+                      "label": "离心机",
+                      "value": "Centrifuge_device"
+                    },
+                    {
+                      "label": "灭菌器",
+                      "value": "Sterilization_device"
+                    },
+                    {
+                      "label": "环境中控系统",
+                      "value": "Env_system_device"
+                    },
+                    {
+                      "label": "核酸提取纯化机器人",
+                      "value": "Extract_purify_robot"
+                    },
+                    {
+                      "label": "液体配制与核酸检测机器人",
+                      "value": "Prep_detect_robot"
+                    }
+                  ],
+                  "required": true,
+                  "type": "str"
+                },
+                "key": {
+                  "description": "技能名称",
+                  "required": true,
+                  "type": "str"
+                },
+                "params": {
+                  "description": "技能参数",
+                  "required": true,
+                  "type": "dict"
+                }
+              },
+              "result_return": {},
+              "type": "remote_skill"
+            },
+            "type": "remote_skill"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "targetX": -531.0001980035669,
+        "targetY": 106.68825099109785
+      },
+      {
+        "id": "edge-1762914498357",
+        "type": "smoothstep",
+        "source": "start-node",
+        "target": "node-1762914473357",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "events": {},
+        "label": "",
+        "animated": false,
+        "labelBgStyle": {
+          "fill": "#ffffff",
+          "fillOpacity": 0.9
+        },
+        "labelStyle": {
+          "fill": "#2d3748",
+          "fontSize": 12,
+          "fontWeight": 600
+        },
+        "selected": false,
+        "sourceNode": {
+          "id": "start-node",
+          "type": "start",
+          "dimensions": {
+            "width": 204,
+            "height": 124
+          },
+          "computedPosition": {
+            "x": -799.4229277090943,
+            "y": 300.9854371963602,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "start-node",
+                "position": "right",
+                "x": 196.00010357614735,
+                "y": 50.843790495273964,
+                "width": 12,
+                "height": 22
+              }
+            ],
+            "target": null
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": -799.4229277090943,
+            "y": 300.9854371963602
+          },
+          "data": {
+            "_clickTimestamp": 1762938407826,
+            "_updateTimestamp": 1762938462193,
+            "color": "#67C23A",
+            "description": "流程的起始节点",
+            "icon": "CaretRight",
+            "label": "开始",
+            "skillInfo": {
+              "description": "流程的起始节点",
+              "equipment_name": "system",
+              "params": {
+                "d_location": {
+                  "description": "培养箱库位：d-1;d-2",
+                  "required": true,
+                  "type": "str"
+                }
+              },
+              "result_return": {
+                "d_location": {
+                  "description": "培养箱库位：d-1;d-2",
+                  "required": true,
+                  "type": "str"
+                }
+              },
+              "type": "start"
+            },
+            "type": "start"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "sourceX": -591.422824132947,
+        "sourceY": 362.8292276916342,
+        "style": {
+          "stroke": "#909399",
+          "strokeDasharray": "none",
+          "strokeWidth": 2
+        },
+        "targetNode": {
+          "id": "node-1762914473357",
+          "type": "custom",
+          "dimensions": {
+            "width": 233,
+            "height": 267
+          },
+          "computedPosition": {
+            "x": -506.51592294883926,
+            "y": 407.72210558675886,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1762914473357",
+                "position": "right",
+                "x": 225.33347687412603,
+                "y": 122.33342917125334,
+                "width": 12,
+                "height": 22
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1762914473357",
+                "position": "left",
+                "x": -4.000002725385256,
+                "y": 122.33342917125334,
+                "width": 12,
+                "height": 22
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": -506.51592294883926,
+            "y": 407.72210558675886
+          },
+          "data": {
+            "_clickTimestamp": 1762916139641,
+            "_updateTimestamp": 1762916142622,
+            "color": "#909399",
+            "description": "执行远程设备技能",
+            "equipment_name": "remote",
+            "icon": "Tools",
+            "label": "培养皿移出_1",
+            "params": {
+              "equ_key": "Separation_robot",
+              "key": "flow_start",
+              "params": {
+                "flow_name": "培养皿移出_1",
+                "flow_params": {}
+              }
+            },
+            "skillInfo": {
+              "category": "skill",
+              "color": "#909399",
+              "description": "执行远程设备技能",
+              "equipment_name": "remote",
+              "icon": "Tools",
+              "name": "remote_skill",
+              "params": {
+                "equ_key": {
+                  "description": "设备key",
+                  "options": [
+                    {
+                      "label": "病原微生物分离培养机器人",
+                      "value": "Separation_robot"
+                    },
+                    {
+                      "label": "生物安全实验室移动协作机器人",
+                      "value": "Carry_robot"
+                    },
+                    {
+                      "label": "废弃物处置与消毒机器人",
+                      "value": "Disinfect_robot"
+                    },
+                    {
+                      "label": "核酸提取仪",
+                      "value": "Extract_acid_device"
+                    },
+                    {
+                      "label": "核酸检测仪",
+                      "value": "Detection_acid_device"
+                    },
+                    {
+                      "label": "孔板封模机",
+                      "value": "Sealing_mold_device"
+                    },
+                    {
+                      "label": "恒温培养箱",
+                      "value": "Constant_temperature_device"
+                    },
+                    {
+                      "label": "冰箱",
+                      "value": "Refrigerator_device"
+                    },
+                    {
+                      "label": "离心机",
+                      "value": "Centrifuge_device"
+                    },
+                    {
+                      "label": "灭菌器",
+                      "value": "Sterilization_device"
+                    },
+                    {
+                      "label": "环境中控系统",
+                      "value": "Env_system_device"
+                    },
+                    {
+                      "label": "核酸提取纯化机器人",
+                      "value": "Extract_purify_robot"
+                    },
+                    {
+                      "label": "液体配制与核酸检测机器人",
+                      "value": "Prep_detect_robot"
+                    }
+                  ],
+                  "required": true,
+                  "type": "str"
+                },
+                "key": {
+                  "description": "技能名称",
+                  "required": true,
+                  "type": "str"
+                },
+                "params": {
+                  "description": "技能参数",
+                  "required": true,
+                  "type": "dict"
+                }
+              },
+              "result_return": {},
+              "type": "remote_skill"
+            },
+            "type": "remote_skill"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "targetX": -510.5159256742245,
+        "targetY": 541.0555347580122
+      },
+      {
+        "id": "edge-1762916198599",
+        "type": "smoothstep",
+        "source": "node-1762912431447",
+        "target": "node-1762913031610",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "events": {},
+        "label": "",
+        "animated": false,
+        "labelBgStyle": {
+          "fill": "#ffffff",
+          "fillOpacity": 0.9
+        },
+        "labelStyle": {
+          "fill": "#2d3748",
+          "fontSize": 12,
+          "fontWeight": 600
+        },
+        "selected": false,
+        "sourceNode": {
+          "id": "node-1762912431447",
+          "type": "custom",
+          "dimensions": {
+            "width": 229,
+            "height": 267
+          },
+          "computedPosition": {
+            "x": -527.0001952781816,
+            "y": -26.645058309234656,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1762912431447",
+                "position": "right",
+                "x": 220.92714169480865,
+                "y": 122.3333093003325,
+                "width": 12,
+                "height": 22
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1762912431447",
+                "position": "left",
+                "x": -4.000002725385256,
+                "y": 122.3333093003325,
+                "width": 12,
+                "height": 22
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": -527.0001952781816,
+            "y": -26.645058309234656
+          },
+          "data": {
+            "_clickTimestamp": 1762914411451,
+            "_updateTimestamp": 1762914440877,
+            "color": "#909399",
+            "description": "执行远程设备技能",
+            "equipment_name": "remote",
+            "icon": "Tools",
+            "label": "AGV去往分离机器人",
+            "params": {
+              "equ_key": "Carry_robot",
+              "key": "agv_execute_task",
+              "params": {
+                "mark_no": "stationa",
+                "task_id": 666666
+              }
+            },
+            "skillInfo": {
+              "category": "skill",
+              "color": "#909399",
+              "description": "执行远程设备技能",
+              "equipment_name": "remote",
+              "icon": "Tools",
+              "name": "remote_skill",
+              "params": {
+                "equ_key": {
+                  "description": "设备key",
+                  "options": [
+                    {
+                      "label": "病原微生物分离培养机器人",
+                      "value": "Separation_robot"
+                    },
+                    {
+                      "label": "生物安全实验室移动协作机器人",
+                      "value": "Carry_robot"
+                    },
+                    {
+                      "label": "废弃物处置与消毒机器人",
+                      "value": "Disinfect_robot"
+                    },
+                    {
+                      "label": "核酸提取仪",
+                      "value": "Extract_acid_device"
+                    },
+                    {
+                      "label": "核酸检测仪",
+                      "value": "Detection_acid_device"
+                    },
+                    {
+                      "label": "孔板封模机",
+                      "value": "Sealing_mold_device"
+                    },
+                    {
+                      "label": "恒温培养箱",
+                      "value": "Constant_temperature_device"
+                    },
+                    {
+                      "label": "冰箱",
+                      "value": "Refrigerator_device"
+                    },
+                    {
+                      "label": "离心机",
+                      "value": "Centrifuge_device"
+                    },
+                    {
+                      "label": "灭菌器",
+                      "value": "Sterilization_device"
+                    },
+                    {
+                      "label": "环境中控系统",
+                      "value": "Env_system_device"
+                    },
+                    {
+                      "label": "核酸提取纯化机器人",
+                      "value": "Extract_purify_robot"
+                    },
+                    {
+                      "label": "液体配制与核酸检测机器人",
+                      "value": "Prep_detect_robot"
+                    }
+                  ],
+                  "required": true,
+                  "type": "str"
+                },
+                "key": {
+                  "description": "技能名称",
+                  "required": true,
+                  "type": "str"
+                },
+                "params": {
+                  "description": "技能参数",
+                  "required": true,
+                  "type": "dict"
+                }
+              },
+              "result_return": {},
+              "type": "remote_skill"
+            },
+            "type": "remote_skill"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "sourceX": -294.073053583373,
+        "sourceY": 106.68825099109785,
+        "style": {
+          "stroke": "#909399",
+          "strokeDasharray": "none",
+          "strokeWidth": 2
+        },
+        "targetNode": {
+          "id": "node-1762913031610",
+          "type": "custom",
+          "dimensions": {
+            "width": 244,
+            "height": 267
+          },
+          "computedPosition": {
+            "x": -212.00815787010174,
+            "y": 187.05338262775405,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1762913031610",
+                "position": "right",
+                "x": 236.00001095907905,
+                "y": 122.3333093003325,
+                "width": 12,
+                "height": 22
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1762913031610",
+                "position": "left",
+                "x": -4.000032693115467,
+                "y": 122.3333093003325,
+                "width": 12,
+                "height": 22
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": -212.00815787010174,
+            "y": 187.05338262775405
+          },
+          "data": {
+            "_clickTimestamp": 1762913241287,
+            "_updateTimestamp": 1762913255303,
+            "color": "#909399",
+            "description": "执行远程设备技能",
+            "equipment_name": "remote",
+            "icon": "Tools",
+            "label": "取物料",
+            "params": {
+              "equ_key": "Carry_robot",
+              "key": "flow_start",
+              "params": {
+                "flow_name": "滑台取出培养皿",
+                "flow_params": {}
+              }
+            },
+            "skillInfo": {
+              "category": "skill",
+              "color": "#909399",
+              "description": "执行远程设备技能",
+              "equipment_name": "remote",
+              "icon": "Tools",
+              "name": "remote_skill",
+              "params": {
+                "equ_key": {
+                  "description": "设备key",
+                  "options": [
+                    {
+                      "label": "病原微生物分离培养机器人",
+                      "value": "Separation_robot"
+                    },
+                    {
+                      "label": "生物安全实验室移动协作机器人",
+                      "value": "Carry_robot"
+                    },
+                    {
+                      "label": "废弃物处置与消毒机器人",
+                      "value": "Disinfect_robot"
+                    },
+                    {
+                      "label": "核酸提取仪",
+                      "value": "Extract_acid_device"
+                    },
+                    {
+                      "label": "核酸检测仪",
+                      "value": "Detection_acid_device"
+                    },
+                    {
+                      "label": "孔板封模机",
+                      "value": "Sealing_mold_device"
+                    },
+                    {
+                      "label": "恒温培养箱",
+                      "value": "Constant_temperature_device"
+                    },
+                    {
+                      "label": "冰箱",
+                      "value": "Refrigerator_device"
+                    },
+                    {
+                      "label": "离心机",
+                      "value": "Centrifuge_device"
+                    },
+                    {
+                      "label": "灭菌器",
+                      "value": "Sterilization_device"
+                    },
+                    {
+                      "label": "环境中控系统",
+                      "value": "Env_system_device"
+                    },
+                    {
+                      "label": "核酸提取纯化机器人",
+                      "value": "Extract_purify_robot"
+                    },
+                    {
+                      "label": "液体配制与核酸检测机器人",
+                      "value": "Prep_detect_robot"
+                    }
+                  ],
+                  "required": true,
+                  "type": "str"
+                },
+                "key": {
+                  "description": "技能名称",
+                  "required": true,
+                  "type": "str"
+                },
+                "params": {
+                  "description": "技能参数",
+                  "required": true,
+                  "type": "dict"
+                }
+              },
+              "result_return": {},
+              "type": "remote_skill"
+            },
+            "type": "remote_skill"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "targetX": -216.0081905632172,
+        "targetY": 320.3866919280865
+      },
+      {
+        "id": "edge-1762916200900",
+        "type": "smoothstep",
+        "source": "node-1762914473357",
+        "target": "node-1762913031610",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "events": {},
+        "label": "",
+        "animated": false,
+        "labelBgStyle": {
+          "fill": "#ffffff",
+          "fillOpacity": 0.9
+        },
+        "labelStyle": {
+          "fill": "#2d3748",
+          "fontSize": 12,
+          "fontWeight": 600
+        },
+        "selected": false,
+        "sourceNode": {
+          "id": "node-1762914473357",
+          "type": "custom",
+          "dimensions": {
+            "width": 233,
+            "height": 267
+          },
+          "computedPosition": {
+            "x": -506.51592294883926,
+            "y": 407.72210558675886,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1762914473357",
+                "position": "right",
+                "x": 225.33347687412603,
+                "y": 122.33342917125334,
+                "width": 12,
+                "height": 22
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1762914473357",
+                "position": "left",
+                "x": -4.000002725385256,
+                "y": 122.33342917125334,
+                "width": 12,
+                "height": 22
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": -506.51592294883926,
+            "y": 407.72210558675886
+          },
+          "data": {
+            "_clickTimestamp": 1762916139641,
+            "_updateTimestamp": 1762916142622,
+            "color": "#909399",
+            "description": "执行远程设备技能",
+            "equipment_name": "remote",
+            "icon": "Tools",
+            "label": "培养皿移出_1",
+            "params": {
+              "equ_key": "Separation_robot",
+              "key": "flow_start",
+              "params": {
+                "flow_name": "培养皿移出_1",
+                "flow_params": {}
+              }
+            },
+            "skillInfo": {
+              "category": "skill",
+              "color": "#909399",
+              "description": "执行远程设备技能",
+              "equipment_name": "remote",
+              "icon": "Tools",
+              "name": "remote_skill",
+              "params": {
+                "equ_key": {
+                  "description": "设备key",
+                  "options": [
+                    {
+                      "label": "病原微生物分离培养机器人",
+                      "value": "Separation_robot"
+                    },
+                    {
+                      "label": "生物安全实验室移动协作机器人",
+                      "value": "Carry_robot"
+                    },
+                    {
+                      "label": "废弃物处置与消毒机器人",
+                      "value": "Disinfect_robot"
+                    },
+                    {
+                      "label": "核酸提取仪",
+                      "value": "Extract_acid_device"
+                    },
+                    {
+                      "label": "核酸检测仪",
+                      "value": "Detection_acid_device"
+                    },
+                    {
+                      "label": "孔板封模机",
+                      "value": "Sealing_mold_device"
+                    },
+                    {
+                      "label": "恒温培养箱",
+                      "value": "Constant_temperature_device"
+                    },
+                    {
+                      "label": "冰箱",
+                      "value": "Refrigerator_device"
+                    },
+                    {
+                      "label": "离心机",
+                      "value": "Centrifuge_device"
+                    },
+                    {
+                      "label": "灭菌器",
+                      "value": "Sterilization_device"
+                    },
+                    {
+                      "label": "环境中控系统",
+                      "value": "Env_system_device"
+                    },
+                    {
+                      "label": "核酸提取纯化机器人",
+                      "value": "Extract_purify_robot"
+                    },
+                    {
+                      "label": "液体配制与核酸检测机器人",
+                      "value": "Prep_detect_robot"
+                    }
+                  ],
+                  "required": true,
+                  "type": "str"
+                },
+                "key": {
+                  "description": "技能名称",
+                  "required": true,
+                  "type": "str"
+                },
+                "params": {
+                  "description": "技能参数",
+                  "required": true,
+                  "type": "dict"
+                }
+              },
+              "result_return": {},
+              "type": "remote_skill"
+            },
+            "type": "remote_skill"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "sourceX": -269.1824460747132,
+        "sourceY": 541.0555347580122,
+        "style": {
+          "stroke": "#909399",
+          "strokeDasharray": "none",
+          "strokeWidth": 2
+        },
+        "targetNode": {
+          "id": "node-1762913031610",
+          "type": "custom",
+          "dimensions": {
+            "width": 244,
+            "height": 267
+          },
+          "computedPosition": {
+            "x": -212.00815787010174,
+            "y": 187.05338262775405,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1762913031610",
+                "position": "right",
+                "x": 236.00001095907905,
+                "y": 122.3333093003325,
+                "width": 12,
+                "height": 22
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1762913031610",
+                "position": "left",
+                "x": -4.000032693115467,
+                "y": 122.3333093003325,
+                "width": 12,
+                "height": 22
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": -212.00815787010174,
+            "y": 187.05338262775405
+          },
+          "data": {
+            "_clickTimestamp": 1762913241287,
+            "_updateTimestamp": 1762913255303,
+            "color": "#909399",
+            "description": "执行远程设备技能",
+            "equipment_name": "remote",
+            "icon": "Tools",
+            "label": "取物料",
+            "params": {
+              "equ_key": "Carry_robot",
+              "key": "flow_start",
+              "params": {
+                "flow_name": "滑台取出培养皿",
+                "flow_params": {}
+              }
+            },
+            "skillInfo": {
+              "category": "skill",
+              "color": "#909399",
+              "description": "执行远程设备技能",
+              "equipment_name": "remote",
+              "icon": "Tools",
+              "name": "remote_skill",
+              "params": {
+                "equ_key": {
+                  "description": "设备key",
+                  "options": [
+                    {
+                      "label": "病原微生物分离培养机器人",
+                      "value": "Separation_robot"
+                    },
+                    {
+                      "label": "生物安全实验室移动协作机器人",
+                      "value": "Carry_robot"
+                    },
+                    {
+                      "label": "废弃物处置与消毒机器人",
+                      "value": "Disinfect_robot"
+                    },
+                    {
+                      "label": "核酸提取仪",
+                      "value": "Extract_acid_device"
+                    },
+                    {
+                      "label": "核酸检测仪",
+                      "value": "Detection_acid_device"
+                    },
+                    {
+                      "label": "孔板封模机",
+                      "value": "Sealing_mold_device"
+                    },
+                    {
+                      "label": "恒温培养箱",
+                      "value": "Constant_temperature_device"
+                    },
+                    {
+                      "label": "冰箱",
+                      "value": "Refrigerator_device"
+                    },
+                    {
+                      "label": "离心机",
+                      "value": "Centrifuge_device"
+                    },
+                    {
+                      "label": "灭菌器",
+                      "value": "Sterilization_device"
+                    },
+                    {
+                      "label": "环境中控系统",
+                      "value": "Env_system_device"
+                    },
+                    {
+                      "label": "核酸提取纯化机器人",
+                      "value": "Extract_purify_robot"
+                    },
+                    {
+                      "label": "液体配制与核酸检测机器人",
+                      "value": "Prep_detect_robot"
+                    }
+                  ],
+                  "required": true,
+                  "type": "str"
+                },
+                "key": {
+                  "description": "技能名称",
+                  "required": true,
+                  "type": "str"
+                },
+                "params": {
+                  "description": "技能参数",
+                  "required": true,
+                  "type": "dict"
+                }
+              },
+              "result_return": {},
+              "type": "remote_skill"
+            },
+            "type": "remote_skill"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "targetX": -216.0081905632172,
+        "targetY": 320.3866919280865
+      },
+      {
+        "id": "edge-1762916989854",
+        "type": "smoothstep",
+        "source": "node-1762916215467",
+        "target": "node-1762916983504",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "events": {},
+        "label": "",
+        "animated": false,
+        "labelBgStyle": {
+          "fill": "#ffffff",
+          "fillOpacity": 0.9
+        },
+        "labelStyle": {
+          "fill": "#2d3748",
+          "fontSize": 12,
+          "fontWeight": 600
+        },
+        "selected": false,
+        "sourceNode": {
+          "id": "node-1762916215467",
+          "type": "custom",
+          "dimensions": {
+            "width": 233,
+            "height": 267
+          },
+          "computedPosition": {
+            "x": 432.26200293430696,
+            "y": -158.4977959447845,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1762916215467",
+                "position": "right",
+                "x": 225.33347687412603,
+                "y": 122.33336923579292,
+                "width": 12,
+                "height": 22
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1762916215467",
+                "position": "left",
+                "x": -3.999972757655045,
+                "y": 122.33336923579292,
+                "width": 12,
+                "height": 22
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 432.26200293430696,
+            "y": -158.4977959447845
+          },
+          "data": {
+            "_clickTimestamp": 1762916225629,
+            "_updateTimestamp": 1762916247670,
+            "color": "#909399",
+            "description": "执行远程设备技能",
+            "equipment_name": "remote",
+            "icon": "Tools",
+            "label": "滑台空载移入",
+            "params": {
+              "equ_key": "Separation_robot",
+              "key": "flow_start",
+              "params": {
+                "flow_name": "滑台空载移入",
+                "flow_params": {}
+              }
+            },
+            "skillInfo": {
+              "category": "skill",
+              "color": "#909399",
+              "description": "执行远程设备技能",
+              "equipment_name": "remote",
+              "icon": "Tools",
+              "name": "remote_skill",
+              "params": {
+                "equ_key": {
+                  "description": "设备key",
+                  "options": [
+                    {
+                      "label": "病原微生物分离培养机器人",
+                      "value": "Separation_robot"
+                    },
+                    {
+                      "label": "生物安全实验室移动协作机器人",
+                      "value": "Carry_robot"
+                    },
+                    {
+                      "label": "废弃物处置与消毒机器人",
+                      "value": "Disinfect_robot"
+                    },
+                    {
+                      "label": "核酸提取仪",
+                      "value": "Extract_acid_device"
+                    },
+                    {
+                      "label": "核酸检测仪",
+                      "value": "Detection_acid_device"
+                    },
+                    {
+                      "label": "孔板封模机",
+                      "value": "Sealing_mold_device"
+                    },
+                    {
+                      "label": "恒温培养箱",
+                      "value": "Constant_temperature_device"
+                    },
+                    {
+                      "label": "冰箱",
+                      "value": "Refrigerator_device"
+                    },
+                    {
+                      "label": "离心机",
+                      "value": "Centrifuge_device"
+                    },
+                    {
+                      "label": "灭菌器",
+                      "value": "Sterilization_device"
+                    },
+                    {
+                      "label": "环境中控系统",
+                      "value": "Env_system_device"
+                    },
+                    {
+                      "label": "核酸提取纯化机器人",
+                      "value": "Extract_purify_robot"
+                    },
+                    {
+                      "label": "液体配制与核酸检测机器人",
+                      "value": "Prep_detect_robot"
+                    }
+                  ],
+                  "required": true,
+                  "type": "str"
+                },
+                "key": {
+                  "description": "技能名称",
+                  "required": true,
+                  "type": "str"
+                },
+                "params": {
+                  "description": "技能参数",
+                  "required": true,
+                  "type": "dict"
+                }
+              },
+              "result_return": {},
+              "type": "remote_skill"
+            },
+            "type": "remote_skill"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "sourceX": 669.595479808433,
+        "sourceY": -25.1644267089916,
+        "style": {
+          "stroke": "#909399",
+          "strokeDasharray": "none",
+          "strokeWidth": 2
+        },
+        "targetNode": {
+          "id": "node-1762916983504",
+          "type": "custom",
+          "dimensions": {
+            "width": 365,
+            "height": 203
+          },
+          "computedPosition": {
+            "x": 763.3000331563551,
+            "y": 218.0401475945598,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1762916983504",
+                "position": "right",
+                "x": 356.50019420239937,
+                "y": 90.58333823813176,
+                "width": 12,
+                "height": 22
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1762916983504",
+                "position": "left",
+                "x": -3.999852886734201,
+                "y": 90.58333823813176,
+                "width": 12,
+                "height": 22
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 763.3000331563551,
+            "y": 218.0401475945598
+          },
+          "data": {
+            "_clickTimestamp": 1762917093823,
+            "_updateTimestamp": 1762917112973,
+            "color": "#909399",
+            "description": "执行远程设备技能",
+            "equipment_name": "remote",
+            "icon": "Tools",
+            "label": "放入培养皿",
+            "params": {
+              "equ_key": "Carry_robot",
+              "key": "flow_start",
+              "params": "{\"flow_name\":\"恒温培养箱放入\",\"flow_params\":{\"num\":\"{{$f:start-node:inputs:d_location}}\"}}"
+            },
+            "skillInfo": {
+              "category": "skill",
+              "color": "#909399",
+              "description": "执行远程设备技能",
+              "equipment_name": "remote",
+              "icon": "Tools",
+              "name": "remote_skill",
+              "params": {
+                "equ_key": {
+                  "description": "设备key",
+                  "options": [
+                    {
+                      "label": "病原微生物分离培养机器人",
+                      "value": "Separation_robot"
+                    },
+                    {
+                      "label": "生物安全实验室移动协作机器人",
+                      "value": "Carry_robot"
+                    },
+                    {
+                      "label": "废弃物处置与消毒机器人",
+                      "value": "Disinfect_robot"
+                    },
+                    {
+                      "label": "核酸提取仪",
+                      "value": "Extract_acid_device"
+                    },
+                    {
+                      "label": "核酸检测仪",
+                      "value": "Detection_acid_device"
+                    },
+                    {
+                      "label": "孔板封模机",
+                      "value": "Sealing_mold_device"
+                    },
+                    {
+                      "label": "恒温培养箱",
+                      "value": "Constant_temperature_device"
+                    },
+                    {
+                      "label": "冰箱",
+                      "value": "Refrigerator_device"
+                    },
+                    {
+                      "label": "离心机",
+                      "value": "Centrifuge_device"
+                    },
+                    {
+                      "label": "灭菌器",
+                      "value": "Sterilization_device"
+                    },
+                    {
+                      "label": "环境中控系统",
+                      "value": "Env_system_device"
+                    },
+                    {
+                      "label": "核酸提取纯化机器人",
+                      "value": "Extract_purify_robot"
+                    },
+                    {
+                      "label": "液体配制与核酸检测机器人",
+                      "value": "Prep_detect_robot"
+                    }
+                  ],
+                  "required": true,
+                  "type": "str"
+                },
+                "key": {
+                  "description": "技能名称",
+                  "required": true,
+                  "type": "str"
+                },
+                "params": {
+                  "description": "技能参数",
+                  "required": true,
+                  "type": "dict"
+                }
+              },
+              "result_return": {},
+              "type": "remote_skill"
+            },
+            "type": "remote_skill"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "targetX": 759.3001802696209,
+        "targetY": 319.6234858326916
+      },
+      {
+        "id": "edge-1762916992185",
+        "type": "smoothstep",
+        "source": "node-1762916634457",
+        "target": "node-1762916983504",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "events": {},
+        "label": "",
+        "animated": false,
+        "labelBgStyle": {
+          "fill": "#ffffff",
+          "fillOpacity": 0.9
+        },
+        "labelStyle": {
+          "fill": "#2d3748",
+          "fontSize": 12,
+          "fontWeight": 600
+        },
+        "selected": false,
+        "sourceNode": {
+          "id": "node-1762916634457",
+          "type": "custom",
+          "dimensions": {
+            "width": 202,
+            "height": 328
+          },
+          "computedPosition": {
+            "x": 450.96595381565794,
+            "y": 157.96416188902165,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1762916634457",
+                "position": "right",
+                "x": 193.84386545199922,
+                "y": 153.16674730175734,
+                "width": 12,
+                "height": 22
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1762916634457",
+                "position": "left",
+                "x": -3.999852886734201,
+                "y": 153.16674730175734,
+                "width": 12,
+                "height": 22
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 450.96595381565794,
+            "y": 157.96416188902165
+          },
+          "data": {
+            "_clickTimestamp": 1762916917412,
+            "_updateTimestamp": 1762916925509,
+            "color": "#909399",
+            "delay_execution_time": 2,
+            "description": "执行远程设备技能",
+            "equipment_name": "remote",
+            "icon": "Tools",
+            "label": "AGV去往培养箱",
+            "params": {
+              "equ_key": "Carry_robot",
+              "key": "agv_execute_task",
+              "params": {
+                "mark_no": "stationd",
+                "task_id": 666666
+              }
+            },
+            "skillInfo": {
+              "category": "skill",
+              "color": "#909399",
+              "description": "执行远程设备技能",
+              "equipment_name": "remote",
+              "icon": "Tools",
+              "name": "remote_skill",
+              "params": {
+                "equ_key": {
+                  "description": "设备key",
+                  "options": [
+                    {
+                      "label": "病原微生物分离培养机器人",
+                      "value": "Separation_robot"
+                    },
+                    {
+                      "label": "生物安全实验室移动协作机器人",
+                      "value": "Carry_robot"
+                    },
+                    {
+                      "label": "废弃物处置与消毒机器人",
+                      "value": "Disinfect_robot"
+                    },
+                    {
+                      "label": "核酸提取仪",
+                      "value": "Extract_acid_device"
+                    },
+                    {
+                      "label": "核酸检测仪",
+                      "value": "Detection_acid_device"
+                    },
+                    {
+                      "label": "孔板封模机",
+                      "value": "Sealing_mold_device"
+                    },
+                    {
+                      "label": "恒温培养箱",
+                      "value": "Constant_temperature_device"
+                    },
+                    {
+                      "label": "冰箱",
+                      "value": "Refrigerator_device"
+                    },
+                    {
+                      "label": "离心机",
+                      "value": "Centrifuge_device"
+                    },
+                    {
+                      "label": "灭菌器",
+                      "value": "Sterilization_device"
+                    },
+                    {
+                      "label": "环境中控系统",
+                      "value": "Env_system_device"
+                    },
+                    {
+                      "label": "核酸提取纯化机器人",
+                      "value": "Extract_purify_robot"
+                    },
+                    {
+                      "label": "液体配制与核酸检测机器人",
+                      "value": "Prep_detect_robot"
+                    }
+                  ],
+                  "required": true,
+                  "type": "str"
+                },
+                "key": {
+                  "description": "技能名称",
+                  "required": true,
+                  "type": "str"
+                },
+                "params": {
+                  "description": "技能参数",
+                  "required": true,
+                  "type": "dict"
+                }
+              },
+              "result_return": {},
+              "type": "remote_skill"
+            },
+            "timeout_time": null,
+            "type": "remote_skill"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "sourceX": 656.8098192676572,
+        "sourceY": 322.130909190779,
+        "style": {
+          "stroke": "#909399",
+          "strokeDasharray": "none",
+          "strokeWidth": 2
+        },
+        "targetNode": {
+          "id": "node-1762916983504",
+          "type": "custom",
+          "dimensions": {
+            "width": 365,
+            "height": 203
+          },
+          "computedPosition": {
+            "x": 763.3000331563551,
+            "y": 218.0401475945598,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1762916983504",
+                "position": "right",
+                "x": 356.50019420239937,
+                "y": 90.58333823813176,
+                "width": 12,
+                "height": 22
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1762916983504",
+                "position": "left",
+                "x": -3.999852886734201,
+                "y": 90.58333823813176,
+                "width": 12,
+                "height": 22
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 763.3000331563551,
+            "y": 218.0401475945598
+          },
+          "data": {
+            "_clickTimestamp": 1762917093823,
+            "_updateTimestamp": 1762917112973,
+            "color": "#909399",
+            "description": "执行远程设备技能",
+            "equipment_name": "remote",
+            "icon": "Tools",
+            "label": "放入培养皿",
+            "params": {
+              "equ_key": "Carry_robot",
+              "key": "flow_start",
+              "params": "{\"flow_name\":\"恒温培养箱放入\",\"flow_params\":{\"num\":\"{{$f:start-node:inputs:d_location}}\"}}"
+            },
+            "skillInfo": {
+              "category": "skill",
+              "color": "#909399",
+              "description": "执行远程设备技能",
+              "equipment_name": "remote",
+              "icon": "Tools",
+              "name": "remote_skill",
+              "params": {
+                "equ_key": {
+                  "description": "设备key",
+                  "options": [
+                    {
+                      "label": "病原微生物分离培养机器人",
+                      "value": "Separation_robot"
+                    },
+                    {
+                      "label": "生物安全实验室移动协作机器人",
+                      "value": "Carry_robot"
+                    },
+                    {
+                      "label": "废弃物处置与消毒机器人",
+                      "value": "Disinfect_robot"
+                    },
+                    {
+                      "label": "核酸提取仪",
+                      "value": "Extract_acid_device"
+                    },
+                    {
+                      "label": "核酸检测仪",
+                      "value": "Detection_acid_device"
+                    },
+                    {
+                      "label": "孔板封模机",
+                      "value": "Sealing_mold_device"
+                    },
+                    {
+                      "label": "恒温培养箱",
+                      "value": "Constant_temperature_device"
+                    },
+                    {
+                      "label": "冰箱",
+                      "value": "Refrigerator_device"
+                    },
+                    {
+                      "label": "离心机",
+                      "value": "Centrifuge_device"
+                    },
+                    {
+                      "label": "灭菌器",
+                      "value": "Sterilization_device"
+                    },
+                    {
+                      "label": "环境中控系统",
+                      "value": "Env_system_device"
+                    },
+                    {
+                      "label": "核酸提取纯化机器人",
+                      "value": "Extract_purify_robot"
+                    },
+                    {
+                      "label": "液体配制与核酸检测机器人",
+                      "value": "Prep_detect_robot"
+                    }
+                  ],
+                  "required": true,
+                  "type": "str"
+                },
+                "key": {
+                  "description": "技能名称",
+                  "required": true,
+                  "type": "str"
+                },
+                "params": {
+                  "description": "技能参数",
+                  "required": true,
+                  "type": "dict"
+                }
+              },
+              "result_return": {},
+              "type": "remote_skill"
+            },
+            "type": "remote_skill"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "targetX": 759.3001802696209,
+        "targetY": 319.6234858326916
+      },
+      {
+        "id": "edge-1762916994926",
+        "type": "smoothstep",
+        "source": "node-1762916294176",
+        "target": "node-1762916983504",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "events": {},
+        "label": "",
+        "animated": false,
+        "labelBgStyle": {
+          "fill": "#ffffff",
+          "fillOpacity": 0.9
+        },
+        "labelStyle": {
+          "fill": "#2d3748",
+          "fontSize": 12,
+          "fontWeight": 600
+        },
+        "selected": false,
+        "sourceNode": {
+          "id": "node-1762916294176",
+          "type": "custom",
+          "dimensions": {
+            "width": 275,
+            "height": 225
+          },
+          "computedPosition": {
+            "x": 424.98771514591067,
+            "y": 555.114356346439,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1762916294176",
+                "position": "right",
+                "x": 266.66676844506986,
+                "y": 101.33336241945288,
+                "width": 12,
+                "height": 22
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1762916294176",
+                "position": "left",
+                "x": -3.999972757655045,
+                "y": 101.33336241945288,
+                "width": 12,
+                "height": 22
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 424.98771514591067,
+            "y": 555.114356346439
+          },
+          "data": {
+            "_clickTimestamp": 1762916295414,
+            "_updateTimestamp": 1762916306990,
+            "color": "#909399",
+            "description": "执行远程设备技能",
+            "equipment_name": "remote",
+            "icon": "Tools",
+            "label": "培养箱开门",
+            "params": {
+              "equ_key": "Constant_temperature_device",
+              "key": "door_on",
+              "params": {}
+            },
+            "skillInfo": {
+              "category": "skill",
+              "color": "#909399",
+              "description": "执行远程设备技能",
+              "equipment_name": "remote",
+              "icon": "Tools",
+              "name": "remote_skill",
+              "params": {
+                "equ_key": {
+                  "description": "设备key",
+                  "options": [
+                    {
+                      "label": "病原微生物分离培养机器人",
+                      "value": "Separation_robot"
+                    },
+                    {
+                      "label": "生物安全实验室移动协作机器人",
+                      "value": "Carry_robot"
+                    },
+                    {
+                      "label": "废弃物处置与消毒机器人",
+                      "value": "Disinfect_robot"
+                    },
+                    {
+                      "label": "核酸提取仪",
+                      "value": "Extract_acid_device"
+                    },
+                    {
+                      "label": "核酸检测仪",
+                      "value": "Detection_acid_device"
+                    },
+                    {
+                      "label": "孔板封模机",
+                      "value": "Sealing_mold_device"
+                    },
+                    {
+                      "label": "恒温培养箱",
+                      "value": "Constant_temperature_device"
+                    },
+                    {
+                      "label": "冰箱",
+                      "value": "Refrigerator_device"
+                    },
+                    {
+                      "label": "离心机",
+                      "value": "Centrifuge_device"
+                    },
+                    {
+                      "label": "灭菌器",
+                      "value": "Sterilization_device"
+                    },
+                    {
+                      "label": "环境中控系统",
+                      "value": "Env_system_device"
+                    },
+                    {
+                      "label": "核酸提取纯化机器人",
+                      "value": "Extract_purify_robot"
+                    },
+                    {
+                      "label": "液体配制与核酸检测机器人",
+                      "value": "Prep_detect_robot"
+                    }
+                  ],
+                  "required": true,
+                  "type": "str"
+                },
+                "key": {
+                  "description": "技能名称",
+                  "required": true,
+                  "type": "str"
+                },
+                "params": {
+                  "description": "技能参数",
+                  "required": true,
+                  "type": "dict"
+                }
+              },
+              "result_return": {},
+              "type": "remote_skill"
+            },
+            "type": "remote_skill"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "sourceX": 703.6544835909806,
+        "sourceY": 667.4477187658919,
+        "style": {
+          "stroke": "#909399",
+          "strokeDasharray": "none",
+          "strokeWidth": 2
+        },
+        "targetNode": {
+          "id": "node-1762916983504",
+          "type": "custom",
+          "dimensions": {
+            "width": 365,
+            "height": 203
+          },
+          "computedPosition": {
+            "x": 763.3000331563551,
+            "y": 218.0401475945598,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1762916983504",
+                "position": "right",
+                "x": 356.50019420239937,
+                "y": 90.58333823813176,
+                "width": 12,
+                "height": 22
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1762916983504",
+                "position": "left",
+                "x": -3.999852886734201,
+                "y": 90.58333823813176,
+                "width": 12,
+                "height": 22
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 763.3000331563551,
+            "y": 218.0401475945598
+          },
+          "data": {
+            "_clickTimestamp": 1762917093823,
+            "_updateTimestamp": 1762917112973,
+            "color": "#909399",
+            "description": "执行远程设备技能",
+            "equipment_name": "remote",
+            "icon": "Tools",
+            "label": "放入培养皿",
+            "params": {
+              "equ_key": "Carry_robot",
+              "key": "flow_start",
+              "params": "{\"flow_name\":\"恒温培养箱放入\",\"flow_params\":{\"num\":\"{{$f:start-node:inputs:d_location}}\"}}"
+            },
+            "skillInfo": {
+              "category": "skill",
+              "color": "#909399",
+              "description": "执行远程设备技能",
+              "equipment_name": "remote",
+              "icon": "Tools",
+              "name": "remote_skill",
+              "params": {
+                "equ_key": {
+                  "description": "设备key",
+                  "options": [
+                    {
+                      "label": "病原微生物分离培养机器人",
+                      "value": "Separation_robot"
+                    },
+                    {
+                      "label": "生物安全实验室移动协作机器人",
+                      "value": "Carry_robot"
+                    },
+                    {
+                      "label": "废弃物处置与消毒机器人",
+                      "value": "Disinfect_robot"
+                    },
+                    {
+                      "label": "核酸提取仪",
+                      "value": "Extract_acid_device"
+                    },
+                    {
+                      "label": "核酸检测仪",
+                      "value": "Detection_acid_device"
+                    },
+                    {
+                      "label": "孔板封模机",
+                      "value": "Sealing_mold_device"
+                    },
+                    {
+                      "label": "恒温培养箱",
+                      "value": "Constant_temperature_device"
+                    },
+                    {
+                      "label": "冰箱",
+                      "value": "Refrigerator_device"
+                    },
+                    {
+                      "label": "离心机",
+                      "value": "Centrifuge_device"
+                    },
+                    {
+                      "label": "灭菌器",
+                      "value": "Sterilization_device"
+                    },
+                    {
+                      "label": "环境中控系统",
+                      "value": "Env_system_device"
+                    },
+                    {
+                      "label": "核酸提取纯化机器人",
+                      "value": "Extract_purify_robot"
+                    },
+                    {
+                      "label": "液体配制与核酸检测机器人",
+                      "value": "Prep_detect_robot"
+                    }
+                  ],
+                  "required": true,
+                  "type": "str"
+                },
+                "key": {
+                  "description": "技能名称",
+                  "required": true,
+                  "type": "str"
+                },
+                "params": {
+                  "description": "技能参数",
+                  "required": true,
+                  "type": "dict"
+                }
+              },
+              "result_return": {},
+              "type": "remote_skill"
+            },
+            "type": "remote_skill"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "targetX": 759.3001802696209,
+        "targetY": 319.6234858326916
+      },
+      {
+        "id": "edge-1762917216484",
+        "type": "smoothstep",
+        "source": "node-1762916983504",
+        "target": "node-1762917204145",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "events": {},
+        "label": "",
+        "animated": false,
+        "labelBgStyle": {
+          "fill": "#ffffff",
+          "fillOpacity": 0.9
+        },
+        "labelStyle": {
+          "fill": "#2d3748",
+          "fontSize": 12,
+          "fontWeight": 600
+        },
+        "selected": false,
+        "sourceNode": {
+          "id": "node-1762916983504",
+          "type": "custom",
+          "dimensions": {
+            "width": 365,
+            "height": 203
+          },
+          "computedPosition": {
+            "x": 763.3000331563551,
+            "y": 218.0401475945598,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1762916983504",
+                "position": "right",
+                "x": 356.50019420239937,
+                "y": 90.58333823813176,
+                "width": 12,
+                "height": 22
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1762916983504",
+                "position": "left",
+                "x": -3.999852886734201,
+                "y": 90.58333823813176,
+                "width": 12,
+                "height": 22
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 763.3000331563551,
+            "y": 218.0401475945598
+          },
+          "data": {
+            "_clickTimestamp": 1762917093823,
+            "_updateTimestamp": 1762917112973,
+            "color": "#909399",
+            "description": "执行远程设备技能",
+            "equipment_name": "remote",
+            "icon": "Tools",
+            "label": "放入培养皿",
+            "params": {
+              "equ_key": "Carry_robot",
+              "key": "flow_start",
+              "params": "{\"flow_name\":\"恒温培养箱放入\",\"flow_params\":{\"num\":\"{{$f:start-node:inputs:d_location}}\"}}"
+            },
+            "skillInfo": {
+              "category": "skill",
+              "color": "#909399",
+              "description": "执行远程设备技能",
+              "equipment_name": "remote",
+              "icon": "Tools",
+              "name": "remote_skill",
+              "params": {
+                "equ_key": {
+                  "description": "设备key",
+                  "options": [
+                    {
+                      "label": "病原微生物分离培养机器人",
+                      "value": "Separation_robot"
+                    },
+                    {
+                      "label": "生物安全实验室移动协作机器人",
+                      "value": "Carry_robot"
+                    },
+                    {
+                      "label": "废弃物处置与消毒机器人",
+                      "value": "Disinfect_robot"
+                    },
+                    {
+                      "label": "核酸提取仪",
+                      "value": "Extract_acid_device"
+                    },
+                    {
+                      "label": "核酸检测仪",
+                      "value": "Detection_acid_device"
+                    },
+                    {
+                      "label": "孔板封模机",
+                      "value": "Sealing_mold_device"
+                    },
+                    {
+                      "label": "恒温培养箱",
+                      "value": "Constant_temperature_device"
+                    },
+                    {
+                      "label": "冰箱",
+                      "value": "Refrigerator_device"
+                    },
+                    {
+                      "label": "离心机",
+                      "value": "Centrifuge_device"
+                    },
+                    {
+                      "label": "灭菌器",
+                      "value": "Sterilization_device"
+                    },
+                    {
+                      "label": "环境中控系统",
+                      "value": "Env_system_device"
+                    },
+                    {
+                      "label": "核酸提取纯化机器人",
+                      "value": "Extract_purify_robot"
+                    },
+                    {
+                      "label": "液体配制与核酸检测机器人",
+                      "value": "Prep_detect_robot"
+                    }
+                  ],
+                  "required": true,
+                  "type": "str"
+                },
+                "key": {
+                  "description": "技能名称",
+                  "required": true,
+                  "type": "str"
+                },
+                "params": {
+                  "description": "技能参数",
+                  "required": true,
+                  "type": "dict"
+                }
+              },
+              "result_return": {},
+              "type": "remote_skill"
+            },
+            "type": "remote_skill"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "sourceX": 1131.8002273587545,
+        "sourceY": 319.6234858326916,
+        "style": {
+          "stroke": "#909399",
+          "strokeDasharray": "none",
+          "strokeWidth": 2
+        },
+        "targetNode": {
+          "id": "node-1762917204145",
+          "type": "custom",
+          "dimensions": {
+            "width": 202,
+            "height": 267
+          },
+          "computedPosition": {
+            "x": 1186.512034014613,
+            "y": 185.95775377764699,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1762917204145",
+                "position": "right",
+                "x": 193.8441051938409,
+                "y": 122.33342917125334,
+                "width": 12,
+                "height": 22
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1762917204145",
+                "position": "left",
+                "x": -3.999852886734201,
+                "y": 122.33342917125334,
+                "width": 12,
+                "height": 22
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 1186.512034014613,
+            "y": 185.95775377764699
+          },
+          "data": {
+            "_clickTimestamp": 1762917218418,
+            "_updateTimestamp": 1762917247639,
+            "color": "#909399",
+            "description": "执行远程设备技能",
+            "equipment_name": "remote",
+            "icon": "Tools",
+            "label": "AGV去往等待区",
+            "params": {
+              "equ_key": "Carry_robot",
+              "key": "agv_execute_task",
+              "params": {
+                "mark_no": "stationa",
+                "task_id": 666666
+              }
+            },
+            "skillInfo": {
+              "category": "skill",
+              "color": "#909399",
+              "description": "执行远程设备技能",
+              "equipment_name": "remote",
+              "icon": "Tools",
+              "name": "remote_skill",
+              "params": {
+                "equ_key": {
+                  "description": "设备key",
+                  "options": [
+                    {
+                      "label": "病原微生物分离培养机器人",
+                      "value": "Separation_robot"
+                    },
+                    {
+                      "label": "生物安全实验室移动协作机器人",
+                      "value": "Carry_robot"
+                    },
+                    {
+                      "label": "废弃物处置与消毒机器人",
+                      "value": "Disinfect_robot"
+                    },
+                    {
+                      "label": "核酸提取仪",
+                      "value": "Extract_acid_device"
+                    },
+                    {
+                      "label": "核酸检测仪",
+                      "value": "Detection_acid_device"
+                    },
+                    {
+                      "label": "孔板封模机",
+                      "value": "Sealing_mold_device"
+                    },
+                    {
+                      "label": "恒温培养箱",
+                      "value": "Constant_temperature_device"
+                    },
+                    {
+                      "label": "冰箱",
+                      "value": "Refrigerator_device"
+                    },
+                    {
+                      "label": "离心机",
+                      "value": "Centrifuge_device"
+                    },
+                    {
+                      "label": "灭菌器",
+                      "value": "Sterilization_device"
+                    },
+                    {
+                      "label": "环境中控系统",
+                      "value": "Env_system_device"
+                    },
+                    {
+                      "label": "核酸提取纯化机器人",
+                      "value": "Extract_purify_robot"
+                    },
+                    {
+                      "label": "液体配制与核酸检测机器人",
+                      "value": "Prep_detect_robot"
+                    }
+                  ],
+                  "required": true,
+                  "type": "str"
+                },
+                "key": {
+                  "description": "技能名称",
+                  "required": true,
+                  "type": "str"
+                },
+                "params": {
+                  "description": "技能参数",
+                  "required": true,
+                  "type": "dict"
+                }
+              },
+              "result_return": {},
+              "type": "remote_skill"
+            },
+            "type": "remote_skill"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "targetX": 1182.5121811278786,
+        "targetY": 319.2911829489003
+      },
+      {
+        "id": "edge-1762917279114",
+        "type": "smoothstep",
+        "source": "node-1762917204145",
+        "target": "node-1762917269578",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "events": {},
+        "label": "",
+        "animated": false,
+        "labelBgStyle": {
+          "fill": "#ffffff",
+          "fillOpacity": 0.9
+        },
+        "labelStyle": {
+          "fill": "#2d3748",
+          "fontSize": 12,
+          "fontWeight": 600
+        },
+        "selected": false,
+        "sourceNode": {
+          "id": "node-1762917204145",
+          "type": "custom",
+          "dimensions": {
+            "width": 202,
+            "height": 267
+          },
+          "computedPosition": {
+            "x": 1186.512034014613,
+            "y": 185.95775377764699,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1762917204145",
+                "position": "right",
+                "x": 193.8441051938409,
+                "y": 122.33342917125334,
+                "width": 12,
+                "height": 22
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1762917204145",
+                "position": "left",
+                "x": -3.999852886734201,
+                "y": 122.33342917125334,
+                "width": 12,
+                "height": 22
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 1186.512034014613,
+            "y": 185.95775377764699
+          },
+          "data": {
+            "_clickTimestamp": 1762917218418,
+            "_updateTimestamp": 1762917247639,
+            "color": "#909399",
+            "description": "执行远程设备技能",
+            "equipment_name": "remote",
+            "icon": "Tools",
+            "label": "AGV去往等待区",
+            "params": {
+              "equ_key": "Carry_robot",
+              "key": "agv_execute_task",
+              "params": {
+                "mark_no": "stationa",
+                "task_id": 666666
+              }
+            },
+            "skillInfo": {
+              "category": "skill",
+              "color": "#909399",
+              "description": "执行远程设备技能",
+              "equipment_name": "remote",
+              "icon": "Tools",
+              "name": "remote_skill",
+              "params": {
+                "equ_key": {
+                  "description": "设备key",
+                  "options": [
+                    {
+                      "label": "病原微生物分离培养机器人",
+                      "value": "Separation_robot"
+                    },
+                    {
+                      "label": "生物安全实验室移动协作机器人",
+                      "value": "Carry_robot"
+                    },
+                    {
+                      "label": "废弃物处置与消毒机器人",
+                      "value": "Disinfect_robot"
+                    },
+                    {
+                      "label": "核酸提取仪",
+                      "value": "Extract_acid_device"
+                    },
+                    {
+                      "label": "核酸检测仪",
+                      "value": "Detection_acid_device"
+                    },
+                    {
+                      "label": "孔板封模机",
+                      "value": "Sealing_mold_device"
+                    },
+                    {
+                      "label": "恒温培养箱",
+                      "value": "Constant_temperature_device"
+                    },
+                    {
+                      "label": "冰箱",
+                      "value": "Refrigerator_device"
+                    },
+                    {
+                      "label": "离心机",
+                      "value": "Centrifuge_device"
+                    },
+                    {
+                      "label": "灭菌器",
+                      "value": "Sterilization_device"
+                    },
+                    {
+                      "label": "环境中控系统",
+                      "value": "Env_system_device"
+                    },
+                    {
+                      "label": "核酸提取纯化机器人",
+                      "value": "Extract_purify_robot"
+                    },
+                    {
+                      "label": "液体配制与核酸检测机器人",
+                      "value": "Prep_detect_robot"
+                    }
+                  ],
+                  "required": true,
+                  "type": "str"
+                },
+                "key": {
+                  "description": "技能名称",
+                  "required": true,
+                  "type": "str"
+                },
+                "params": {
+                  "description": "技能参数",
+                  "required": true,
+                  "type": "dict"
+                }
+              },
+              "result_return": {},
+              "type": "remote_skill"
+            },
+            "type": "remote_skill"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "sourceX": 1392.356139208454,
+        "sourceY": 319.2911829489003,
+        "style": {
+          "stroke": "#909399",
+          "strokeDasharray": "none",
+          "strokeWidth": 2
+        },
+        "targetNode": {
+          "id": "node-1762917269578",
+          "type": "custom",
+          "dimensions": {
+            "width": 275,
+            "height": 225
+          },
+          "computedPosition": {
+            "x": 1457.1260791469495,
+            "y": 206.77913782780584,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1762917269578",
+                "position": "right",
+                "x": 266.66676844506986,
+                "y": 101.33336241945288,
+                "width": 12,
+                "height": 22
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1762917269578",
+                "position": "left",
+                "x": -3.999852886734201,
+                "y": 101.33336241945288,
+                "width": 12,
+                "height": 22
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 1457.1260791469495,
+            "y": 206.77913782780584
+          },
+          "data": {
+            "_clickTimestamp": 1765441309782,
+            "_updateTimestamp": 1765441321046,
+            "color": "#909399",
+            "description": "执行远程设备技能",
+            "equipment_name": "remote",
+            "icon": "Tools",
+            "label": "培养箱关门",
+            "params": {
+              "equ_key": "Constant_temperature_device",
+              "key": "door_off",
+              "params": {}
+            },
+            "skillInfo": {
+              "category": "skill",
+              "color": "#909399",
+              "description": "执行远程设备技能",
+              "equipment_name": "remote",
+              "icon": "Tools",
+              "name": "remote_skill",
+              "params": {
+                "equ_key": {
+                  "description": "设备key",
+                  "options": [
+                    {
+                      "label": "病原微生物分离培养机器人",
+                      "value": "Separation_robot"
+                    },
+                    {
+                      "label": "生物安全实验室移动协作机器人",
+                      "value": "Carry_robot"
+                    },
+                    {
+                      "label": "废弃物处置与消毒机器人",
+                      "value": "Disinfect_robot"
+                    },
+                    {
+                      "label": "核酸提取仪",
+                      "value": "Extract_acid_device"
+                    },
+                    {
+                      "label": "核酸检测仪",
+                      "value": "Detection_acid_device"
+                    },
+                    {
+                      "label": "孔板封模机",
+                      "value": "Sealing_mold_device"
+                    },
+                    {
+                      "label": "恒温培养箱",
+                      "value": "Constant_temperature_device"
+                    },
+                    {
+                      "label": "冰箱",
+                      "value": "Refrigerator_device"
+                    },
+                    {
+                      "label": "离心机",
+                      "value": "Centrifuge_device"
+                    },
+                    {
+                      "label": "灭菌器",
+                      "value": "Sterilization_device"
+                    },
+                    {
+                      "label": "环境中控系统",
+                      "value": "Env_system_device"
+                    },
+                    {
+                      "label": "核酸提取纯化机器人",
+                      "value": "Extract_purify_robot"
+                    },
+                    {
+                      "label": "液体配制与核酸检测机器人",
+                      "value": "Prep_detect_robot"
+                    }
+                  ],
+                  "required": true,
+                  "type": "str"
+                },
+                "key": {
+                  "description": "技能名称",
+                  "required": true,
+                  "type": "str"
+                },
+                "params": {
+                  "description": "技能参数",
+                  "required": true,
+                  "type": "dict"
+                }
+              },
+              "result_return": {},
+              "type": "remote_skill"
+            },
+            "type": "remote_skill"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "targetX": 1453.1262262602152,
+        "targetY": 319.1125002472587
+      },
+      {
+        "id": "edge-1762917299074",
+        "type": "smoothstep",
+        "source": "node-1762917269578",
+        "target": "end-node",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "events": {},
+        "label": "",
+        "animated": false,
+        "labelBgStyle": {
+          "fill": "#ffffff",
+          "fillOpacity": 0.9
+        },
+        "labelStyle": {
+          "fill": "#2d3748",
+          "fontSize": 12,
+          "fontWeight": 600
+        },
+        "selected": false,
+        "sourceNode": {
+          "id": "node-1762917269578",
+          "type": "custom",
+          "dimensions": {
+            "width": 275,
+            "height": 225
+          },
+          "computedPosition": {
+            "x": 1457.1260791469495,
+            "y": 206.77913782780584,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1762917269578",
+                "position": "right",
+                "x": 266.66676844506986,
+                "y": 101.33336241945288,
+                "width": 12,
+                "height": 22
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1762917269578",
+                "position": "left",
+                "x": -3.999852886734201,
+                "y": 101.33336241945288,
+                "width": 12,
+                "height": 22
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 1457.1260791469495,
+            "y": 206.77913782780584
+          },
+          "data": {
+            "_clickTimestamp": 1765441309782,
+            "_updateTimestamp": 1765441321046,
+            "color": "#909399",
+            "description": "执行远程设备技能",
+            "equipment_name": "remote",
+            "icon": "Tools",
+            "label": "培养箱关门",
+            "params": {
+              "equ_key": "Constant_temperature_device",
+              "key": "door_off",
+              "params": {}
+            },
+            "skillInfo": {
+              "category": "skill",
+              "color": "#909399",
+              "description": "执行远程设备技能",
+              "equipment_name": "remote",
+              "icon": "Tools",
+              "name": "remote_skill",
+              "params": {
+                "equ_key": {
+                  "description": "设备key",
+                  "options": [
+                    {
+                      "label": "病原微生物分离培养机器人",
+                      "value": "Separation_robot"
+                    },
+                    {
+                      "label": "生物安全实验室移动协作机器人",
+                      "value": "Carry_robot"
+                    },
+                    {
+                      "label": "废弃物处置与消毒机器人",
+                      "value": "Disinfect_robot"
+                    },
+                    {
+                      "label": "核酸提取仪",
+                      "value": "Extract_acid_device"
+                    },
+                    {
+                      "label": "核酸检测仪",
+                      "value": "Detection_acid_device"
+                    },
+                    {
+                      "label": "孔板封模机",
+                      "value": "Sealing_mold_device"
+                    },
+                    {
+                      "label": "恒温培养箱",
+                      "value": "Constant_temperature_device"
+                    },
+                    {
+                      "label": "冰箱",
+                      "value": "Refrigerator_device"
+                    },
+                    {
+                      "label": "离心机",
+                      "value": "Centrifuge_device"
+                    },
+                    {
+                      "label": "灭菌器",
+                      "value": "Sterilization_device"
+                    },
+                    {
+                      "label": "环境中控系统",
+                      "value": "Env_system_device"
+                    },
+                    {
+                      "label": "核酸提取纯化机器人",
+                      "value": "Extract_purify_robot"
+                    },
+                    {
+                      "label": "液体配制与核酸检测机器人",
+                      "value": "Prep_detect_robot"
+                    }
+                  ],
+                  "required": true,
+                  "type": "str"
+                },
+                "key": {
+                  "description": "技能名称",
+                  "required": true,
+                  "type": "str"
+                },
+                "params": {
+                  "description": "技能参数",
+                  "required": true,
+                  "type": "dict"
+                }
+              },
+              "result_return": {},
+              "type": "remote_skill"
+            },
+            "type": "remote_skill"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "sourceX": 1735.7928475920194,
+        "sourceY": 319.1125002472587,
+        "style": {
+          "stroke": "#909399",
+          "strokeDasharray": "none",
+          "strokeWidth": 2
+        },
+        "targetNode": {
+          "id": "end-node",
+          "type": "end",
+          "dimensions": {
+            "width": 200,
+            "height": 75
+          },
+          "computedPosition": {
+            "x": 1788.3333287634955,
+            "y": 282.07764345002585,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": null,
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "end-node",
+                "position": "left",
+                "x": -4.0000926285758895,
+                "y": 26.593783337541538,
+                "width": 12,
+                "height": 22
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 1788.3333287634955,
+            "y": 282.07764345002585
+          },
+          "data": {
+            "color": "#F56C6C",
+            "description": "流程的结束节点",
+            "icon": "Close",
+            "label": "结束",
+            "type": "end"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "targetX": 1784.3332361349196,
+        "targetY": 319.6714267875674
+      },
+      {
+        "id": "edge-1765442176405",
+        "type": "smoothstep",
+        "source": "node-1762913031610",
+        "target": "node-1765442174029",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "events": {},
+        "label": "",
+        "animated": false,
+        "style": {
+          "stroke": "#909399",
+          "strokeWidth": 2
+        },
+        "selected": false,
+        "labelStyle": {
+          "fill": "#2d3748",
+          "fontWeight": 600,
+          "fontSize": 12
+        },
+        "labelBgStyle": {
+          "fill": "#ffffff",
+          "fillOpacity": 0.9
+        },
+        "sourceNode": {
+          "id": "node-1762913031610",
+          "type": "custom",
+          "dimensions": {
+            "width": 244,
+            "height": 267
+          },
+          "computedPosition": {
+            "x": -212.00815787010174,
+            "y": 187.05338262775405,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1762913031610",
+                "position": "right",
+                "x": 236.00001095907905,
+                "y": 122.3333093003325,
+                "width": 12,
+                "height": 22
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1762913031610",
+                "position": "left",
+                "x": -4.000032693115467,
+                "y": 122.3333093003325,
+                "width": 12,
+                "height": 22
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": -212.00815787010174,
+            "y": 187.05338262775405
+          },
+          "data": {
+            "_clickTimestamp": 1762913241287,
+            "_updateTimestamp": 1762913255303,
+            "color": "#909399",
+            "description": "执行远程设备技能",
+            "equipment_name": "remote",
+            "icon": "Tools",
+            "label": "取物料",
+            "params": {
+              "equ_key": "Carry_robot",
+              "key": "flow_start",
+              "params": {
+                "flow_name": "滑台取出培养皿",
+                "flow_params": {}
+              }
+            },
+            "skillInfo": {
+              "category": "skill",
+              "color": "#909399",
+              "description": "执行远程设备技能",
+              "equipment_name": "remote",
+              "icon": "Tools",
+              "name": "remote_skill",
+              "params": {
+                "equ_key": {
+                  "description": "设备key",
+                  "options": [
+                    {
+                      "label": "病原微生物分离培养机器人",
+                      "value": "Separation_robot"
+                    },
+                    {
+                      "label": "生物安全实验室移动协作机器人",
+                      "value": "Carry_robot"
+                    },
+                    {
+                      "label": "废弃物处置与消毒机器人",
+                      "value": "Disinfect_robot"
+                    },
+                    {
+                      "label": "核酸提取仪",
+                      "value": "Extract_acid_device"
+                    },
+                    {
+                      "label": "核酸检测仪",
+                      "value": "Detection_acid_device"
+                    },
+                    {
+                      "label": "孔板封模机",
+                      "value": "Sealing_mold_device"
+                    },
+                    {
+                      "label": "恒温培养箱",
+                      "value": "Constant_temperature_device"
+                    },
+                    {
+                      "label": "冰箱",
+                      "value": "Refrigerator_device"
+                    },
+                    {
+                      "label": "离心机",
+                      "value": "Centrifuge_device"
+                    },
+                    {
+                      "label": "灭菌器",
+                      "value": "Sterilization_device"
+                    },
+                    {
+                      "label": "环境中控系统",
+                      "value": "Env_system_device"
+                    },
+                    {
+                      "label": "核酸提取纯化机器人",
+                      "value": "Extract_purify_robot"
+                    },
+                    {
+                      "label": "液体配制与核酸检测机器人",
+                      "value": "Prep_detect_robot"
+                    }
+                  ],
+                  "required": true,
+                  "type": "str"
+                },
+                "key": {
+                  "description": "技能名称",
+                  "required": true,
+                  "type": "str"
+                },
+                "params": {
+                  "description": "技能参数",
+                  "required": true,
+                  "type": "dict"
+                }
+              },
+              "result_return": {},
+              "type": "remote_skill"
+            },
+            "type": "remote_skill"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "targetNode": {
+          "id": "node-1765442174029",
+          "type": "custom",
+          "dimensions": {
+            "width": 223,
+            "height": 267
+          },
+          "computedPosition": {
+            "x": 88.8458184089118,
+            "y": 188.55383905403727,
+            "z": 1000
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1765442174029",
+                "position": "right",
+                "x": 214.66638754076936,
+                "y": 122.33319289775265,
+                "width": 12,
+                "height": 22
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1765442174029",
+                "position": "left",
+                "x": -4.000048246855112,
+                "y": 122.33319289775265,
+                "width": 12,
+                "height": 22
+              }
+            ]
+          },
+          "selected": true,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 88.8458184089118,
+            "y": 188.55383905403727
+          },
+          "data": {
+            "label": "remote_skill",
+            "type": "remote_skill",
+            "params": {
+              "equ_key": "Carry_robot",
+              "key": "agv_execute_task",
+              "params": {
+                "mark_no": "station_wait",
+                "task_id": 666666
+              }
+            },
+            "equipment_name": "remote",
+            "description": "执行远程设备技能",
+            "skillInfo": {
+              "type": "remote_skill",
+              "name": "remote_skill",
+              "description": "执行远程设备技能",
+              "icon": "Tools",
+              "color": "#909399",
+              "params": {
+                "equ_key": {
+                  "description": "设备key",
+                  "options": [
+                    {
+                      "label": "病原微生物分离培养机器人",
+                      "value": "Separation_robot"
+                    },
+                    {
+                      "label": "生物安全实验室移动协作机器人",
+                      "value": "Carry_robot"
+                    },
+                    {
+                      "label": "废弃物处置与消毒机器人",
+                      "value": "Disinfect_robot"
+                    },
+                    {
+                      "label": "核酸提取仪",
+                      "value": "Extract_acid_device"
+                    },
+                    {
+                      "label": "核酸检测仪",
+                      "value": "Detection_acid_device"
+                    },
+                    {
+                      "label": "孔板封模机",
+                      "value": "Sealing_mold_device"
+                    },
+                    {
+                      "label": "恒温培养箱",
+                      "value": "Constant_temperature_device"
+                    },
+                    {
+                      "label": "冰箱",
+                      "value": "Refrigerator_device"
+                    },
+                    {
+                      "label": "离心机",
+                      "value": "Centrifuge_device"
+                    },
+                    {
+                      "label": "灭菌器",
+                      "value": "Sterilization_device"
+                    },
+                    {
+                      "label": "环境中控系统",
+                      "value": "Env_system_device"
+                    },
+                    {
+                      "label": "核酸提取纯化机器人",
+                      "value": "Extract_purify_robot"
+                    },
+                    {
+                      "label": "液体配制与核酸检测机器人",
+                      "value": "Prep_detect_robot"
+                    }
+                  ],
+                  "required": true,
+                  "type": "str"
+                },
+                "key": {
+                  "description": "技能名称",
+                  "required": true,
+                  "type": "str"
+                },
+                "params": {
+                  "description": "技能参数",
+                  "required": true,
+                  "type": "dict"
+                }
+              },
+              "equipment_name": "remote",
+              "category": "skill",
+              "result_return": {}
+            },
+            "icon": "Tools",
+            "color": "#909399"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "sourceX": 35.99185308897731,
+        "sourceY": 320.3866919280865,
+        "targetX": 84.84577016205668,
+        "targetY": 321.88703195178994
+      },
+      {
+        "id": "edge-1765442216281",
+        "type": "smoothstep",
+        "source": "node-1765442174029",
+        "target": "node-1762916215467",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "events": {},
+        "label": "",
+        "animated": false,
+        "style": {
+          "stroke": "#909399",
+          "strokeWidth": 2
+        },
+        "selected": false,
+        "labelStyle": {
+          "fill": "#2d3748",
+          "fontWeight": 600,
+          "fontSize": 12
+        },
+        "labelBgStyle": {
+          "fill": "#ffffff",
+          "fillOpacity": 0.9
+        },
+        "sourceNode": {
+          "id": "node-1765442174029",
+          "type": "custom",
+          "dimensions": {
+            "width": 223,
+            "height": 267
+          },
+          "computedPosition": {
+            "x": 88.8458184089118,
+            "y": 188.55383905403727,
+            "z": 1000
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1765442174029",
+                "position": "right",
+                "x": 214.66638754076936,
+                "y": 122.33319289775265,
+                "width": 12,
+                "height": 22
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1765442174029",
+                "position": "left",
+                "x": -4.000048246855112,
+                "y": 122.33319289775265,
+                "width": 12,
+                "height": 22
+              }
+            ]
+          },
+          "selected": true,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 88.8458184089118,
+            "y": 188.55383905403727
+          },
+          "data": {
+            "label": "remote_skill",
+            "type": "remote_skill",
+            "params": {
+              "equ_key": "Carry_robot",
+              "key": "agv_execute_task",
+              "params": {
+                "mark_no": "station_wait",
+                "task_id": 666666
+              }
+            },
+            "equipment_name": "remote",
+            "description": "执行远程设备技能",
+            "skillInfo": {
+              "type": "remote_skill",
+              "name": "remote_skill",
+              "description": "执行远程设备技能",
+              "icon": "Tools",
+              "color": "#909399",
+              "params": {
+                "equ_key": {
+                  "description": "设备key",
+                  "options": [
+                    {
+                      "label": "病原微生物分离培养机器人",
+                      "value": "Separation_robot"
+                    },
+                    {
+                      "label": "生物安全实验室移动协作机器人",
+                      "value": "Carry_robot"
+                    },
+                    {
+                      "label": "废弃物处置与消毒机器人",
+                      "value": "Disinfect_robot"
+                    },
+                    {
+                      "label": "核酸提取仪",
+                      "value": "Extract_acid_device"
+                    },
+                    {
+                      "label": "核酸检测仪",
+                      "value": "Detection_acid_device"
+                    },
+                    {
+                      "label": "孔板封模机",
+                      "value": "Sealing_mold_device"
+                    },
+                    {
+                      "label": "恒温培养箱",
+                      "value": "Constant_temperature_device"
+                    },
+                    {
+                      "label": "冰箱",
+                      "value": "Refrigerator_device"
+                    },
+                    {
+                      "label": "离心机",
+                      "value": "Centrifuge_device"
+                    },
+                    {
+                      "label": "灭菌器",
+                      "value": "Sterilization_device"
+                    },
+                    {
+                      "label": "环境中控系统",
+                      "value": "Env_system_device"
+                    },
+                    {
+                      "label": "核酸提取纯化机器人",
+                      "value": "Extract_purify_robot"
+                    },
+                    {
+                      "label": "液体配制与核酸检测机器人",
+                      "value": "Prep_detect_robot"
+                    }
+                  ],
+                  "required": true,
+                  "type": "str"
+                },
+                "key": {
+                  "description": "技能名称",
+                  "required": true,
+                  "type": "str"
+                },
+                "params": {
+                  "description": "技能参数",
+                  "required": true,
+                  "type": "dict"
+                }
+              },
+              "equipment_name": "remote",
+              "category": "skill",
+              "result_return": {}
+            },
+            "icon": "Tools",
+            "color": "#909399"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "targetNode": {
+          "id": "node-1762916215467",
+          "type": "custom",
+          "dimensions": {
+            "width": 233,
+            "height": 267
+          },
+          "computedPosition": {
+            "x": 432.26200293430696,
+            "y": -158.4977959447845,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1762916215467",
+                "position": "right",
+                "x": 225.33347687412603,
+                "y": 122.33336923579292,
+                "width": 12,
+                "height": 22
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1762916215467",
+                "position": "left",
+                "x": -3.999972757655045,
+                "y": 122.33336923579292,
+                "width": 12,
+                "height": 22
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 432.26200293430696,
+            "y": -158.4977959447845
+          },
+          "data": {
+            "_clickTimestamp": 1762916225629,
+            "_updateTimestamp": 1762916247670,
+            "color": "#909399",
+            "description": "执行远程设备技能",
+            "equipment_name": "remote",
+            "icon": "Tools",
+            "label": "滑台空载移入",
+            "params": {
+              "equ_key": "Separation_robot",
+              "key": "flow_start",
+              "params": {
+                "flow_name": "滑台空载移入",
+                "flow_params": {}
+              }
+            },
+            "skillInfo": {
+              "category": "skill",
+              "color": "#909399",
+              "description": "执行远程设备技能",
+              "equipment_name": "remote",
+              "icon": "Tools",
+              "name": "remote_skill",
+              "params": {
+                "equ_key": {
+                  "description": "设备key",
+                  "options": [
+                    {
+                      "label": "病原微生物分离培养机器人",
+                      "value": "Separation_robot"
+                    },
+                    {
+                      "label": "生物安全实验室移动协作机器人",
+                      "value": "Carry_robot"
+                    },
+                    {
+                      "label": "废弃物处置与消毒机器人",
+                      "value": "Disinfect_robot"
+                    },
+                    {
+                      "label": "核酸提取仪",
+                      "value": "Extract_acid_device"
+                    },
+                    {
+                      "label": "核酸检测仪",
+                      "value": "Detection_acid_device"
+                    },
+                    {
+                      "label": "孔板封模机",
+                      "value": "Sealing_mold_device"
+                    },
+                    {
+                      "label": "恒温培养箱",
+                      "value": "Constant_temperature_device"
+                    },
+                    {
+                      "label": "冰箱",
+                      "value": "Refrigerator_device"
+                    },
+                    {
+                      "label": "离心机",
+                      "value": "Centrifuge_device"
+                    },
+                    {
+                      "label": "灭菌器",
+                      "value": "Sterilization_device"
+                    },
+                    {
+                      "label": "环境中控系统",
+                      "value": "Env_system_device"
+                    },
+                    {
+                      "label": "核酸提取纯化机器人",
+                      "value": "Extract_purify_robot"
+                    },
+                    {
+                      "label": "液体配制与核酸检测机器人",
+                      "value": "Prep_detect_robot"
+                    }
+                  ],
+                  "required": true,
+                  "type": "str"
+                },
+                "key": {
+                  "description": "技能名称",
+                  "required": true,
+                  "type": "str"
+                },
+                "params": {
+                  "description": "技能参数",
+                  "required": true,
+                  "type": "dict"
+                }
+              },
+              "result_return": {},
+              "type": "remote_skill"
+            },
+            "type": "remote_skill"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "sourceX": 315.5122059496812,
+        "sourceY": 321.88703195178994,
+        "targetX": 428.26203017665193,
+        "targetY": -25.1644267089916
+      },
+      {
+        "id": "edge-1765442220252",
+        "type": "smoothstep",
+        "source": "node-1765442174029",
+        "target": "node-1762916634457",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "events": {},
+        "label": "",
+        "animated": false,
+        "style": {
+          "stroke": "#909399",
+          "strokeWidth": 2
+        },
+        "selected": false,
+        "labelStyle": {
+          "fill": "#2d3748",
+          "fontWeight": 600,
+          "fontSize": 12
+        },
+        "labelBgStyle": {
+          "fill": "#ffffff",
+          "fillOpacity": 0.9
+        },
+        "sourceNode": {
+          "id": "node-1765442174029",
+          "type": "custom",
+          "dimensions": {
+            "width": 223,
+            "height": 267
+          },
+          "computedPosition": {
+            "x": 88.8458184089118,
+            "y": 188.55383905403727,
+            "z": 1000
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1765442174029",
+                "position": "right",
+                "x": 214.66638754076936,
+                "y": 122.33319289775265,
+                "width": 12,
+                "height": 22
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1765442174029",
+                "position": "left",
+                "x": -4.000048246855112,
+                "y": 122.33319289775265,
+                "width": 12,
+                "height": 22
+              }
+            ]
+          },
+          "selected": true,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 88.8458184089118,
+            "y": 188.55383905403727
+          },
+          "data": {
+            "label": "remote_skill",
+            "type": "remote_skill",
+            "params": {
+              "equ_key": "Carry_robot",
+              "key": "agv_execute_task",
+              "params": {
+                "mark_no": "station_wait",
+                "task_id": 666666
+              }
+            },
+            "equipment_name": "remote",
+            "description": "执行远程设备技能",
+            "skillInfo": {
+              "type": "remote_skill",
+              "name": "remote_skill",
+              "description": "执行远程设备技能",
+              "icon": "Tools",
+              "color": "#909399",
+              "params": {
+                "equ_key": {
+                  "description": "设备key",
+                  "options": [
+                    {
+                      "label": "病原微生物分离培养机器人",
+                      "value": "Separation_robot"
+                    },
+                    {
+                      "label": "生物安全实验室移动协作机器人",
+                      "value": "Carry_robot"
+                    },
+                    {
+                      "label": "废弃物处置与消毒机器人",
+                      "value": "Disinfect_robot"
+                    },
+                    {
+                      "label": "核酸提取仪",
+                      "value": "Extract_acid_device"
+                    },
+                    {
+                      "label": "核酸检测仪",
+                      "value": "Detection_acid_device"
+                    },
+                    {
+                      "label": "孔板封模机",
+                      "value": "Sealing_mold_device"
+                    },
+                    {
+                      "label": "恒温培养箱",
+                      "value": "Constant_temperature_device"
+                    },
+                    {
+                      "label": "冰箱",
+                      "value": "Refrigerator_device"
+                    },
+                    {
+                      "label": "离心机",
+                      "value": "Centrifuge_device"
+                    },
+                    {
+                      "label": "灭菌器",
+                      "value": "Sterilization_device"
+                    },
+                    {
+                      "label": "环境中控系统",
+                      "value": "Env_system_device"
+                    },
+                    {
+                      "label": "核酸提取纯化机器人",
+                      "value": "Extract_purify_robot"
+                    },
+                    {
+                      "label": "液体配制与核酸检测机器人",
+                      "value": "Prep_detect_robot"
+                    }
+                  ],
+                  "required": true,
+                  "type": "str"
+                },
+                "key": {
+                  "description": "技能名称",
+                  "required": true,
+                  "type": "str"
+                },
+                "params": {
+                  "description": "技能参数",
+                  "required": true,
+                  "type": "dict"
+                }
+              },
+              "equipment_name": "remote",
+              "category": "skill",
+              "result_return": {}
+            },
+            "icon": "Tools",
+            "color": "#909399"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "targetNode": {
+          "id": "node-1762916634457",
+          "type": "custom",
+          "dimensions": {
+            "width": 202,
+            "height": 328
+          },
+          "computedPosition": {
+            "x": 450.96595381565794,
+            "y": 157.96416188902165,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1762916634457",
+                "position": "right",
+                "x": 193.84386545199922,
+                "y": 153.16674730175734,
+                "width": 12,
+                "height": 22
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1762916634457",
+                "position": "left",
+                "x": -3.999852886734201,
+                "y": 153.16674730175734,
+                "width": 12,
+                "height": 22
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 450.96595381565794,
+            "y": 157.96416188902165
+          },
+          "data": {
+            "_clickTimestamp": 1762916917412,
+            "_updateTimestamp": 1762916925509,
+            "color": "#909399",
+            "delay_execution_time": 2,
+            "description": "执行远程设备技能",
+            "equipment_name": "remote",
+            "icon": "Tools",
+            "label": "AGV去往培养箱",
+            "params": {
+              "equ_key": "Carry_robot",
+              "key": "agv_execute_task",
+              "params": {
+                "mark_no": "stationd",
+                "task_id": 666666
+              }
+            },
+            "skillInfo": {
+              "category": "skill",
+              "color": "#909399",
+              "description": "执行远程设备技能",
+              "equipment_name": "remote",
+              "icon": "Tools",
+              "name": "remote_skill",
+              "params": {
+                "equ_key": {
+                  "description": "设备key",
+                  "options": [
+                    {
+                      "label": "病原微生物分离培养机器人",
+                      "value": "Separation_robot"
+                    },
+                    {
+                      "label": "生物安全实验室移动协作机器人",
+                      "value": "Carry_robot"
+                    },
+                    {
+                      "label": "废弃物处置与消毒机器人",
+                      "value": "Disinfect_robot"
+                    },
+                    {
+                      "label": "核酸提取仪",
+                      "value": "Extract_acid_device"
+                    },
+                    {
+                      "label": "核酸检测仪",
+                      "value": "Detection_acid_device"
+                    },
+                    {
+                      "label": "孔板封模机",
+                      "value": "Sealing_mold_device"
+                    },
+                    {
+                      "label": "恒温培养箱",
+                      "value": "Constant_temperature_device"
+                    },
+                    {
+                      "label": "冰箱",
+                      "value": "Refrigerator_device"
+                    },
+                    {
+                      "label": "离心机",
+                      "value": "Centrifuge_device"
+                    },
+                    {
+                      "label": "灭菌器",
+                      "value": "Sterilization_device"
+                    },
+                    {
+                      "label": "环境中控系统",
+                      "value": "Env_system_device"
+                    },
+                    {
+                      "label": "核酸提取纯化机器人",
+                      "value": "Extract_purify_robot"
+                    },
+                    {
+                      "label": "液体配制与核酸检测机器人",
+                      "value": "Prep_detect_robot"
+                    }
+                  ],
+                  "required": true,
+                  "type": "str"
+                },
+                "key": {
+                  "description": "技能名称",
+                  "required": true,
+                  "type": "str"
+                },
+                "params": {
+                  "description": "技能参数",
+                  "required": true,
+                  "type": "dict"
+                }
+              },
+              "result_return": {},
+              "type": "remote_skill"
+            },
+            "timeout_time": null,
+            "type": "remote_skill"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "sourceX": 315.5122059496812,
+        "sourceY": 321.88703195178994,
+        "targetX": 446.96610092892377,
+        "targetY": 322.130909190779
+      },
+      {
+        "id": "edge-1765442229393",
+        "type": "smoothstep",
+        "source": "node-1765442174029",
+        "target": "node-1762916294176",
+        "sourceHandle": null,
+        "targetHandle": null,
+        "data": {},
+        "events": {},
+        "label": "",
+        "animated": false,
+        "style": {
+          "stroke": "#909399",
+          "strokeWidth": 2
+        },
+        "selected": false,
+        "labelStyle": {
+          "fill": "#2d3748",
+          "fontWeight": 600,
+          "fontSize": 12
+        },
+        "labelBgStyle": {
+          "fill": "#ffffff",
+          "fillOpacity": 0.9
+        },
+        "sourceNode": {
+          "id": "node-1765442174029",
+          "type": "custom",
+          "dimensions": {
+            "width": 223,
+            "height": 267
+          },
+          "computedPosition": {
+            "x": 88.8458184089118,
+            "y": 188.55383905403727,
+            "z": 1000
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1765442174029",
+                "position": "right",
+                "x": 214.66638754076936,
+                "y": 122.33319289775265,
+                "width": 12,
+                "height": 22
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1765442174029",
+                "position": "left",
+                "x": -4.000048246855112,
+                "y": 122.33319289775265,
+                "width": 12,
+                "height": 22
+              }
+            ]
+          },
+          "selected": true,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 88.8458184089118,
+            "y": 188.55383905403727
+          },
+          "data": {
+            "label": "remote_skill",
+            "type": "remote_skill",
+            "params": {
+              "equ_key": "Carry_robot",
+              "key": "agv_execute_task",
+              "params": {
+                "mark_no": "station_wait",
+                "task_id": 666666
+              }
+            },
+            "equipment_name": "remote",
+            "description": "执行远程设备技能",
+            "skillInfo": {
+              "type": "remote_skill",
+              "name": "remote_skill",
+              "description": "执行远程设备技能",
+              "icon": "Tools",
+              "color": "#909399",
+              "params": {
+                "equ_key": {
+                  "description": "设备key",
+                  "options": [
+                    {
+                      "label": "病原微生物分离培养机器人",
+                      "value": "Separation_robot"
+                    },
+                    {
+                      "label": "生物安全实验室移动协作机器人",
+                      "value": "Carry_robot"
+                    },
+                    {
+                      "label": "废弃物处置与消毒机器人",
+                      "value": "Disinfect_robot"
+                    },
+                    {
+                      "label": "核酸提取仪",
+                      "value": "Extract_acid_device"
+                    },
+                    {
+                      "label": "核酸检测仪",
+                      "value": "Detection_acid_device"
+                    },
+                    {
+                      "label": "孔板封模机",
+                      "value": "Sealing_mold_device"
+                    },
+                    {
+                      "label": "恒温培养箱",
+                      "value": "Constant_temperature_device"
+                    },
+                    {
+                      "label": "冰箱",
+                      "value": "Refrigerator_device"
+                    },
+                    {
+                      "label": "离心机",
+                      "value": "Centrifuge_device"
+                    },
+                    {
+                      "label": "灭菌器",
+                      "value": "Sterilization_device"
+                    },
+                    {
+                      "label": "环境中控系统",
+                      "value": "Env_system_device"
+                    },
+                    {
+                      "label": "核酸提取纯化机器人",
+                      "value": "Extract_purify_robot"
+                    },
+                    {
+                      "label": "液体配制与核酸检测机器人",
+                      "value": "Prep_detect_robot"
+                    }
+                  ],
+                  "required": true,
+                  "type": "str"
+                },
+                "key": {
+                  "description": "技能名称",
+                  "required": true,
+                  "type": "str"
+                },
+                "params": {
+                  "description": "技能参数",
+                  "required": true,
+                  "type": "dict"
+                }
+              },
+              "equipment_name": "remote",
+              "category": "skill",
+              "result_return": {}
+            },
+            "icon": "Tools",
+            "color": "#909399"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "targetNode": {
+          "id": "node-1762916294176",
+          "type": "custom",
+          "dimensions": {
+            "width": 275,
+            "height": 225
+          },
+          "computedPosition": {
+            "x": 424.98771514591067,
+            "y": 555.114356346439,
+            "z": 0
+          },
+          "handleBounds": {
+            "source": [
+              {
+                "id": null,
+                "type": "source",
+                "nodeId": "node-1762916294176",
+                "position": "right",
+                "x": 266.66676844506986,
+                "y": 101.33336241945288,
+                "width": 12,
+                "height": 22
+              }
+            ],
+            "target": [
+              {
+                "id": null,
+                "type": "target",
+                "nodeId": "node-1762916294176",
+                "position": "left",
+                "x": -3.999972757655045,
+                "y": 101.33336241945288,
+                "width": 12,
+                "height": 22
+              }
+            ]
+          },
+          "selected": false,
+          "dragging": false,
+          "resizing": false,
+          "initialized": false,
+          "isParent": false,
+          "position": {
+            "x": 424.98771514591067,
+            "y": 555.114356346439
+          },
+          "data": {
+            "_clickTimestamp": 1762916295414,
+            "_updateTimestamp": 1762916306990,
+            "color": "#909399",
+            "description": "执行远程设备技能",
+            "equipment_name": "remote",
+            "icon": "Tools",
+            "label": "培养箱开门",
+            "params": {
+              "equ_key": "Constant_temperature_device",
+              "key": "door_on",
+              "params": {}
+            },
+            "skillInfo": {
+              "category": "skill",
+              "color": "#909399",
+              "description": "执行远程设备技能",
+              "equipment_name": "remote",
+              "icon": "Tools",
+              "name": "remote_skill",
+              "params": {
+                "equ_key": {
+                  "description": "设备key",
+                  "options": [
+                    {
+                      "label": "病原微生物分离培养机器人",
+                      "value": "Separation_robot"
+                    },
+                    {
+                      "label": "生物安全实验室移动协作机器人",
+                      "value": "Carry_robot"
+                    },
+                    {
+                      "label": "废弃物处置与消毒机器人",
+                      "value": "Disinfect_robot"
+                    },
+                    {
+                      "label": "核酸提取仪",
+                      "value": "Extract_acid_device"
+                    },
+                    {
+                      "label": "核酸检测仪",
+                      "value": "Detection_acid_device"
+                    },
+                    {
+                      "label": "孔板封模机",
+                      "value": "Sealing_mold_device"
+                    },
+                    {
+                      "label": "恒温培养箱",
+                      "value": "Constant_temperature_device"
+                    },
+                    {
+                      "label": "冰箱",
+                      "value": "Refrigerator_device"
+                    },
+                    {
+                      "label": "离心机",
+                      "value": "Centrifuge_device"
+                    },
+                    {
+                      "label": "灭菌器",
+                      "value": "Sterilization_device"
+                    },
+                    {
+                      "label": "环境中控系统",
+                      "value": "Env_system_device"
+                    },
+                    {
+                      "label": "核酸提取纯化机器人",
+                      "value": "Extract_purify_robot"
+                    },
+                    {
+                      "label": "液体配制与核酸检测机器人",
+                      "value": "Prep_detect_robot"
+                    }
+                  ],
+                  "required": true,
+                  "type": "str"
+                },
+                "key": {
+                  "description": "技能名称",
+                  "required": true,
+                  "type": "str"
+                },
+                "params": {
+                  "description": "技能参数",
+                  "required": true,
+                  "type": "dict"
+                }
+              },
+              "result_return": {},
+              "type": "remote_skill"
+            },
+            "type": "remote_skill"
+          },
+          "events": {},
+          "elementType": "node"
+        },
+        "sourceX": 315.5122059496812,
+        "sourceY": 321.88703195178994,
+        "targetX": 420.98774238825564,
+        "targetY": 667.4477187658919
+      }
+    ],
+    "timestamp": 1765442236417
+  },
+  "remark": ""
+}

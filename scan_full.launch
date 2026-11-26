@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<!--
+  scan_full.launch : 360° 全景激光扫描
+
+  为什么要单独一份:
+    point_to_scan.launch 里 angle_min/max 是 -1.7/1.7（±97°），车尾 165° 是盲区。
+    那个范围是给 rf2o 和 costmap 调好的，动它会影响已经验证过的定位精度，
+    所以不动它，另外起一个全周的实例给倒车监护用。
+
+  发布: /scan_full（frame 与 /scan 相同，base_link 下的 laser 帧）
+  角度: ±180°，分辨率 0.5°，比 /scan 粗，但只用来量车尾距离，够用且省 CPU。
+
+  用法: roslaunch ranger_bringup scan_full.launch
+-->
+<launch>
+  <node pkg="pointcloud_to_laserscan" type="pointcloud_to_laserscan_node" name="scan_full">
+    <remap from="cloud_in" to="/livox/lidar"/>
+    <remap from="scan" to="/scan_full"/>
+
+    <param name="transform_tolerance" value="0.05"/>
+    <param name="min_height" value="-0.25"/>
+    <param name="max_height" value="1.5"/>
+
+    <param name="angle_min" value="-3.14159"/>
+    <param name="angle_max" value="3.14159"/>
+    <param name="angle_increment" value="0.0087"/>
+    <param name="scan_time" value="0.1"/>
+    <param name="range_min" value="0.3"/>
+    <param name="range_max" value="30.0"/>
+    <param name="use_inf" value="true"/>
+    <param name="inf_epsilon" value="1.0"/>
+    <param name="concurrency_level" value="1"/>
+  </node>
+</launch>
